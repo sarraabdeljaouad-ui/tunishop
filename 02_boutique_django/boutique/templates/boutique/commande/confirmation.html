@@ -1,0 +1,33 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}Commande confirmée{% endblock %}
+{% block contenu %}
+{% include "boutique/commande/_etapes.html" with etape=4 %}
+<section class="confirmation">
+  <div class="confirmation__coche">✓</div>
+  <h1>Merci {{ commande.client.prenom }}, ta commande est confirmée.</h1>
+  <p class="muet">Commande <strong>{{ commande.commande_id }}</strong> du {{ commande.date_commande|date:"d/m/Y à H:i" }}.</p>
+
+  {% if livraison %}
+  <div class="encadre confirmation__bloc">
+    <h2>Livraison prévue le {{ livraison.date_livraison_prevue|date:"d/m/Y" }}</h2>
+    <dl class="fiche-client">
+      <dt>Adresse</dt><dd>{{ commande.adresse.nom_complet }} · {{ commande.adresse.ligne_adresse }}, {{ commande.ville_livraison }}</dd>
+      <dt>Transporteur</dt><dd>{{ livraison.transporteur.nom_transporteur }}</dd>
+      <dt>Paiement</dt><dd>{{ mode }} · {{ commande.montant_total_ttc|dt }}</dd>
+      <dt>Livraison</dt><dd>{% if commande.frais_livraison_ttc == 0 %}<strong class="vert">Offerte</strong>{% else %}{{ commande.frais_livraison_ttc|dt }}{% endif %}</dd>
+    </dl>
+    <a class="bouton" href="{% url 'boutique:suivi' commande.commande_id %}">Suivre ma commande</a>
+    <a class="bouton bouton--contour-fonce" href="{% url 'boutique:accueil' %}">Continuer mes achats</a>
+  </div>
+  {% endif %}
+
+  <div class="encadre confirmation__bloc">
+    <h2>{{ commande.nb_articles }} article{{ commande.nb_articles|pluralize }} · {{ commande.montant_total_ttc|dt }}</h2>
+    {% for l in lignes %}
+      <p class="recap__ligne"><span>{{ l.produit.nom_produit }}{% if l.taille %} · {{ l.taille }}{% endif %} · Qté {{ l.quantite }}</span><strong>{{ l.montant_ligne_ttc|dt }}</strong></p>
+    {% endfor %}
+    {% if commande.remise_coupon_ttc %}<p class="recap__ligne recap__remise"><span>Code {{ commande.coupon_id }}</span><span>− {{ commande.remise_coupon_ttc|dt }}</span></p>{% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+# Boutique Django et simulation
+Django==6.1.4
+mssql-django==2.0.0
+pyodbc==5.5.0
+python-dotenv==1.2.4
+RapidFuzz==3.14.7
+numpy==2.5.5
+tzdata==2026.6

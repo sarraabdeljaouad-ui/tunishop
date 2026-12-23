@@ -1,0 +1,21 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Réactiver ton espace{% endblock %}
+{% block contenu %}
+{% if lien_invalide %}
+<section class="chantier">
+  <h1>Lien invalide ou expiré</h1>
+  <p>Ce lien de réactivation n'est plus valable : il a expiré (une heure), il a déjà servi ou l'email du compte a changé.</p>
+  <a class="bouton" href="{% url 'boutique:reactivation' %}">Demander un nouveau lien</a>
+</section>
+{% else %}
+<section class="formulaire">
+  <h1>Choisis ton mot de passe</h1>
+  <p class="formulaire__intro">Bonjour {{ client.prenom }}, dernière étape pour retrouver tes commandes.</p>
+  <form method="post">{% csrf_token %}
+    {% for e in form.non_field_errors %}<p class="alerte">{{ e }}</p>{% endfor %}
+    {% for champ in form %}{% include "boutique/comptes/_champ.html" %}{% endfor %}
+    <button class="bouton bouton--large" type="submit">Réactiver mon espace</button>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

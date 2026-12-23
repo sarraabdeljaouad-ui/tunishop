@@ -1,0 +1,12 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Mon compte{% endblock %}
+{% block contenu %}
+<section class="formulaire formulaire--large">
+  <h1>Compte sans fiche client</h1>
+  <p>Tu es connecté avec <strong>{{ user.username }}</strong>, un compte d'administration qui n'est lié à aucun client.
+    Déconnecte-toi pour tester la boutique avec un compte client.</p>
+  <form method="post" action="{% url 'boutique:deconnexion' %}">{% csrf_token %}
+    <button class="bouton bouton--contour-fonce" type="submit">Se déconnecter</button>
+  </form>
+</section>
+{% endblock %}

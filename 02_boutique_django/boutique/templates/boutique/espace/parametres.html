@@ -1,0 +1,29 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Paramètres{% endblock %}
+{% block contenu %}
+<div class="espace">
+  {% include "boutique/espace/_menu.html" %}
+  <section class="espace__corps">
+    <h1 class="espace__titre">Paramètres</h1>
+
+    <div class="encadre">
+      <h2>Mes coordonnées</h2>
+      <p class="muet">Email : {{ client.email }}. Il ne se change pas ici : il sert à te reconnaître quand tu réactives ton espace. Pour tes adresses de livraison, va dans <a href="{% url 'boutique:mes_adresses' %}">Mes adresses</a>.</p>
+      <form method="post" class="formulaire formulaire--etroit">{% csrf_token %}
+        <input type="hidden" name="action" value="profil">
+        {% for champ in profil %}{% include "boutique/comptes/_champ.html" %}{% endfor %}
+        <button class="bouton" type="submit">Enregistrer mes coordonnées</button>
+      </form>
+    </div>
+
+    <div class="encadre">
+      <h2>Mon mot de passe</h2>
+      <form method="post" class="formulaire formulaire--etroit">{% csrf_token %}
+        <input type="hidden" name="action" value="mot_de_passe">
+        {% for champ in mdp %}{% include "boutique/comptes/_champ.html" %}{% endfor %}
+        <button class="bouton" type="submit">Changer mon mot de passe</button>
+      </form>
+    </div>
+  </section>
+</div>
+{% endblock %}

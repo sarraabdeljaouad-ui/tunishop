@@ -1,0 +1,14 @@
+{% load boutique_extras %}<article class="carte">
+  <a href="{% url 'boutique:produit' c.id %}" class="carte__visuel" style="background:{{ c.fond }};color:{{ c.encre }}">
+    {% if c.badge %}<span class="badge">{{ c.badge }}</span>{% endif %}
+    {% if c.en_promo %}<span class="badge badge--promo">-{{ c.remise_pct }} %</span>{% endif %}
+    {% picto c.picto %}
+  </a>
+  <p class="carte__meta">{{ c.marque }} · {{ c.sous_categorie }}</p>
+  <a href="{% url 'boutique:produit' c.id %}" class="carte__nom">{{ c.nom }}</a>
+  <p class="carte__note">{% if c.nb_avis %}{% etoiles c.etoiles %} {{ c.note|floatformat:1 }} · {{ c.nb_avis }} avis{% else %}<span class="muet">Pas encore d'avis</span>{% endif %}</p>
+  <p class="carte__bas"><span class="prix{% if c.en_promo %} prix--promo{% endif %}">{{ c.prix|dt }}{% if c.en_promo %} <s class="prix-barre">{{ c.prix_catalogue|dt }}</s>{% endif %}</span>
+    {% if not c.en_stock %}<span class="etat etat--rupture">Rupture</span>
+    {% elif c.stock_faible %}<span class="etat etat--faible">Plus que {{ c.stock }} en stock</span>
+    {% else %}<span class="etat">En stock</span>{% endif %}</p>
+</article>

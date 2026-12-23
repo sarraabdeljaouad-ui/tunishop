@@ -1,0 +1,144 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}{{ p.nom_produit }}{% endblock %}
+{% block contenu %}
+<p class="fil">
+  <a href="{% url 'boutique:accueil' %}">Accueil</a> /
+  {% if rayon %}<a href="{% url 'boutique:rayon' rayon.slug %}">{{ rayon.libelle }}</a> /
+  <a href="{% url 'boutique:rayon' rayon.slug %}?sc={{ p.categorie_id }}">{{ p.categorie.sous_categorie }}</a> /{% endif %}
+  <strong>{{ p.nom_produit }}</strong>
+</p>
+
+<section class="fiche">
+  <div class="fiche__visuel" style="background:{{ c.fond }};color:{{ c.encre }}">
+    {% picto c.picto %}
+    <span class="fiche__mention">Visuel illustré</span>
+  </div>
+
+  <div class="fiche__infos">
+    <p class="carte__meta">{{ p.marque }} · Réf. {{ p.sku }}</p>
+    <h1>{{ p.nom_produit }}</h1>
+    <p class="fiche__note">
+      {% if c.nb_avis %}{% etoiles c.etoiles %} <strong>{{ c.note|floatformat:1 }}</strong> · {{ c.nb_avis }} avis{% else %}<span class="muet">Pas encore d'avis</span>{% endif %}
+      · {{ c.ventes|nombre }} vendus
+    </p>
+    {% if c.en_promo %}
+    <p class="fiche__prix prix--promo">{{ c.prix|dt }} <small>TTC</small>
+      <s class="prix-barre">{{ c.prix_catalogue|dt }}</s> <span class="pastille-promo">-{{ c.remise_pct }} %</span></p>
+    {% else %}
+    <p class="fiche__prix">{{ c.prix|dt }} <small>TTC</small></p>
+    {% endif %}
+
+    {% if not actif %}
+      <div class="alerte">Ce produit n'est plus vendu depuis le {{ p.date_arret|date:"d/m/Y" }}.</div>
+    {% else %}
+      {% if tailles %}
+        <p class="fiche__taille"><strong>{{ taille_libelle }}</strong></p>
+        <div class="tailles">{% for t in tailles %}<label><input type="radio" name="taille" value="{{ t }}" form="ajout"><span>{{ t }}</span></label>{% endfor %}</div>
+      {% endif %}
+      <div class="fiche__achat">
+        <form class="fiche__achat" id="ajout" method="post" action="{% url 'boutique:panier_ajouter' p.produit_id %}">{% csrf_token %}
+          <input type="hidden" name="retour" value="{{ request.get_full_path }}">
+          <div class="quantite"><button type="button" onclick="var q=this.nextElementSibling;q.value=Math.max(1,+q.value-1)">−</button><input type="number" name="quantite" value="1" min="1" max="{{ quantite_max }}" aria-label="Quantité"><button type="button" onclick="var q=this.previousElementSibling;q.value=Math.min({{ quantite_max }},+q.value+1)">+</button></div>
+          <button class="bouton bouton--large" type="submit" {% if not c.en_stock %}disabled{% endif %}>Ajouter au panier</button>
+        </form>
+        <form method="post" action="{% url 'boutique:favori_basculer' p.produit_id %}">{% csrf_token %}
+          <input type="hidden" name="retour" value="{{ request.get_full_path }}">
+          <button class="coeur {% if est_favori %}coeur--actif{% endif %}" type="submit" title="{% if est_favori %}Retirer des favoris{% else %}Ajouter aux favoris{% endif %}" aria-label="Favori">
+            <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+        </form>
+      </div>
+    {% endif %}
+
+    <div class="encadre">
+      <p class="encadre__ligne">
+        {% if not c.en_stock %}<span class="point point--rouge"></span><strong>Rupture de stock</strong>
+        {% elif c.stock_faible %}<span class="point point--orange"></span><strong>Plus que {{ c.stock }} en stock</strong>
+        {% else %}<span class="point"></span><strong>En stock</strong>{% endif %}
+        <small>Stock lu en temps réel</small>
+      </p>
+      <form class="encadre__ligne encadre__livraison" method="get">
+        <strong>Livraison à</strong>
+        <select name="gouv" onchange="this.form.submit()" aria-label="Gouvernorat de livraison">
+          {% for g in gouvernorats %}<option value="{{ g.gouvernorat_id }}" {% if g.gouvernorat_id == gouv.gouvernorat_id %}selected{% endif %}>{{ g.gouvernorat }}</option>{% endfor %}
+        </select>
+      </form>
+      {% if meilleur %}
+        <p class="encadre__texte">Livré en {{ meilleur.delai_median_j|floatformat:0 }} jours en général avec <strong>{{ meilleur.nom }}</strong>,
+          le transporteur le plus ponctuel de la région {{ gouv.region }} en 2025 ({{ meilleur.taux_retard|floatformat:1 }} % de colis en retard).</p>
+        <p class="source">Calcul : livraisons 2025 de la région {{ gouv.region }}, par transporteur</p>
+      {% endif %}
+      <div class="encadre__duo">
+        <p><strong>Paiement à la livraison</strong><br><small>ou carte, ou mobile</small></p>
+        <p><strong>Retour sous 14 jours</strong><br><small>voir les conditions de retour</small></p>
+      </div>
+    </div>
+
+    <details class="caracteristiques" open>
+      <summary>Caractéristiques</summary>
+      <dl>
+        <dt>Marque</dt><dd>{{ p.marque }}</dd>
+        <dt>Catégorie</dt><dd>{{ p.categorie.categorie }} › {{ p.categorie.sous_categorie }}</dd>
+        <dt>Référence</dt><dd>{{ p.sku }}</dd>
+        <dt>Poids</dt><dd>{{ p.poids_kg|floatformat:2 }} kg</dd>
+        <dt>En vente depuis</dt><dd>{{ p.date_lancement|date:"F Y" }}</dd>
+      </dl>
+    </details>
+  </div>
+</section>
+
+<section class="bloc avis" id="avis">
+  <div class="avis__synthese">
+    <h2>Avis clients</h2>
+    {% if c.nb_avis %}
+      <p class="avis__moyenne">{{ c.note|floatformat:1 }} <span>/ 5 · {{ c.nb_avis }} avis</span></p>
+      {% for n, nb, pct in repartition %}
+        <div class="barre"><span>{{ n }} ★</span><span class="barre__fond"><span style="width:{{ pct }}%"></span></span><span>{{ nb }}</span></div>
+      {% endfor %}
+    {% else %}
+      <p class="muet">Aucun avis pour l'instant.</p>
+    {% endif %}
+  </div>
+  {% if c.nb_avis %}
+  <div class="avis__liste">
+    <div class="rapides">
+      <a class="puce {% if filtre_avis == 'tous' %}puce--active{% endif %}" href="?avis=tous#avis">Tous</a>
+      <a class="puce {% if filtre_avis == '5' %}puce--active{% endif %}" href="?avis=5#avis">5 étoiles</a>
+      <a class="puce {% if filtre_avis == 'commentaires' %}puce--active{% endif %}" href="?avis=commentaires#avis">Avec commentaire</a>
+    </div>
+    <div class="avis__grille">
+      {% for a in avis %}
+        <article class="avis__carte">
+          <p class="avis__tete">{% etoiles a.note %}<span>{{ a.date_avis|date:"d/m/Y" }}</span></p>
+          <p>{% if a.commentaire %}{{ a.commentaire }}{% else %}<span class="muet">Note sans commentaire.</span>{% endif %}</p>
+          {% if a.achat_verifie %}<p class="avis__verifie">Achat vérifié</p>{% endif %}
+        </article>
+      {% empty %}
+        <p class="muet">Aucun avis avec ce filtre.</p>
+      {% endfor %}
+    </div>
+    {% if nb_avis_filtres > avis|length %}
+      <a class="bouton bouton--contour-fonce" href="?avis={{ filtre_avis }}&tous=1#avis">Voir les {{ nb_avis_filtres }} avis</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+
+{% if voisins %}
+<section class="bloc">
+  <h2>Tu aimeras aussi</h2>
+  <div class="grille-produits grille-produits--4">
+    {% for c in voisins %}{% include "boutique/_carte_produit.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if achetent_aussi %}
+<section class="bloc">
+  <h2>Les clients achètent aussi</h2>
+  <div class="grille-produits grille-produits--4">
+    {% for c in achetent_aussi %}{% include "boutique/_carte_produit.html" %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

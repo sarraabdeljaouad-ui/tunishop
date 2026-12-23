@@ -1,0 +1,9 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Mot de passe changé{% endblock %}
+{% block contenu %}
+<section class="chantier">
+  <h1>Mot de passe changé</h1>
+  <p>Tu peux te connecter avec ton nouveau mot de passe.</p>
+  <a class="bouton" href="{% url 'boutique:connexion' %}">Se connecter</a>
+</section>
+{% endblock %}

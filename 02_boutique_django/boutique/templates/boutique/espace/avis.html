@@ -1,0 +1,20 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}Mes avis{% endblock %}
+{% block contenu %}
+<div class="espace">
+  {% include "boutique/espace/_menu.html" %}
+  <section class="espace__corps">
+    <h1 class="espace__titre">Mes avis</h1>
+    {% for a in avis %}
+      <div class="encadre dernier-avis">
+        <div class="espace__section-tete"><a href="{% url 'boutique:produit' a.produit_id %}"><strong>{{ a.produit.nom_produit }}</strong></a><span class="muet">{{ a.date_avis|date:"d/m/Y" }} · commande {{ a.commande_id }}</span></div>
+        <p>{% etoiles a.note %}</p>
+        {% if a.commentaire %}<p>{{ a.commentaire }}</p>{% endif %}
+      </div>
+    {% empty %}
+      <p class="muet">Tu n'as encore donné aucun avis.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

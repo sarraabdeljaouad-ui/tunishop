@@ -1,0 +1,10 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Lien envoyé{% endblock %}
+{% block contenu %}
+<section class="chantier">
+  <h1>Vérifie ta boîte mail</h1>
+  <p>Un lien pour réactiver ton espace vient de partir à l'email de tes commandes. Il est valable une heure.</p>
+  <p class="muet">Projet de démonstration : aucun e-mail réel n'est envoyé, le message s'affiche dans la console du serveur.</p>
+  <a class="bouton" href="{% url 'boutique:connexion' %}">Retour à la connexion</a>
+</section>
+{% endblock %}

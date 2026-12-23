@@ -1,0 +1,47 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}Recherche{% endblock %}
+{% block contenu %}
+{% if not q %}
+  <section class="chantier">
+    <h1>Que cherches-tu ?</h1>
+    <p>Tape un produit, une marque ou une catégorie dans la barre de recherche.</p>
+    {% if populaires %}
+    <p class="recherches-populaires__titre">Les plus recherchés en ce moment :</p>
+    <div class="tete-rayon__puces" style="justify-content:center">
+      {% for terme, n in populaires %}<a class="puce" style="background:var(--fond)" href="?q={{ terme|urlencode }}">{{ terme }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </section>
+{% elif not nb_total %}
+  <section class="chantier">
+    <h1>Aucun résultat pour « {{ q }} »</h1>
+    <p>Vérifie l'orthographe, ou parcours un rayon :</p>
+    <div class="tete-rayon__puces" style="justify-content:center">
+      {% for r in rayons %}<a class="puce" style="background:{{ r.fond }}" href="{% url 'boutique:rayon' r.slug %}">{{ r.libelle }}</a>{% endfor %}
+    </div>
+    {% if populaires %}
+    <p class="recherches-populaires__titre">Les plus recherchés en ce moment :</p>
+    <div class="tete-rayon__puces" style="justify-content:center">
+      {% for terme, n in populaires %}<a class="puce" style="background:var(--fond)" href="?q={{ terme|urlencode }}">{{ terme }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </section>
+{% else %}
+  <h1 class="titre-recherche">{{ nb_resultats }} résultat{{ nb_resultats|pluralize }} pour « {% if correction %}{{ correction }}{% else %}{{ q }}{% endif %} »</h1>
+  {% if correction %}
+    <p class="correction">Tu as tapé « {{ q }} ». <a href="?q={{ q|urlencode }}&exact=1">Rechercher exactement « {{ q }} »</a></p>
+  {% endif %}
+  <div class="rapides">
+    {% for libelle, n, url, actif in rapides %}<a class="puce {% if actif %}puce--active{% endif %}" href="{{ url }}">{{ libelle }} · {{ n }}</a>{% endfor %}
+  </div>
+  {% if resultats %}
+    <div class="grille-produits grille-produits--recherche">
+      {% for c in resultats %}{% include "boutique/_carte_produit.html" %}{% endfor %}
+    </div>
+    {% if nb_resultats > 48 %}<p class="correction">Les 48 premiers résultats sont affichés : précise ta recherche.</p>{% endif %}
+  {% else %}
+    <div class="vide">Aucun produit avec ce filtre. <a href="?q={{ q|urlencode }}">Voir tout</a></div>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}Mon compte{% endblock %}
+{% block contenu %}
+<div class="espace">
+  {% include "boutique/espace/_menu.html" %}
+  <section class="espace__corps">
+    <h1 class="espace__titre">Bonjour {{ client.prenom }}</h1>
+
+    {% if en_cours %}
+    <a class="encadre carte-en-cours" href="{% url 'boutique:suivi' en_cours.c.commande_id %}">
+      <div class="carte-en-cours__tete"><h2>Commande en cours</h2><span class="statut statut--{{ en_cours.ton }}">{{ en_cours.statut }}</span></div>
+      <p class="muet">{{ en_cours.c.commande_id }} · {{ en_cours.c.nb_articles }} article{{ en_cours.c.nb_articles|pluralize }} · {{ en_cours.c.montant_total_ttc|dt }}</p>
+      <span class="progression"><span style="width: {{ en_cours.progression }}%"></span></span>
+      {% if en_cours.liv %}<p>Prévue le <strong>{{ en_cours.liv.date_livraison_prevue|date:"d/m/Y" }}</strong>{% if en_cours.date_depassee %} · <span class="orange">date prévue dépassée</span>{% endif %}</p>{% endif %}
+    </a>
+    {% endif %}
+
+    <div class="kpis">
+      <div class="kpi"><span>Commandes</span><strong>{{ kpi.nb_commandes }}</strong></div>
+      <div class="kpi"><span>Total des commandes livrées</span><strong>{{ kpi.total_livrees|dt }}</strong></div>
+      <div class="kpi"><span>Mode de paiement préféré</span><strong class="kpi__texte">{{ kpi.mode_prefere }}</strong></div>
+    </div>
+
+    <div class="espace__section-tete"><h2>Mes commandes</h2><a class="lien-bleu" href="{% url 'boutique:mes_commandes' %}">Tout voir</a></div>
+    {% include "boutique/espace/_tableau_commandes.html" %}
+
+    {% if a_racheter %}
+    <h2 class="espace__section">À racheter</h2>
+    <div class="grille-produits grille-produits--4">
+      {% for c in a_racheter %}{% include "boutique/_carte_produit.html" %}{% endfor %}
+    </div>
+    {% endif %}
+
+    {% if avis %}
+    <div class="encadre dernier-avis">
+      <div class="espace__section-tete"><h2>Mon dernier avis</h2><span class="muet">{{ avis.date_avis|date:"d/m/Y" }} · {{ avis.produit.nom_produit }}</span></div>
+      <p>{% etoiles avis.note %}</p>
+      {% if avis.commentaire %}<p>{{ avis.commentaire }}</p>{% endif %}
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

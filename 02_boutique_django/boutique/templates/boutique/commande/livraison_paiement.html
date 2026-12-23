@@ -1,0 +1,69 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}Livraison et paiement{% endblock %}
+{% block contenu %}
+{% include "boutique/commande/_etapes.html" with etape=2 %}
+<form method="post" class="paiement-grille" id="commande">{% csrf_token %}
+  <div>
+    <section class="bloc-commande">
+      <div class="bloc-commande__tete"><h2>1. Adresse de livraison</h2><a href="{% url 'boutique:commande_adresse' %}">+ Ajouter une autre adresse</a></div>
+      {% for a in adresses %}
+        <label class="choix {% if a == choisie %}choix--actif{% endif %}">
+          <input type="radio" name="adresse" value="{{ a.adresse_id }}" {% if a == choisie %}checked{% endif %}
+                 onchange="location.href='?adresse={{ a.adresse_id }}'">
+          <span><strong>{{ a.nom_complet }}</strong>{% if a.est_principale %} <em class="pastille-filtre">Adresse principale</em>{% endif %}<br>
+            {{ a.ligne_adresse }}<br>{{ a.ville }} · gouvernorat de {{ a.gouvernorat.gouvernorat }}<br>{{ a.telephone }}</span>
+        </label>
+      {% endfor %}
+    </section>
+
+    <section class="bloc-commande">
+      <div class="bloc-commande__tete"><h2>2. Mode de livraison</h2>
+        <span class="source">Calcul : retards {{ annee }}, région {{ choisie.gouvernorat.region }}, par transporteur</span></div>
+      {% for t in transporteurs %}
+        <label class="choix {% if t.recommande %}choix--actif{% endif %}">
+          <input type="radio" name="transporteur" value="{{ t.id }}" {% if t.recommande %}checked{% endif %}
+                 data-retard="{% if t.stats %}{{ t.stats.taux_retard|floatformat:1 }}{% else %}0{% endif %}" data-nom="{{ t.nom }}">
+          <span><strong>{{ t.nom }}</strong>{% if t.recommande %} <em class="badge-vert">Recommandé</em>{% endif %}<br>
+            <small>48 à 72 h ·
+            {% if t.fiable %}{{ t.stats.taux_retard|floatformat:1 }} % de colis en retard en {{ annee }} en {{ choisie.gouvernorat.region }}
+            {% elif t.stats %}trop peu de livraisons en {{ choisie.gouvernorat.region }} pour mesurer ({{ t.stats.livrees }} en {{ annee }})
+            {% else %}aucune livraison en {{ choisie.gouvernorat.region }} en {{ annee }}{% endif %}</small></span>
+          <span class="choix__prix">{% if d.frais == 0 %}<strong class="vert">Offerte</strong>{% else %}{{ d.frais|dt }}{% endif %}</span>
+        </label>
+      {% endfor %}
+      <div class="alerte alerte--retard" id="alerte-retard" hidden></div>
+    </section>
+
+    <section class="bloc-commande">
+      <h2>3. Paiement</h2>
+      <div class="modes">
+        {% for code, libelle, aide in modes %}
+          <label class="choix {% if code == habituel %}choix--actif{% endif %}">
+            <input type="radio" name="mode_paiement" value="{{ code }}" {% if code == habituel %}checked{% endif %}>
+            <span><strong>{{ libelle }}</strong><br><small>{{ aide }}{% if code == habituel %} Ton mode de paiement habituel.{% endif %}</small></span>
+          </label>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  {% include "boutique/commande/_recap_bouton.html" %}
+</form>
+<script>
+  (function () {
+    var f = document.getElementById("commande"), alerte = document.getElementById("alerte-retard");
+    function maj() {
+      f.querySelectorAll("label.choix").forEach(function (l) { l.classList.toggle("choix--actif", l.querySelector("input").checked); });
+      var t = f.querySelector("input[name=transporteur]:checked");
+      var taux = t ? parseFloat(t.dataset.retard.replace(",", ".")) : 0;
+      if (taux > {{ seuil_alerte }}) {
+        alerte.innerHTML = "<strong>Attention :</strong> avec " + t.dataset.nom + ", " + t.dataset.retard +
+          " % des colis sont arrivés en retard en {{ annee }} dans ta région. Le transporteur recommandé livre au même prix.";
+        alerte.hidden = false;
+      } else { alerte.hidden = true; }
+    }
+    f.addEventListener("change", maj); maj();
+  })();
+</script>
+{% endblock %}

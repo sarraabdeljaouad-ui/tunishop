@@ -1,0 +1,22 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}Annuler la commande {{ c.commande_id }}{% endblock %}
+{% block contenu %}
+<section class="suivi annulation">
+  <p class="fil"><a href="{% url 'boutique:compte' %}">Mon compte</a> / <a href="{% url 'boutique:mes_commandes' %}">Mes commandes</a> / <a href="{% url 'boutique:suivi' c.commande_id %}">{{ c.commande_id }}</a> / <span>Annuler</span></p>
+  <h1>Annuler la commande {{ c.commande_id }} ?</h1>
+  <p class="muet">Passée le {{ c.date_commande|date:"d/m/Y à H:i" }} · {{ c.nb_articles }} article{{ c.nb_articles|pluralize }} · {{ c.montant_total_ttc|dt }}</p>
+  <ul>
+    {% for l in lignes %}<li>{{ l.quantite }} × {{ l.produit.nom_produit }}</li>{% endfor %}
+  </ul>
+  <p>Ta commande n'est pas encore expédiée : tu peux l'annuler. Les articles retournent en stock et la livraison est supprimée.</p>
+  {% if paye_en_ligne %}
+    <p>Tu as déjà payé en ligne : tu seras remboursé sur le même moyen de paiement, sous 1 à 4 jours. <span class="muet">(Paiement simulé : aucun argent réel.)</span></p>
+  {% endif %}
+  <p><strong>L'annulation est définitive.</strong></p>
+  <div class="annulation__boutons">
+    <form method="post">{% csrf_token %}<button class="bouton bouton--danger" type="submit">Oui, annuler ma commande</button></form>
+    <a class="bouton bouton--contour-fonce" href="{% url 'boutique:suivi' c.commande_id %}">Non, garder ma commande</a>
+  </div>
+</section>
+{% endblock %}

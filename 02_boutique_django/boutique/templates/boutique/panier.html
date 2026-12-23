@@ -1,0 +1,83 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}Panier{% endblock %}
+{% block contenu %}
+<div class="panier__tete">
+  <h1>Ton panier <span>· {{ d.nb_articles }} article{{ d.nb_articles|pluralize }}</span></h1>
+  <div class="panier__liens">
+    {% if d.lignes %}
+    <form method="post" action="{% url 'boutique:panier_vider' %}" onsubmit="return confirm('Retirer tous les articles du panier ?')">{% csrf_token %}
+      <button class="lien lien--danger" type="submit">Vider le panier</button>
+    </form>
+    {% endif %}
+    <a href="{% url 'boutique:accueil' %}">Continuer mes achats</a>
+  </div>
+</div>
+
+{% if not d.lignes %}
+  <section class="chantier">
+    <h2>Ton panier est vide</h2>
+    <p>Parcours les rayons ou utilise la recherche pour trouver ton bonheur.</p>
+    <a class="bouton" href="{% url 'boutique:accueil' %}">Découvrir la boutique</a>
+  </section>
+{% else %}
+<div class="panier">
+  <section>
+    <div class="jauge {% if d.frais == 0 %}jauge--ok{% endif %}">
+      {% if d.frais == 0 %}<strong>La livraison t'est offerte.</strong> Ton panier dépasse 150 DT.
+      {% else %}Plus que <strong>{{ d.reste_pour_livraison_offerte|dt }}</strong> pour la livraison offerte.{% endif %}
+      <span class="jauge__barre"><span style="width:{{ d.progression }}%"></span></span>
+    </div>
+
+    {% for x in d.lignes %}
+      <article class="ligne-panier">
+        <a href="{% url 'boutique:produit' x.c.id %}" class="ligne-panier__visuel" style="background:{{ x.c.fond }};color:{{ x.c.encre }}">{% picto x.c.picto %}</a>
+        <div class="ligne-panier__infos">
+          <p class="carte__meta">{{ x.c.marque }} · {{ x.c.sous_categorie }}</p>
+          <a class="carte__nom" href="{% url 'boutique:produit' x.c.id %}">{{ x.c.nom }}</a>
+          {% if x.ligne.taille %}<p class="ligne-panier__taille">Taille {{ x.ligne.taille }}</p>{% endif %}
+          {% if x.c.en_promo %}<p class="ligne-panier__promo">{{ x.c.prix|dt }} <s class="prix-barre">{{ x.c.prix_catalogue|dt }}</s> · -{{ x.c.remise_pct }} %</p>{% endif %}
+          {% if x.stock_insuffisant %}<p class="etat etat--rupture">Plus que {{ x.c.stock }} en stock</p>
+          {% elif x.c.stock_faible %}<p class="etat etat--faible">Plus que {{ x.c.stock }} en stock</p>
+          {% else %}<p class="etat">En stock</p>{% endif %}
+          <div class="ligne-panier__actions">
+            <form method="post" action="{% url 'boutique:panier_de_cote' x.ligne.ligne_panier_id %}">{% csrf_token %}<button class="lien" type="submit">Mettre de côté</button></form>
+            <form method="post" action="{% url 'boutique:panier_supprimer' x.ligne.ligne_panier_id %}">{% csrf_token %}<button class="lien" type="submit">Supprimer</button></form>
+          </div>
+        </div>
+        <form class="quantite" method="post" action="{% url 'boutique:panier_modifier' x.ligne.ligne_panier_id %}">{% csrf_token %}
+          <button type="submit" name="quantite" value="{{ x.ligne.quantite|add:'-1' }}" aria-label="Retirer un">−</button>
+          <span>{{ x.ligne.quantite }}</span>
+          <button type="submit" name="quantite" value="{{ x.ligne.quantite|add:'1' }}" aria-label="Ajouter un">+</button>
+        </form>
+        <p class="ligne-panier__montant">{{ x.montant|dt }}</p>
+        <form class="ligne-panier__corbeille" method="post" action="{% url 'boutique:panier_supprimer' x.ligne.ligne_panier_id %}">{% csrf_token %}
+          <button type="submit" title="Retirer du panier" aria-label="Retirer {{ x.c.nom }} du panier">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>
+          </button>
+        </form>
+      </article>
+    {% endfor %}
+  </section>
+
+  <aside class="recap">
+    <h2>Récapitulatif</h2>
+    <p class="recap__ligne"><span>Sous-total ({{ d.nb_articles }} article{{ d.nb_articles|pluralize }})</span><span>{{ d.sous_total|dt }}</span></p>
+    {% if d.coupon %}
+      <p class="recap__ligne recap__remise"><span>Code {{ d.coupon.code_coupon }}</span><span>− {{ d.remise|dt }}</span></p>
+      <form method="post" action="{% url 'boutique:panier_coupon_retirer' %}" class="recap__retirer">{% csrf_token %}<button class="lien" type="submit">Retirer le code</button></form>
+    {% endif %}
+    <p class="recap__ligne"><span>Livraison</span><span>{% if d.frais == 0 %}<strong class="vert">Offerte</strong>{% else %}{{ d.frais|dt }}{% endif %}</span></p>
+    {% if d.alerte_coupon %}<p class="champ__erreur">{{ d.alerte_coupon }}</p>{% endif %}
+    {% if not d.coupon %}
+      <form class="recap__coupon" method="post" action="{% url 'boutique:panier_coupon' %}">{% csrf_token %}
+        <input type="text" name="code" placeholder="Code promo" aria-label="Code promo"><button type="submit">Appliquer</button>
+      </form>
+    {% endif %}
+    <p class="recap__total"><span>Total TTC</span><span>{{ d.total|dt }}</span></p>
+    <a class="bouton bouton--large" href="{% url 'boutique:commande' %}">Passer la commande</a>
+    <p class="recap__note">Paiement sécurisé · à la livraison possible</p>
+  </aside>
+</div>
+{% endif %}
+{% endblock %}

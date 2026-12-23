@@ -1,0 +1,9 @@
+{% extends "boutique/base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block contenu %}
+<section class="chantier">
+  <h1>{{ titre }}</h1>
+  <p>{% if texte %}{{ texte }}{% else %}Cette page arrive à la sous-étape {{ sous_etape }}.{% endif %}</p>
+  <a class="bouton" href="{% url 'boutique:accueil' %}">Retour à l'accueil</a>
+</section>
+{% endblock %}

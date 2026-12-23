@@ -1,0 +1,10 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Service client{% endblock %}
+{% block contenu %}
+<section class="chantier">
+  <h1>Service client</h1>
+  <p>Une question sur une commande ? Connecte-toi : ta demande sera liée à la commande, et la réponse s'affichera dans « Mes demandes », dans ton espace.</p>
+  <p class="muet">Aucun e-mail n'est envoyé. N'écris jamais de numéro de carte ni de mot de passe dans une demande.</p>
+  <a class="bouton" href="{% url 'boutique:connexion' %}?next={% url 'boutique:mes_demandes' %}">Se connecter</a>
+</section>
+{% endblock %}

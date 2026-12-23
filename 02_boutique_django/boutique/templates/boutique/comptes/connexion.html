@@ -1,0 +1,18 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Connexion{% endblock %}
+{% block contenu %}
+<section class="formulaire">
+  <h1>Connexion</h1>
+  <form method="post">{% csrf_token %}
+    {% for e in form.non_field_errors %}<p class="alerte">{{ e }}</p>{% endfor %}
+    {% for champ in form %}{% include "boutique/comptes/_champ.html" %}{% endfor %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="bouton bouton--large" type="submit">Se connecter</button>
+  </form>
+  <p><a href="{% url 'boutique:mdp_oublie' %}">Mot de passe oublié ?</a></p>
+  <div class="formulaire__autres">
+    <p><strong>Nouveau chez TuniShop ?</strong> <a href="{% url 'boutique:inscription' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Créer un compte</a></p>
+    <p><strong>Tu as déjà commandé sans compte ?</strong> <a href="{% url 'boutique:reactivation' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Réactiver ton espace</a></p>
+  </div>
+</section>
+{% endblock %}

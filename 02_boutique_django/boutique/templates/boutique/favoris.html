@@ -1,0 +1,20 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}Mes favoris{% endblock %}
+{% block contenu %}
+<h1>Mes favoris</h1>
+{% if favoris %}
+  <div class="grille-produits grille-produits--recherche">
+    {% for c in favoris %}
+      <div>
+        {% include "boutique/_carte_produit.html" %}
+        <form method="post" action="{% url 'boutique:favori_basculer' c.id %}">{% csrf_token %}
+          <input type="hidden" name="retour" value="{% url 'boutique:favoris' %}"><button class="lien" type="submit">Retirer des favoris</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="muet">Aucun favori pour l'instant. Clique sur le cœur d'une fiche produit pour en ajouter.</p>
+{% endif %}
+{% endblock %}

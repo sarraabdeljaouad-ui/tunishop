@@ -1,0 +1,25 @@
+{% load boutique_extras %}
+<div class="tableau-commandes">
+  <table>
+    <thead><tr><th>Commande</th><th>Date</th><th>Statut</th><th>Transporteur</th><th class="droite">Montant</th><th></th></tr></thead>
+    <tbody>
+    {% for x in commandes %}
+      <tr>
+        <td><a href="{% url 'boutique:suivi' x.c.commande_id %}"><strong>{{ x.c.commande_id }}</strong></a></td>
+        <td class="muet">{{ x.c.date_commande|date:"d/m/Y" }}</td>
+        <td><span class="statut statut--{{ x.ton }}">{{ x.statut }}</span></td>
+        <td>{% if x.liv %}{{ x.liv.transporteur.nom_transporteur }}{% endif %}</td>
+        <td class="droite"><strong>{{ x.c.montant_total_ttc|dt }}</strong></td>
+        <td class="droite">
+          {% if x.annulable %}<a class="lien lien--danger lien--petit" href="{% url 'boutique:annuler_commande' x.c.commande_id %}">Annuler</a>&nbsp;&nbsp;{% endif %}
+          {% if x.action == "suivre" %}<a class="lien-bleu" href="{% url 'boutique:suivi' x.c.commande_id %}">Suivre</a>
+          {% elif x.action == "racheter" %}<form method="post" action="{% url 'boutique:racheter' x.c.commande_id %}" class="en-ligne">{% csrf_token %}<button class="lien lien-bleu" type="submit">Racheter</button></form>
+          {% else %}<a class="lien-bleu" href="{% url 'boutique:suivi' x.c.commande_id %}">Voir</a>{% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="6" class="muet">Aucune commande pour l'instant.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,11 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Nouvelle adresse{% endblock %}
+{% block contenu %}
+<section class="formulaire formulaire--large">
+  <h1>Adresse de livraison</h1>
+  <form method="post" class="formulaire__grille">{% csrf_token %}
+    {% for champ in form %}{% include "boutique/comptes/_champ.html" %}{% endfor %}
+    <button class="bouton bouton--large" type="submit">Enregistrer l'adresse</button>
+  </form>
+</section>
+{% endblock %}

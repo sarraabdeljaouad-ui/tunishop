@@ -16,7 +16,7 @@ Le dépôt suit le chemin de la donnée.
 |---|---|---|
 | [00_cadrage](00_cadrage) | Note de cadrage, besoins, business case, registre des décisions | Fait |
 | [01_donnees_reference](01_donnees_reference) | Données 2023 à 2025, extrait sale, générateur, contrôle | Fait |
-| [02_boutique_django](02_boutique_django) | Boutique en ligne et base vivante | À venir |
+| [02_boutique_django](02_boutique_django) | Boutique en ligne et base vivante | Fait |
 | [03_simulation](03_simulation) | Activité simulée de 2026 | À venir |
 | [04_staging](04_staging) | Lecture des changements, nettoyage, intégration | À venir |
 | [05_entrepot_dwh](05_entrepot_dwh) | Entrepôt en étoile, chargement SSIS | À venir |
@@ -28,7 +28,7 @@ Le dépôt suit le chemin de la donnée.
 | [11_qualite_derive](11_qualite_derive) | Contrôles de nuit, suivi de la dérive | À venir |
 | [12_recette](12_recette) | Une recette par étape, puis de bout en bout | En cours |
 | [docs](docs) | Architecture, dictionnaire, indicateurs, règles, lignage | Fait |
-| [installation](installation) | Création des bases et des droits | À venir |
+| [installation](installation) | Création des bases et des droits | En cours |
 
 ## Vérifier les données
 

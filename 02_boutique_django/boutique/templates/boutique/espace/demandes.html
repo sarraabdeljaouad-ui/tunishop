@@ -1,0 +1,33 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Mes demandes{% endblock %}
+{% block contenu %}
+<div class="espace">
+  {% include "boutique/espace/_menu.html" %}
+  <section class="espace__corps">
+    <div class="espace__section-tete">
+      <h1 class="espace__titre">Mes demandes</h1>
+      <a class="bouton" href="{% url 'boutique:nouvelle_demande' %}">Nouvelle demande</a>
+    </div>
+    <p class="muet">Le service client te répond ici. Aucun e-mail n'est envoyé.</p>
+    {% for d in demandes %}
+      <div class="encadre dernier-avis">
+        <div class="espace__section-tete">
+          <strong>{{ d.demande_id }} · {{ d.get_motif_display }}</strong>
+          <span class="muet">{{ d.date_demande|date:"d/m/Y à H\hi" }} · commande <a href="{% url 'boutique:suivi' d.commande_id %}">{{ d.commande_id }}</a> · {{ d.get_statut_display }}</span>
+        </div>
+        <p>{{ d.message|linebreaksbr }}</p>
+        {% if d.reponse %}
+          <div class="encadre">
+            <p class="muet">Réponse du service client{% if d.date_reponse %}, le {{ d.date_reponse|date:"d/m/Y" }}{% endif %}</p>
+            <p>{{ d.reponse|linebreaksbr }}</p>
+          </div>
+        {% elif d.statut == "ouverte" %}
+          <p class="muet">En attente de réponse.</p>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p class="muet">Tu n'as encore envoyé aucune demande.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "boutique/base.html" %}
+{% block titre %}{{ titre }}{% endblock %}
+{% block contenu %}
+<div class="espace">
+  {% include "boutique/espace/_menu.html" %}
+  <section class="espace__corps">
+    <h1 class="espace__titre">{{ titre }}</h1>
+    <p class="muet">{{ quand }}</p>
+  </section>
+</div>
+{% endblock %}

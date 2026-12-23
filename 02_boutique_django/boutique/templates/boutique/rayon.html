@@ -1,0 +1,91 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}{{ rayon.libelle }}{% endblock %}
+{% block contenu %}
+<p class="fil"><a href="{% url 'boutique:accueil' %}">Accueil</a> / <strong>{{ rayon.libelle }}</strong></p>
+
+<section class="tete-rayon" style="background:{{ rayon.fond }}">
+  <div>
+    <h1>{{ rayon.libelle }}</h1>
+    <p>{{ nb_total }} produits de {{ nb_marques }} marques, de {{ prix_bornes.0|dt }} à {{ prix_bornes.1|dt }}.</p>
+  </div>
+  <div class="tete-rayon__puces">
+    {% for cid, nom, n in facettes.sous_categories %}
+      <a class="puce {% if cid in f.sc %}puce--active{% endif %}" href="?sc={{ cid }}">{{ nom }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="catalogue">
+  <form class="filtres" method="get" id="filtres">
+    <div class="filtres__tete"><h2>Filtres</h2><a href="?">Tout effacer</a></div>
+
+    <fieldset><legend>Type de produit</legend>
+      {% for cid, nom, n in facettes.sous_categories %}
+        <label><input type="checkbox" name="sc" value="{{ cid }}" {% if cid in f.sc %}checked{% endif %}> {{ nom }} <span>{{ n }}</span></label>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset><legend>Marque</legend>
+      {% for m, n in facettes.marques %}
+        <label {% if forloop.counter > 8 and m not in f.marque %}class="en-plus"{% endif %}><input type="checkbox" name="marque" value="{{ m }}" {% if m in f.marque %}checked{% endif %}> {{ m }} <span>{{ n }}</span></label>
+      {% endfor %}
+      {% if facettes.marques|length > 8 %}<button type="button" class="lien" onclick="this.closest('fieldset').classList.toggle('ouvert')">Voir toutes les marques</button>{% endif %}
+    </fieldset>
+
+    <fieldset><legend>Prix (DT)</legend>
+      <div class="filtres__prix">
+        <input type="number" name="prix_min" min="0" step="1" value="{{ f.prix_min|default_if_none:'' }}" placeholder="{{ prix_bornes.0|floatformat:0 }}" aria-label="Prix minimum">
+        <span>à</span>
+        <input type="number" name="prix_max" min="0" step="1" value="{{ f.prix_max|default_if_none:'' }}" placeholder="{{ prix_bornes.1|floatformat:0 }}" aria-label="Prix maximum">
+      </div>
+      <button class="lien" type="submit">Appliquer le prix</button>
+    </fieldset>
+
+    <fieldset><legend>Note client</legend>
+      <label><input type="radio" name="note" value="4" {% if f.note == 4 %}checked{% endif %}> {% etoiles 4 %} et plus <span>{{ facettes.note_4 }}</span></label>
+      <label><input type="radio" name="note" value="3" {% if f.note == 3 %}checked{% endif %}> {% etoiles 3 %} et plus <span>{{ facettes.note_3 }}</span></label>
+    </fieldset>
+
+    <fieldset><legend>Disponibilité</legend>
+      <label><input type="checkbox" name="en_stock" value="1" {% if f.en_stock %}checked{% endif %}> En stock <span>{{ facettes.en_stock }}</span></label>
+      <label><input type="checkbox" name="livraison_offerte" value="1" {% if f.livraison_offerte %}checked{% endif %}> Livraison offerte (150 DT et plus) <span>{{ facettes.livraison_offerte }}</span></label>
+    </fieldset>
+    <noscript><button class="bouton" type="submit">Filtrer</button></noscript>
+  </form>
+
+  <section class="resultats">
+    <div class="resultats__tete">
+      <strong>{{ nb_resultats }} résultat{{ nb_resultats|pluralize }}</strong>
+      {% for libelle, url in pastilles %}<a class="pastille-filtre" href="{{ url }}">{{ libelle }} ×</a>{% endfor %}
+    </div>
+    <label class="tri">Trier par
+      <select name="tri" form="filtres" onchange="this.form.submit()">
+        {% for code, libelle in tris %}<option value="{{ code }}" {% if f.tri == code %}selected{% endif %}>{{ libelle }}</option>{% endfor %}
+      </select>
+    </label>
+
+    {% if page.object_list %}
+      <div class="grille-produits">
+        {% for c in page.object_list %}{% include "boutique/_carte_produit.html" %}{% endfor %}
+      </div>
+    {% else %}
+      <div class="vide">Aucun produit ne correspond à ces filtres. <a href="?">Tout effacer</a></div>
+    {% endif %}
+
+    {% if page.paginator.num_pages > 1 %}
+      <nav class="pagination">
+        {% if page.has_previous %}<a href="?{{ parametres }}&page={{ page.previous_page_number }}">← Précédent</a>{% endif %}
+        <span>Page {{ page.number }} sur {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a href="?{{ parametres }}&page={{ page.next_page_number }}">Suivant →</a>{% endif %}
+      </nav>
+    {% endif %}
+  </section>
+</div>
+
+<script>
+  // Une case cochée relance la recherche ; le prix attend le bouton « Appliquer ».
+  document.querySelectorAll('#filtres input[type=checkbox], #filtres input[type=radio]')
+    .forEach(function (e) { e.addEventListener('change', function () { e.form.submit(); }); });
+</script>
+{% endblock %}

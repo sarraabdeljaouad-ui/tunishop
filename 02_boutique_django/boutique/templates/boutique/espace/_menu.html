@@ -1,0 +1,21 @@
+{% load boutique_extras %}
+<aside class="espace__menu">
+  <div class="espace__identite">
+    <span class="espace__avatar">{{ client.prenom|slice:":1" }}{{ client.nom|slice:":1" }}</span>
+    <div><strong>{{ client.prenom }} {{ client.nom }}</strong>
+      <small>{% if client.genre == "F" %}Cliente{% else %}Client{% endif %} depuis {{ client.date_inscription|date:"F Y" }}</small></div>
+  </div>
+  <nav>
+    <a href="{% url 'boutique:compte' %}" {% if onglet == "ensemble" %}class="actif"{% endif %}>Vue d'ensemble</a>
+    <a href="{% url 'boutique:mes_commandes' %}" {% if onglet == "commandes" %}class="actif"{% endif %}>Mes commandes</a>
+    <a href="{% url 'boutique:favoris' %}">Mes favoris</a>
+    <a href="{% url 'boutique:mes_adresses' %}" {% if onglet == "adresses" %}class="actif"{% endif %}>Mes adresses</a>
+    <a href="{% url 'boutique:mes_avis' %}" {% if onglet == "avis" %}class="actif"{% endif %}>Mes avis</a>
+    <a href="{% url 'boutique:mes_demandes' %}" {% if onglet == "demandes" %}class="actif"{% endif %}>Mes demandes</a>
+    <a href="{% url 'boutique:mes_avantages' %}" {% if onglet == "avantages" %}class="actif"{% endif %}>Mes avantages</a>
+    <a href="{% url 'boutique:parametres' %}" {% if onglet == "parametres" %}class="actif"{% endif %}>Paramètres</a>
+  </nav>
+  <form method="post" action="{% url 'boutique:deconnexion' %}">{% csrf_token %}
+    <button class="lien espace__sortie" type="submit">Se déconnecter</button>
+  </form>
+</aside>

@@ -1,0 +1,15 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Mot de passe oublié{% endblock %}
+{% block contenu %}
+<section class="formulaire">
+  <h1>Mot de passe oublié</h1>
+  <p class="muet">Donne l'email de ton compte : tu recevras un lien pour choisir un nouveau mot de passe. Le lien est valable une heure.</p>
+  <form method="post">{% csrf_token %}
+    {% for champ in form %}{% include "boutique/comptes/_champ.html" %}{% endfor %}
+    <button class="bouton bouton--large" type="submit">Recevoir le lien</button>
+  </form>
+  <div class="formulaire__autres">
+    <p><strong>Tu as déjà commandé sans compte ?</strong> <a href="{% url 'boutique:reactivation' %}">Réactiver ton espace</a></p>
+  </div>
+</section>
+{% endblock %}

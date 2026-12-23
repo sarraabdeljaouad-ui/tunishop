@@ -1,0 +1,19 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Mes commandes{% endblock %}
+{% block contenu %}
+<div class="espace">
+  {% include "boutique/espace/_menu.html" %}
+  <section class="espace__corps">
+    <h1 class="espace__titre">Mes commandes</h1>
+    <p class="muet">{{ page.paginator.count }} commande{{ page.paginator.count|pluralize }}, de la plus récente à la plus ancienne.</p>
+    {% include "boutique/espace/_tableau_commandes.html" %}
+    {% if page.has_other_pages %}
+    <nav class="pagination">
+      {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">Précédente</a>{% endif %}
+      <span>Page {{ page.number }} sur {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a href="?page={{ page.next_page_number }}">Suivante</a>{% endif %}
+    </nav>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

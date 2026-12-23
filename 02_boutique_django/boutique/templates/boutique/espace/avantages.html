@@ -1,0 +1,36 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}Mes avantages{% endblock %}
+{% block contenu %}
+<div class="espace">
+  {% include "boutique/espace/_menu.html" %}
+  <section class="espace__corps">
+    <h1 class="espace__titre">Mes avantages</h1>
+
+    <div class="encadre niveau niveau--{{ fidelite.niveau }}">
+      <div class="espace__section-tete"><h2>Mon niveau de fidélité</h2>
+        {% if fidelite.date_photo %}<span class="muet">au {{ fidelite.date_photo|date:"d/m/Y" }}</span>{% endif %}</div>
+      <p class="niveau__libelle">{{ fidelite.libelle }}</p>
+      {% if fidelite.niveau == "aucun" %}
+        <p class="muet">Ton niveau apparaît dès que tu as commandé au cours des 12 derniers mois.</p>
+      {% else %}
+        <p class="muet">Il suit tes commandes des 12 derniers mois : leur nombre, leur montant et la date de la dernière. Il est recalculé à chaque mise à jour de la boutique.</p>
+      {% endif %}
+    </div>
+
+    <h2 class="espace__section">Mes codes promo</h2>
+    {% if coupons %}
+      <div class="encadre">
+        {% for k in coupons %}
+        <p class="encadre__ligne"><strong>{{ k.code_coupon }}</strong>
+          <span>{% if k.type_remise == "pourcentage" %}-{{ k.valeur|floatformat:"0" }} %{% if k.plafond_remise_ttc %} (jusqu'à {{ k.plafond_remise_ttc|dt }}){% endif %}{% else %}-{{ k.valeur|dt }}{% endif %}{% if k.montant_min_ttc %} dès {{ k.montant_min_ttc|dt }} d'achats{% endif %}{% if k.reserve_premiere_commande %} · première commande{% endif %}</span>
+          <small>{% if k.date_fin %}jusqu'au {{ k.date_fin|date:"d/m/Y" }}{% else %}sans date de fin{% endif %}</small></p>
+        {% endfor %}
+      </div>
+      <p class="muet">À saisir dans ton panier, un code par commande.</p>
+    {% else %}
+      <div class="vide">Aucun code promo valable aujourd'hui.</div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

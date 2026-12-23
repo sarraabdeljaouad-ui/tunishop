@@ -1,0 +1,10 @@
+Bonjour,
+
+Tu as demandé à changer le mot de passe de ton compte TuniShop.
+Ouvre ce lien pour en choisir un nouveau (valable une heure) :
+
+{{ protocol }}://{{ domain }}{% url 'boutique:mdp_reinitialiser' uidb64=uid token=token %}
+
+Si tu n'as rien demandé, ignore ce message : ton mot de passe ne change pas.
+
+L'équipe TuniShop

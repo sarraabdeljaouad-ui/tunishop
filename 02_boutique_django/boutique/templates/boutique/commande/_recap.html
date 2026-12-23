@@ -1,0 +1,15 @@
+{% load boutique_extras %}<aside class="recap">
+  <h2>Ta commande</h2>
+  {% for x in d.lignes %}
+    <div class="recap__article">
+      <span class="recap__mini" style="background:{{ x.c.fond }};color:{{ x.c.encre }}">{% picto x.c.picto %}<b>{{ x.ligne.quantite }}</b></span>
+      <span>{{ x.c.nom }}{% if x.ligne.taille %} · {{ x.ligne.taille }}{% endif %}</span>
+      <strong>{{ x.montant|dt }}</strong>
+    </div>
+  {% endfor %}
+  <p class="recap__ligne"><span>Sous-total</span><span>{{ d.sous_total|dt }}</span></p>
+  {% if d.coupon %}<p class="recap__ligne recap__remise"><span>Code {{ d.coupon.code_coupon }}</span><span>− {{ d.remise|dt }}</span></p>{% endif %}
+  <p class="recap__ligne"><span>Livraison</span><span>{% if d.frais == 0 %}<strong class="vert">Offerte</strong>{% else %}{{ d.frais|dt }}{% endif %}</span></p>
+  <p class="recap__total"><span>Total TTC</span><span>{{ d.total|dt }}</span></p>
+  {% block bouton %}{% endblock %}
+</aside>

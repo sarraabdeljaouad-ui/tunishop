@@ -1,0 +1,19 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Nouveau mot de passe{% endblock %}
+{% block contenu %}
+{% if validlink %}
+<section class="formulaire">
+  <h1>Nouveau mot de passe</h1>
+  <form method="post">{% csrf_token %}
+    {% for champ in form %}{% include "boutique/comptes/_champ.html" %}{% endfor %}
+    <button class="bouton bouton--large" type="submit">Enregistrer</button>
+  </form>
+</section>
+{% else %}
+<section class="chantier">
+  <h1>Lien expiré</h1>
+  <p>Ce lien n'est plus valable : il a déjà servi, il a plus d'une heure, ou il a été copié en partie.</p>
+  <a class="bouton" href="{% url 'boutique:mdp_oublie' %}">Demander un nouveau lien</a>
+</section>
+{% endif %}
+{% endblock %}

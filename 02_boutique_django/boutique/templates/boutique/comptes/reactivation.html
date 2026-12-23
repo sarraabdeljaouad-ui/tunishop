@@ -1,0 +1,14 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Réactiver ton espace{% endblock %}
+{% block contenu %}
+<section class="formulaire">
+  <h1>Réactiver ton espace</h1>
+  <p class="formulaire__intro">Tu as déjà commandé chez TuniShop ? Donne l'email et le téléphone de tes commandes :
+    nous t'envoyons un lien pour choisir ton mot de passe.</p>
+  <form method="post">{% csrf_token %}
+    {% for e in form.non_field_errors %}<p class="alerte">{{ e }}</p>{% endfor %}
+    {% for champ in form %}{% include "boutique/comptes/_champ.html" %}{% endfor %}
+    <button class="bouton bouton--large" type="submit">Recevoir le lien</button>
+  </form>
+</section>
+{% endblock %}

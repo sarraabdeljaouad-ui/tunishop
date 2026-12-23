@@ -1,0 +1,9 @@
+<div class="etapes">
+  <ol>
+    <li class="fait">Panier</li>
+    <li class="{% if etape > 2 %}fait{% elif etape == 2 %}actif{% endif %}">Livraison</li>
+    <li class="{% if etape > 3 %}fait{% elif etape == 3 %}actif{% endif %}">Paiement</li>
+    <li class="{% if etape == 4 %}actif{% endif %}">Confirmation</li>
+  </ol>
+  <span class="etapes__secu">Paiement sécurisé</span>
+</div>

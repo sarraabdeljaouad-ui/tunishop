@@ -1,0 +1,94 @@
+{% load static boutique_extras %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}TuniShop{% endblock %} · TuniShop</title>
+  <link rel="stylesheet" href="{% static_versionne 'boutique/css/tunishop.css' %}">
+</head>
+<body>
+  <div class="bandeau">
+    <span>Livraison offerte dès 150 DT d'achat</span>
+    <span class="bandeau__accent">Paiement à la livraison partout en Tunisie</span>
+    <span>Retours sous 14 jours</span>
+  </div>
+
+  <header class="entete">
+    <div class="conteneur entete__ligne">
+      <a class="logo" href="{% url 'boutique:accueil' %}"><span class="logo__carre">TS</span>TuniShop</a>
+      <form class="recherche" action="{% url 'boutique:recherche' %}" method="get" role="search">
+        <svg viewBox="0 0 24 24" class="recherche__loupe" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Rechercher parmi {{ nb_produits_actifs }} produits" aria-label="Rechercher" autocomplete="off" id="champ-recherche">
+        <button type="submit">Rechercher</button>
+        <div class="suggestions" id="suggestions" hidden></div>
+      </form>
+      <nav class="raccourcis" aria-label="Mon espace">
+        <a href="{% url 'boutique:compte' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>{% if user.is_authenticated %}{{ user.client.prenom|default:"Compte" }}{% else %}Compte{% endif %}</a>
+        <a href="{% url 'boutique:favoris' %}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Favoris</a>
+        <a href="{% url 'boutique:panier' %}" class="raccourcis__panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.5a1.5 1.5 0 0 1-1.5 1.5H7.7a1.5 1.5 0 0 1-1.5-1.5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Panier<span class="pastille">{{ panier_nb_articles }}</span></a>
+      </nav>
+    </div>
+    <nav class="conteneur menu" aria-label="Rayons">
+      {% for r in rayons_menu %}
+        <a href="{% url 'boutique:rayon' r.slug %}" {% if rayon_actif == r.slug %}class="actif"{% endif %}>{{ r.libelle }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+
+  <main class="conteneur contenu">
+    {% for m in messages %}<p class="message message--{{ m.tags }}">{{ m }}</p>{% endfor %}
+    {% block contenu %}{% endblock %}
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied__haut">
+      <div class="pied__marque">
+        <p class="pied__logo">TuniShop</p>
+        <p>Le grand magasin en ligne de la Tunisie. Livré partout, payé à la livraison si tu préfères.</p>
+        <form class="pied__lettre" onsubmit="return false;">
+          <input type="email" placeholder="Ton adresse e-mail" aria-label="Adresse e-mail">
+          <button type="submit" disabled title="Lettre d'information : hors du périmètre du projet">S'inscrire</button>
+        </form>
+      </div>
+      <div class="pied__colonnes">
+        <div><p class="pied__titre">Aide</p><a href="{% url 'boutique:mes_commandes' %}">Suivre ma commande</a><a href="#">Livraison et frais</a><a href="#">Retours et remboursements</a><a href="#">Paiement à la livraison</a><a href="#">Nous contacter</a></div>
+        <div><p class="pied__titre">Boutique</p><a href="#">Nouveautés</a><a href="#">Meilleures ventes</a><a href="#">Fait en Tunisie</a><a href="#">Cartes cadeaux</a></div>
+        <div><p class="pied__titre">TuniShop</p><a href="#">Qui sommes-nous</a><a href="#">Vendre sur TuniShop</a><a href="#">Recrutement</a><a href="#">Mentions légales</a></div>
+      </div>
+    </div>
+    <div class="conteneur pied__bas">
+      <span>© {% now "Y" %} TuniShop · projet de portfolio, aucune vente réelle</span>
+      <span>Paiement : à la livraison · carte bancaire · carte prépayée · portefeuille mobile</span>
+    </div>
+  </footer>
+  <script>
+  // Liste déroulante de la recherche : suggestions et 3 produits, pendant la frappe.
+  (function () {
+    var champ = document.getElementById("champ-recherche"), boite = document.getElementById("suggestions");
+    var url = "{% url 'boutique:suggestions' %}", urlRecherche = "{% url 'boutique:recherche' %}", minuterie;
+    function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+    champ.addEventListener("input", function () {
+      clearTimeout(minuterie);
+      var q = champ.value.trim();
+      if (q.length < 2) { boite.hidden = true; return; }
+      minuterie = setTimeout(function () {
+        fetch(url + "?q=" + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (d) {
+          if (!d.suggestions.length) { boite.hidden = true; return; }
+          var h = '<div class="suggestions__col"><p>Suggestions</p>';
+          d.suggestions.forEach(function (s) {
+            h += '<a href="' + urlRecherche + '?q=' + encodeURIComponent(s.texte) + '">' + esc(s.texte) + '<span>' + s.nb + ' produit' + (s.nb > 1 ? 's' : '') + '</span></a>';
+          });
+          h += '</div><div class="suggestions__col"><p>Produits</p>';
+          d.produits.forEach(function (p) {
+            h += '<a href="/produit/' + encodeURIComponent(p.id) + '/">' + esc(p.nom) + '<span>' + esc(p.prix) + '</span></a>';
+          });
+          boite.innerHTML = h + '</div>';
+          boite.hidden = false;
+        });
+      }, 180);
+    });
+    document.addEventListener("click", function (e) { if (!boite.contains(e.target) && e.target !== champ) boite.hidden = true; });
+  })();
+  </script>
+</body>
+</html>

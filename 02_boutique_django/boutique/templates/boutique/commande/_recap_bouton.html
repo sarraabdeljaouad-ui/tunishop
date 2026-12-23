@@ -1,0 +1,6 @@
+{% extends "boutique/commande/_recap.html" %}
+{% load boutique_extras %}
+{% block bouton %}
+  <button class="bouton bouton--large" type="submit">Confirmer la commande · {{ d.total|dt }}</button>
+  <p class="recap__note">Aucun paiement réel : projet de portfolio, paiement simulé.</p>
+{% endblock %}

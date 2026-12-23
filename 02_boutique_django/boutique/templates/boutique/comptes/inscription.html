@@ -1,0 +1,30 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Créer un compte{% endblock %}
+{% block contenu %}
+<section class="formulaire formulaire--large">
+  <h1>Créer un compte</h1>
+  <p class="formulaire__intro">Déjà client ? <a href="{% url 'boutique:connexion' %}">Connecte-toi</a> ou <a href="{% url 'boutique:reactivation' %}">réactive ton espace</a>.</p>
+  <form method="post" class="formulaire__grille">{% csrf_token %}
+    {% for e in form.non_field_errors %}<p class="alerte">{{ e }}</p>{% endfor %}
+    {% for champ in form %}
+      {% if champ.name == "date_naissance" %}<div data-pour="particulier">{% include "boutique/comptes/_champ.html" %}</div>
+      {% elif champ.name == "raison_sociale" or champ.name == "matricule_fiscal" %}<div data-pour="professionnel">{% include "boutique/comptes/_champ.html" %}</div>
+      {% else %}{% include "boutique/comptes/_champ.html" %}{% endif %}
+    {% endfor %}
+    <input type="hidden" name="next" value="{{ request.GET.next }}">
+    <button class="bouton bouton--large" type="submit">Créer mon compte</button>
+  </form>
+</section>
+<script>
+  /* Sans JavaScript, tous les champs restent visibles et le serveur applique les règles. */
+  (function () {
+    const choix = document.querySelectorAll('input[name="type_client"]');
+    function montrer() {
+      const type = [...choix].find(c => c.checked)?.value || "particulier";
+      document.querySelectorAll("[data-pour]").forEach(b => { b.hidden = b.dataset.pour !== type; });
+    }
+    choix.forEach(c => c.addEventListener("change", montrer));
+    montrer();
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Donner mon avis · {{ c.commande_id }}{% endblock %}
+{% block contenu %}
+<section class="suivi formulaire-page">
+  <p class="fil"><a href="{% url 'boutique:compte' %}">Mon compte</a> / <a href="{% url 'boutique:mes_commandes' %}">Mes commandes</a> / <a href="{% url 'boutique:suivi' c.commande_id %}">{{ c.commande_id }}</a> / <span>Avis</span></p>
+  <h1>Donner mon avis</h1>
+  <p class="muet">Ton avis aide les autres clients. Il est publié avec la mention « achat vérifié ».</p>
+  <form method="post" class="formulaire formulaire--etroit">{% csrf_token %}
+    {% for champ in form %}{% include "boutique/comptes/_champ.html" %}{% endfor %}
+    <div class="annulation__boutons">
+      <button class="bouton" type="submit">Publier mon avis</button>
+      <a class="bouton bouton--contour-fonce" href="{% url 'boutique:suivi' c.commande_id %}">Retour à la commande</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

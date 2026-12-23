@@ -1,0 +1,19 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Retourner un article · {{ c.commande_id }}{% endblock %}
+{% block contenu %}
+<section class="suivi formulaire-page">
+  <p class="fil"><a href="{% url 'boutique:compte' %}">Mon compte</a> / <a href="{% url 'boutique:mes_commandes' %}">Mes commandes</a> / <a href="{% url 'boutique:suivi' c.commande_id %}">{{ c.commande_id }}</a> / <span>Retour</span></p>
+  <h1>Retourner un article</h1>
+  <p class="muet">Commande {{ c.commande_id }} · retour possible jusqu'au {{ limite|date:"d/m/Y" }}.</p>
+  <form method="post" class="formulaire formulaire--etroit">{% csrf_token %}
+    {% for champ in form %}{% include "boutique/comptes/_champ.html" %}{% endfor %}
+    <p class="muet">Tu es remboursé après la réception et le contrôle de l'article, sous 1 à 7 jours.
+      {% if c.mode_paiement != "paiement_a_la_livraison" %}Le remboursement se fait sur ton moyen de paiement.{% endif %}
+      Paiement simulé : aucun argent réel.</p>
+    <div class="annulation__boutons">
+      <button class="bouton" type="submit">Demander le retour</button>
+      <a class="bouton bouton--contour-fonce" href="{% url 'boutique:suivi' c.commande_id %}">Retour à la commande</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

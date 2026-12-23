@@ -1,0 +1,61 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}Accueil{% endblock %}
+{% block contenu %}
+<section class="une">
+  <div class="vitrine">
+    <p class="surtitre">Fait en Tunisie</p>
+    <h1>Le meilleur du terroir, livré chez toi.</h1>
+    <p>Huile d'olive, bsissa, dattes Deglet Nour : {{ nb_terroir }} produits du terroir, sélectionnés chez des producteurs tunisiens.</p>
+    <div class="vitrine__actions">
+      <a class="bouton bouton--clair" href="{% url 'boutique:rayon' 'epicerie-fine' %}">Découvrir le terroir</a>
+      <a class="bouton bouton--contour" href="#rayons">Toutes les catégories</a>
+    </div>
+  </div>
+  {% if vedette %}
+  <a class="une__vedette" href="{% url 'boutique:produit' vedette.id %}">
+    <span class="une__visuel" style="background:{{ vedette.fond }};color:{{ vedette.encre }}">{% picto vedette.picto %}</span>
+    <span class="une__legende">{{ vedette.nom }} · {{ vedette.prix|dt }}</span>
+  </a>
+  {% endif %}
+</section>
+
+<section class="atouts">
+  <div><strong>Livraison 48 à 72 h</strong><span>4 transporteurs, 24 gouvernorats</span></div>
+  <div><strong>Paiement à la livraison</strong><span>Ou carte, ou portefeuille mobile</span></div>
+  <div><strong>Retours sous 14 jours</strong><span>Voir les conditions de retour</span></div>
+  <div><strong>{{ note_moyenne|floatformat:2 }} / 5 en moyenne</strong><span>{{ nb_avis_total|nombre }} avis clients vérifiés</span></div>
+</section>
+
+<section id="rayons" class="bloc">
+  <h2>Explorer par catégorie</h2>
+  <div class="grille-rayons">
+    {% for r in rayons %}
+      <a class="tuile-rayon" href="{% url 'boutique:rayon' r.slug %}">
+        <span class="tuile-rayon__visuel" style="background:{{ r.fond }};color:{{ r.encre }}">{% picto r.picto %}</span>
+        <span class="tuile-rayon__nom">{{ r.libelle }}</span>
+        <span class="tuile-rayon__nb">{{ r.nb_produits }} produits</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="bloc">
+  <div class="bloc__tete"><h2>Les plus vendus</h2></div>
+  <div class="grille-produits grille-produits--4">
+    {% for c in plus_vendus %}{% include "boutique/_carte_produit.html" %}{% endfor %}
+  </div>
+</section>
+
+<section class="bloc terroir">
+  <div class="terroir__texte">
+    <p class="surtitre">Épicerie fine</p>
+    <h2>Les saveurs du Cap Bon et du Sud</h2>
+    <p>Les produits du terroir que nos clients notent le mieux.</p>
+    <a class="bouton bouton--marine" href="{% url 'boutique:rayon' 'epicerie-fine' %}">Voir l'épicerie fine</a>
+  </div>
+  <div class="grille-produits grille-produits--4">
+    {% for c in terroir %}{% include "boutique/_carte_produit.html" %}{% endfor %}
+  </div>
+</section>
+{% endblock %}

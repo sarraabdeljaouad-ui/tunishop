@@ -1,0 +1,24 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}Paiement{% endblock %}
+{% block contenu %}
+{% include "boutique/commande/_etapes.html" with etape=3 %}
+<div class="paiement-grille">
+  <section class="bloc-commande simulateur">
+    <h2>Paiement par {{ mode|lower }}</h2>
+    <p class="alerte">Paiement simulé : aucun numéro de carte n'est demandé ni enregistré. Choisis le résultat que la banque renverrait.</p>
+    <p>Montant : <strong>{{ d.total|dt }}</strong> · essai {{ essai }} sur {{ max }}</p>
+    <form method="post" class="simulateur__actions">{% csrf_token %}
+      <button class="bouton bouton--large" name="action" value="accepter" type="submit">La banque accepte</button>
+      <div class="simulateur__refus">
+        <select name="code_erreur" aria-label="Motif du refus">
+          {% for code, libelle in codes %}<option value="{{ code }}">{{ libelle }}</option>{% endfor %}
+        </select>
+        <button class="bouton bouton--contour-fonce" name="action" value="refuser" type="submit">La banque refuse</button>
+      </div>
+      <button class="lien" name="action" value="abandonner" type="submit">Abandonner le paiement</button>
+    </form>
+  </section>
+  {% include "boutique/commande/_recap.html" %}
+</div>
+{% endblock %}

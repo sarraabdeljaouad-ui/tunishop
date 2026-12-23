@@ -1,0 +1,24 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Mes adresses{% endblock %}
+{% block contenu %}
+<div class="espace">
+  {% include "boutique/espace/_menu.html" %}
+  <section class="espace__corps">
+    <div class="espace__section-tete"><h1 class="espace__titre">Mes adresses</h1>
+      <a class="lien-bleu" href="{% url 'boutique:commande_adresse' %}?retour=adresses">+ Ajouter une adresse</a></div>
+    <p class="muet">Ta ville de profil : {{ client.ville }}, gouvernorat de {{ client.gouvernorat.gouvernorat }}. Elle suit ton adresse principale.</p>
+    {% for a in adresses %}
+      <div class="encadre adresse-carte">
+        <strong>{{ a.nom_complet }}</strong>{% if a.est_principale %} <span class="pastille-filtre">Adresse principale</span>{% endif %}
+        <p>{{ a.ligne_adresse }}<br>{{ a.ville }} · gouvernorat de {{ a.gouvernorat.gouvernorat }}<br>{{ a.telephone }}</p>
+        {% if not a.est_principale %}
+          <form method="post" action="{% url 'boutique:adresse_principale' a.adresse_id %}">{% csrf_token %}
+            <button type="submit" class="lien-bleu">Définir comme adresse principale</button></form>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p class="muet">Aucune adresse enregistrée. Ta ville de profil est {{ client.ville }} ; tu ajouteras une adresse complète à ta première commande, ou dès maintenant.</p>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

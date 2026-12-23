@@ -1,0 +1,19 @@
+{% extends "boutique/base.html" %}
+{% block titre %}Nouvelle demande{% endblock %}
+{% block contenu %}
+<div class="espace">
+  {% include "boutique/espace/_menu.html" %}
+  <section class="espace__corps">
+    <p class="fil"><a href="{% url 'boutique:mes_demandes' %}">Mes demandes</a> / <span>Nouvelle demande</span></p>
+    <h1 class="espace__titre">Contacter le service client</h1>
+    <p class="muet">Choisis la commande concernée et explique ta question. La réponse s'affichera dans « Mes demandes ».</p>
+    <form method="post" class="formulaire formulaire--etroit">{% csrf_token %}
+      {% for champ in form %}{% include "boutique/comptes/_champ.html" %}{% endfor %}
+      <div class="annulation__boutons">
+        <button class="bouton" type="submit">Envoyer ma demande</button>
+        <a class="bouton bouton--contour-fonce" href="{% url 'boutique:mes_demandes' %}">Annuler</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

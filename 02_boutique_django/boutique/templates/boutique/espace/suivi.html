@@ -1,0 +1,76 @@
+{% extends "boutique/base.html" %}
+{% load boutique_extras %}
+{% block titre %}Commande {{ s.c.commande_id }}{% endblock %}
+{% block contenu %}
+<section class="suivi">
+  <p class="fil"><a href="{% url 'boutique:compte' %}">Mon compte</a> / <a href="{% url 'boutique:mes_commandes' %}">Mes commandes</a> / <span>{{ s.c.commande_id }}</span></p>
+  <div class="suivi__tete">
+    <div>
+      <p class="muet">Commande {{ s.c.commande_id }} · passée le {{ s.c.date_commande|date:"d/m/Y" }} · {{ s.c.nb_articles }} article{{ s.c.nb_articles|pluralize }}</p>
+      <h1>{{ s.titre }}</h1>
+      {% if s.liv %}
+        {% if s.liv.date_livraison_reelle %}
+          <p class="suivi__sous-titre">Livrée le <strong>{{ s.liv.date_livraison_reelle|date:"d/m/Y" }}</strong> par {{ s.liv.transporteur.nom_transporteur }}.</p>
+        {% elif s.liv.statut_livraison == "echec_retour_expediteur" %}
+          <p class="suivi__sous-titre">Le colis est retourné à l'expéditeur par {{ s.liv.transporteur.nom_transporteur }}.</p>
+        {% else %}
+          <p class="suivi__sous-titre">Livraison prévue le <strong>{{ s.liv.date_livraison_prevue|date:"d/m/Y" }}</strong> avec {{ s.liv.transporteur.nom_transporteur }}.{% if s.date_depassee %} <span class="orange">La date prévue est dépassée.</span>{% endif %}</p>
+        {% endif %}
+      {% elif s.c.statut_commande == "paiement_echoue" %}
+        <p class="suivi__sous-titre">La banque a refusé le paiement : aucun article n'a été réservé ni expédié.</p>
+      {% elif s.c.statut_commande == "annulee" %}
+        <p class="suivi__sous-titre">Annulée le {{ s.c.date_annulation|date:"d/m/Y" }}{% if s.c.motif_annulation %} · {{ s.c.get_motif_annulation_display|lower }}{% endif %}.</p>
+      {% endif %}
+    </div>
+    <div class="suivi__boutons">
+      {% if s.c.statut_commande == "en_preparation" %}
+        <a class="bouton bouton--contour-danger" href="{% url 'boutique:annuler_commande' s.c.commande_id %}">Annuler ma commande</a>
+      {% endif %}
+      {% if peut_retourner %}
+        <a class="bouton bouton--contour-fonce" href="{% url 'boutique:retour' s.c.commande_id %}" title="Jusqu'au {{ limite_retour|date:'d/m/Y' }}">Retourner un article</a>
+      {% endif %}
+      {% if peut_noter %}
+        <a class="bouton bouton--contour-fonce" href="{% url 'boutique:donner_avis' s.c.commande_id %}">Donner mon avis</a>
+      {% endif %}
+      <a class="bouton bouton--contour-fonce" href="{% url 'boutique:nouvelle_demande' %}?commande={{ s.c.commande_id }}">Contacter le service client</a>
+    </div>
+  </div>
+
+  {% if s.liv %}
+  <ol class="encadre suivi__etapes">
+    {% for e in s.etapes %}
+      <li class="suivi__etape suivi__etape--{{ e.etat }}"><span class="suivi__point"></span><strong>{{ e.nom }}</strong><small>{{ e.detail }}</small></li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+
+  <div class="suivi__grille">
+    <div class="encadre suivi__colis">
+      <h2>Contenu du colis</h2>
+      {% for x in lignes %}{% with l=x.l %}
+        <div class="suivi__ligne">
+          <a class="suivi__visuel" href="{% url 'boutique:produit' l.produit_id %}" style="background:{{ x.c.fond }};color:{{ x.c.encre }}">{% picto x.c.picto %}</a>
+          <div><a href="{% url 'boutique:produit' l.produit_id %}">{{ l.produit.nom_produit }}</a>{% if l.taille %} · {{ l.taille }}{% endif %}<br><small class="muet">Qté {{ l.quantite }}</small>
+            {% for r in x.retours %}<br><small class="retour retour--{{ r.statut }}">Retour de {{ r.quantite }} · {{ r.get_motif_display|lower }} ·
+              {% if r.statut == "refuse" %}refusé{% elif r.statut == "rembourse" %}remboursé le {{ r.date_remboursement|date:"d/m/Y" }}{% elif r.date_reception_retour %}article reçu, remboursement en cours{% else %}demandé le {{ r.date_demande|date:"d/m/Y" }}{% endif %}</small>{% endfor %}
+          </div>
+          <strong>{{ l.montant_ligne_ttc|dt }}</strong>
+        </div>
+      {% endwith %}{% endfor %}
+    </div>
+    <div class="suivi__details">
+      <h2>Détails</h2>
+      {% if s.liv %}<p class="recap__ligne"><span>Livraison</span><span>{{ s.liv.livraison_id }}</span></p>
+      <p class="recap__ligne"><span>Transporteur</span><span>{{ s.liv.transporteur.nom_transporteur }}</span></p>{% endif %}
+      <p class="recap__ligne"><span>Paiement</span><span>{{ s.mode }}</span></p>
+      <p class="recap__ligne"><span>Sous-total</span><span>{{ s.c.sous_total_ttc|dt }}</span></p>
+      {% if s.c.remise_coupon_ttc %}<p class="recap__ligne recap__remise"><span>Code {{ s.c.coupon_id }}</span><span>− {{ s.c.remise_coupon_ttc|dt }}</span></p>{% endif %}
+      <p class="recap__ligne"><span>Livraison</span><span>{% if s.c.frais_livraison_ttc == 0 %}<strong class="vert">Offerte</strong>{% else %}{{ s.c.frais_livraison_ttc|dt }}{% endif %}</span></p>
+      <p class="recap__total"><span>{% if s.a_payer_au_livreur %}À payer au livreur{% else %}Montant total{% endif %}</span><span>{{ s.c.montant_total_ttc|dt }}</span></p>
+      {% if s.c.statut_commande == "livree" %}
+      <form method="post" action="{% url 'boutique:racheter' s.c.commande_id %}">{% csrf_token %}<button class="bouton bouton--large" type="submit">Racheter cette commande</button></form>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
