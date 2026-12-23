@@ -1,0 +1,4 @@
+# Staging
+pandas==3.1.2
+pyodbc==5.5.0
+python-dotenv==1.2.4

@@ -18,7 +18,7 @@ Le dépôt suit le chemin de la donnée.
 | [01_donnees_reference](01_donnees_reference) | Données 2023 à 2025, extrait sale, générateur, contrôle | Fait |
 | [02_boutique_django](02_boutique_django) | Boutique en ligne et base vivante | Fait |
 | [03_simulation](03_simulation) | Activité simulée de 2026 | À venir |
-| [04_staging](04_staging) | Lecture des changements, nettoyage, intégration | À venir |
+| [04_staging](04_staging) | Lecture des changements, nettoyage, intégration | Fait |
 | [05_entrepot_dwh](05_entrepot_dwh) | Entrepôt en étoile, chargement SSIS | À venir |
 | [06_cubes_ssas](06_cubes_ssas) | 6 cubes multidimensionnels | À venir |
 | [07_analyses_ml](07_analyses_ml) | Exploration, data mining, modèles | À venir |

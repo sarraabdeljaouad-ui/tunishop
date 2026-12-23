@@ -7,7 +7,7 @@ Chaque étape de la chaîne a sa recette : dossier, cahier, rapport avec les cap
 | `00_cadrage_conception` | Cadrage et conception | Prononcée le 23/12/2026, avec 5 réserves |
 | `01_boutique` | Dépôt, données de référence et boutique | Prononcée le 23/12/2026, avec 2 réserves |
 | `02_simulation` | Activité simulée de 2026 | À venir |
-| `03_staging` | Lecture des changements, nettoyage, intégration | À venir |
+| `03_staging` | Lecture des changements, nettoyage, intégration | Prononcée le 23/12/2026, avec 3 réserves |
 | `04_entrepot_ssis` | Entrepôt et chargement SSIS | À venir |
 | `05_cubes` | 6 cubes SSAS | À venir |
 | `06_analyses_ml` | Exploration, data mining, modèles | À venir |
