@@ -5,7 +5,7 @@ Chaque étape de la chaîne a sa recette : dossier, cahier, rapport avec les cap
 | Dossier | Étape | État |
 |---|---|---|
 | `00_cadrage_conception` | Cadrage et conception | Prononcée le 23/12/2026, avec 5 réserves |
-| `01_boutique` | Dépôt, données de référence et boutique | 29 cas conformes, 2 réserves proposées, décision à prononcer |
+| `01_boutique` | Dépôt, données de référence et boutique | Prononcée le 23/12/2026, avec 2 réserves |
 | `02_simulation` | Activité simulée de 2026 | À venir |
 | `03_staging` | Lecture des changements, nettoyage, intégration | À venir |
 | `04_entrepot_ssis` | Entrepôt et chargement SSIS | À venir |
