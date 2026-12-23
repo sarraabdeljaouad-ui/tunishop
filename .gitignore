@@ -1,0 +1,48 @@
+# Secrets
+.env
+*.env
+!.env.example
+.streamlit/secrets.toml
+airflow.cfg
+
+# Procès-verbaux signés et documents personnels : jamais dans le dépôt
+_a_signer_hors_git/
+*PV*sign*
+*pv*sign*
+Fiche_preparation*
+
+# Données générées
+01_donnees_reference/generateur/tunishop_dataset/
+01_donnees_reference/generateur/tables.pkl
+01_donnees_reference/generateur/volumetrie.csv
+*.bak
+*.sqlite
+*.sqlite3
+
+# Python et Jupyter
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Visual Studio (SSIS, SSAS)
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# Power BI : cache et réglages locaux
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Journaux et fichiers temporaires
+*.log
+logs/
+~$*
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store

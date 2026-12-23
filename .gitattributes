@@ -1,0 +1,16 @@
+# Les données ne sont jamais modifiées par Git : leurs empreintes doivent rester identiques sous Windows et Linux.
+01_donnees_reference/reference/**     -text
+01_donnees_reference/referentiels/**  -text
+01_donnees_reference/extrait_sale/**  -text
+01_donnees_reference/empreintes.csv   -text
+
+# Fichiers binaires
+*.docx binary
+*.xlsx binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+
+# Notebooks et rapports : gros fichiers générés, exclus des statistiques de langage
+*.ipynb linguist-documentation
+*.pbir  linguist-generated
