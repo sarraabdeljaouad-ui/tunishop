@@ -1,0 +1,16 @@
+# Analyses : versions qui ont produit les résultats publiés (Python 3.13)
+pandas==3.1.2
+numpy>=2.0,<3
+pyodbc==5.5.0
+python-dotenv==1.2.4
+pyarrow==26.0.1
+openpyxl==3.1.5
+matplotlib==3.11.2
+seaborn==0.13.2
+statsmodels==0.15.0
+scikit-learn==1.9.1
+mlxtend==0.25.0
+joblib==1.6.0
+ipykernel==7.4.0
+nbconvert==7.18.0
+pytest==9.2.0

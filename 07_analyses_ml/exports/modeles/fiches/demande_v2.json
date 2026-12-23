@@ -1,0 +1,30 @@
+{
+ "nom": "demande_v2",
+ "cas": "demande",
+ "role": "production",
+ "version": "2026.12.24.0035",
+ "appris_le": "2026-12-24 00:35:22",
+ "periode_apprentissage": "année précédente (aucun paramètre appris)",
+ "lignes_apprentissage": null,
+ "taux_cible": null,
+ "empreinte_donnees": null,
+ "variables": [
+  "categorie",
+  "mois",
+  "part du produit"
+ ],
+ "nb_variables": 3,
+ "reglages": "features.prevision_demande_v2",
+ "seuil": null,
+ "mesures": {
+  "WAPE_test": 0.37376242812502086
+ },
+ "versions": {
+  "python": "3.13.1",
+  "scikit-learn": "1.9.1",
+  "pandas": "3.1.2"
+ },
+ "source": "TuniShop_DWH",
+ "fichier": "",
+ "notes": "plancher, gardé dans quantite_plancher ; validation 2025 (règle : au moins 1 % de mieux que la référence)"
+}

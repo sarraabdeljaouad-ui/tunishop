@@ -1,0 +1,5935 @@
+{
+ "dm01_actions_segments": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "segment_rfm",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "part_clients",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_montant",
+    "FLOAT",
+    true
+   ],
+   [
+    "montant_median_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "churn_apprentissage",
+    "FLOAT",
+    true
+   ],
+   [
+    "churn_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "action_recommandee",
+    "NVARCHAR(255)",
+    true
+   ]
+  ],
+  "lignes": 8,
+  "sources": [
+   "exports/tables/DM01_actions_segments.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "dm01_churn_par_segment": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "segment_rfm",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "apprentissage",
+    "FLOAT",
+    true
+   ],
+   [
+    "test",
+    "FLOAT",
+    true
+   ],
+   [
+    "photos_test",
+    "INT",
+    true
+   ]
+  ],
+  "lignes": 8,
+  "sources": [
+   "exports/tables/DM01_churn_par_segment.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "dm01_migrations": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "segment_rfm",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "Champions",
+    "FLOAT",
+    true
+   ],
+   [
+    "Fidèles",
+    "FLOAT",
+    true
+   ],
+   [
+    "Fidèles potentiels",
+    "FLOAT",
+    true
+   ],
+   [
+    "Nouveaux",
+    "INT",
+    true
+   ],
+   [
+    "À surveiller",
+    "FLOAT",
+    true
+   ],
+   [
+    "À risque",
+    "FLOAT",
+    true
+   ],
+   [
+    "Hibernants",
+    "FLOAT",
+    true
+   ],
+   [
+    "Perdus",
+    "FLOAT",
+    true
+   ],
+   [
+    "Inactif",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 8,
+  "sources": [
+   "exports/tables/DM01_migrations.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "dm01_profil_segments": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "segment_rfm",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "photos",
+    "INT",
+    true
+   ],
+   [
+    "recence_mediane_j",
+    "FLOAT",
+    true
+   ],
+   [
+    "frequence_mediane",
+    "FLOAT",
+    true
+   ],
+   [
+    "montant_median_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "panier_moyen_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "montant_total_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_clients",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_montant",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 8,
+  "sources": [
+   "exports/tables/DM01_profil_segments.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "dm02_choix_k": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "k",
+    "INT",
+    true
+   ],
+   [
+    "inertie",
+    "FLOAT",
+    true
+   ],
+   [
+    "silhouette",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 7,
+  "sources": [
+   "exports/tables/DM02_choix_k.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:31"
+ },
+ "dm02_profil_clusters": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cluster",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "clients",
+    "INT",
+    true
+   ],
+   [
+    "recence_mediane_j",
+    "FLOAT",
+    true
+   ],
+   [
+    "frequence_mediane",
+    "FLOAT",
+    true
+   ],
+   [
+    "montant_median_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "panier_median_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_mobile",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_coupon",
+    "FLOAT",
+    true
+   ],
+   [
+    "categories_medianes",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_retard",
+    "FLOAT",
+    true
+   ],
+   [
+    "professionnels",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_clients",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/DM02_profil_clusters.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:31"
+ },
+ "dm02_stabilite_clusters": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cluster",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "apprentissage",
+    "FLOAT",
+    true
+   ],
+   [
+    "test",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_apprentissage",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_test",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/DM02_stabilite_clusters.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:31"
+ },
+ "dm03_evaluation_recommandation": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "taux de réussite (top 3)",
+    "FLOAT",
+    true
+   ],
+   [
+    "paniers évalués",
+    "INT",
+    true
+   ]
+  ],
+  "lignes": 3,
+  "sources": [
+   "exports/tables/DM03_evaluation_recommandation.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:32"
+ },
+ "dm03_lift_paires_categories": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "article",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "Mode",
+    "FLOAT",
+    true
+   ],
+   [
+    "Maison & Cuisine",
+    "FLOAT",
+    true
+   ],
+   [
+    "Électronique & High-Tech",
+    "FLOAT",
+    true
+   ],
+   [
+    "Fournitures & Livres",
+    "FLOAT",
+    true
+   ],
+   [
+    "Beauté & Santé",
+    "FLOAT",
+    true
+   ],
+   [
+    "Bébé & Enfants",
+    "FLOAT",
+    true
+   ],
+   [
+    "Épicerie fine",
+    "FLOAT",
+    true
+   ],
+   [
+    "Électroménager",
+    "FLOAT",
+    true
+   ],
+   [
+    "Sport & Loisirs",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 9,
+  "sources": [
+   "exports/tables/DM03_lift_paires_categories.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:31"
+ },
+ "dm03_regles_retenues": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "antecedents",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "consequents",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "support",
+    "FLOAT",
+    true
+   ],
+   [
+    "confidence",
+    "FLOAT",
+    true
+   ],
+   [
+    "lift",
+    "FLOAT",
+    true
+   ],
+   [
+    "support_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "confidence_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "lift_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "niveau",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "stable",
+    "BIT",
+    true
+   ]
+  ],
+  "lignes": 52,
+  "sources": [
+   "exports/tables/DM03_regles_retenues.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:31"
+ },
+ "dm03_taille_paniers": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "catégorie",
+    "FLOAT",
+    true
+   ],
+   [
+    "sous-catégorie",
+    "FLOAT",
+    true
+   ],
+   [
+    "produit",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 5,
+  "sources": [
+   "exports/tables/DM03_taille_paniers.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:31"
+ },
+ "dm04_composition_paniers": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "categories_panier",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "part",
+    "FLOAT",
+    true
+   ],
+   [
+    "montant_moyen_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "articles_moyens",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_coupon",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/DM04_composition_paniers.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:32"
+ },
+ "dm04_coupon_fidelite": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "coupon_1re_commande",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "clients",
+    "INT",
+    true
+   ],
+   [
+    "rachat_90j",
+    "FLOAT",
+    true
+   ],
+   [
+    "commandes_dans_l_annee",
+    "FLOAT",
+    true
+   ],
+   [
+    "aucune_commande_dans_l_annee",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 2,
+  "sources": [
+   "exports/tables/DM04_coupon_fidelite.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:32"
+ },
+ "dm04_facteurs_rachat": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "modalite",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "clients",
+    "INT",
+    true
+   ],
+   [
+    "taux_rachat_90j",
+    "FLOAT",
+    true
+   ],
+   [
+    "facteur",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "ecart_points",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 19,
+  "sources": [
+   "exports/tables/DM04_facteurs_rachat.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:32"
+ },
+ "dm_clusters_clients": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "client_sk",
+    "INT",
+    false
+   ],
+   [
+    "date_observation",
+    "DATE",
+    false
+   ],
+   [
+    "periode",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "cluster",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 76030,
+  "sources": [
+   "exports/variables/clusters_clients.parquet"
+  ],
+  "partage": null,
+  "cle": [
+   "client_sk",
+   "date_observation"
+  ],
+  "publie_le": "24/12/2026 00:31"
+ },
+ "dm_recos_achetent_aussi": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "produit_id",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "rang",
+    "INT",
+    false
+   ],
+   [
+    "produit_reco_id",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "quantite_periode",
+    "INT",
+    true
+   ],
+   [
+    "date_calcul",
+    "DATE",
+    true
+   ],
+   [
+    "nom_produit",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "nom_produit_reco",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "regle",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 2975,
+  "sources": [
+   "exports/predictions/recos_achetent_aussi.parquet"
+  ],
+  "partage": null,
+  "cle": [
+   "produit_id",
+   "rang"
+  ],
+  "publie_le": "24/12/2026 00:36"
+ },
+ "dm_regles_association": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "antecedents",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "consequents",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "support",
+    "FLOAT",
+    true
+   ],
+   [
+    "confidence",
+    "FLOAT",
+    true
+   ],
+   [
+    "lift",
+    "FLOAT",
+    true
+   ],
+   [
+    "support_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "confidence_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "lift_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "niveau",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "stable",
+    "BIT",
+    true
+   ]
+  ],
+  "lignes": 134,
+  "sources": [
+   "exports/modeles/regles_association.parquet"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:31"
+ },
+ "dm_segments_rfm": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "client_sk",
+    "INT",
+    false
+   ],
+   [
+    "date_observation",
+    "DATE",
+    false
+   ],
+   [
+    "periode",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "score_r",
+    "INT",
+    true
+   ],
+   [
+    "score_f",
+    "INT",
+    true
+   ],
+   [
+    "score_m",
+    "INT",
+    true
+   ],
+   [
+    "code_rfm",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "segment_rfm",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 76030,
+  "sources": [
+   "exports/variables/segments_rfm.parquet"
+  ],
+  "partage": null,
+  "cle": [
+   "client_sk",
+   "date_observation"
+  ],
+  "publie_le": "24/12/2026 00:31"
+ },
+ "eda00_coherence": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "controle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "indicateur",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "valide",
+    "FLOAT",
+    true
+   ],
+   [
+    "python_historique",
+    "FLOAT",
+    true
+   ],
+   [
+    "sql_historique",
+    "FLOAT",
+    true
+   ],
+   [
+    "python_annee_photo",
+    "FLOAT",
+    true
+   ],
+   [
+    "sql_annee_photo",
+    "FLOAT",
+    true
+   ],
+   [
+    "ecart_historique",
+    "FLOAT",
+    true
+   ],
+   [
+    "statut",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "explication",
+    "NVARCHAR(255)",
+    true
+   ]
+  ],
+  "lignes": 5,
+  "sources": [
+   "exports/tables/EDA00_coherence.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:27"
+ },
+ "eda00_extremes": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "table",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "variable",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "libelle",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "valeurs",
+    "INT",
+    true
+   ],
+   [
+    "mediane",
+    "FLOAT",
+    true
+   ],
+   [
+    "q3",
+    "FLOAT",
+    true
+   ],
+   [
+    "seuil_haut",
+    "FLOAT",
+    true
+   ],
+   [
+    "maximum",
+    "FLOAT",
+    true
+   ],
+   [
+    "nb_extremes",
+    "INT",
+    true
+   ],
+   [
+    "part_extremes",
+    "FLOAT",
+    true
+   ],
+   [
+    "statut",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 7,
+  "sources": [
+   "exports/tables/EDA00_extremes.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:27"
+ },
+ "eda00_integrite": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "fait",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "dimension",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "lignes",
+    "INT",
+    true
+   ],
+   [
+    "orphelines",
+    "INT",
+    true
+   ],
+   [
+    "statut",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 16,
+  "sources": [
+   "exports/tables/EDA00_integrite.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:27"
+ },
+ "eda00_inventaire": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "vue",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "type",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "lignes",
+    "INT",
+    true
+   ],
+   [
+    "colonnes",
+    "INT",
+    true
+   ],
+   [
+    "lignes_reference",
+    "INT",
+    true
+   ],
+   [
+    "lignes_ajoutees",
+    "INT",
+    true
+   ],
+   [
+    "regle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "statut",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 23,
+  "sources": [
+   "exports/tables/EDA00_inventaire.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:27"
+ },
+ "eda00_manquants": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "table",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "colonne",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "lignes",
+    "INT",
+    true
+   ],
+   [
+    "vides",
+    "INT",
+    true
+   ],
+   [
+    "part_vide",
+    "FLOAT",
+    true
+   ],
+   [
+    "statut",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "explication",
+    "NVARCHAR(255)",
+    true
+   ]
+  ],
+  "lignes": 20,
+  "sources": [
+   "exports/tables/EDA00_manquants.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:27"
+ },
+ "eda00_membres": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "colonne",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "inconnu_-1",
+    "INT",
+    true
+   ],
+   [
+    "non_applicable_-2",
+    "INT",
+    true
+   ],
+   [
+    "part_-1",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_-2",
+    "FLOAT",
+    true
+   ],
+   [
+    "statut",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 8,
+  "sources": [
+   "exports/tables/EDA00_membres.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:27"
+ },
+ "eda00_synthese_qualite": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "controle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "libelle",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "verifications",
+    "INT",
+    true
+   ],
+   [
+    "ok",
+    "INT",
+    true
+   ],
+   [
+    "ecart",
+    "INT",
+    true
+   ],
+   [
+    "ecart_explique",
+    "INT",
+    true
+   ],
+   [
+    "info",
+    "INT",
+    true
+   ],
+   [
+    "statut",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 7,
+  "sources": [
+   "exports/tables/EDA00_synthese_qualite.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:27"
+ },
+ "eda00_unicite": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "table",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "lignes",
+    "INT",
+    true
+   ],
+   [
+    "doublons",
+    "INT",
+    true
+   ],
+   [
+    "statut",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 6,
+  "sources": [
+   "exports/tables/EDA00_unicite.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:27"
+ },
+ "eda_g03_vue_ensemble_annuelle": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "annee",
+    "INT",
+    true
+   ],
+   [
+    "commandes_passees",
+    "INT",
+    true
+   ],
+   [
+    "commandes_reconnues",
+    "INT",
+    true
+   ],
+   [
+    "ca_reconnu_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "clients_actifs",
+    "INT",
+    true
+   ],
+   [
+    "panier_moyen_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_retard",
+    "FLOAT",
+    true
+   ],
+   [
+    "note_moyenne",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 3,
+  "sources": [
+   "exports/tables/G03_vue_ensemble_annuelle.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:27"
+ },
+ "eda_g04_tables_variables": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "table",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "lignes",
+    "INT",
+    true
+   ],
+   [
+    "colonnes",
+    "INT",
+    true
+   ],
+   [
+    "lignes apprentissage",
+    "INT",
+    true
+   ],
+   [
+    "lignes test",
+    "INT",
+    true
+   ],
+   [
+    "cible",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "taux cible apprentissage",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux cible test",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/G04_tables_variables.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:28"
+ },
+ "eda_g05_annee_photo_a_date": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "commandes_passees",
+    "FLOAT",
+    true
+   ],
+   [
+    "commandes_reconnues",
+    "FLOAT",
+    true
+   ],
+   [
+    "ca_reconnu_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "clients_actifs",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_retard",
+    "FLOAT",
+    true
+   ],
+   [
+    "note_moyenne",
+    "FLOAT",
+    true
+   ],
+   [
+    "panier_moyen_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "periode",
+    "NVARCHAR(100)",
+    true
+   ]
+  ],
+  "lignes": 3,
+  "sources": [
+   "exports/tables/G05_annee_photo_a_date.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:27"
+ },
+ "eda_hypotheses": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "notebook",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "question",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "theme",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "question_metier",
+    "NVARCHAR(255)",
+    true
+   ],
+   [
+    "hypothese",
+    "NVARCHAR(255)",
+    true
+   ],
+   [
+    "verdict",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "constat",
+    "NVARCHAR(255)",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/EDA_hypotheses_02_EDA_Sales.csv",
+   "exports/tables/EDA_hypotheses_03_EDA_Customers.csv",
+   "exports/tables/EDA_hypotheses_04_EDA_Products.csv",
+   "exports/tables/EDA_hypotheses_05_EDA_Stock_Logistics.csv",
+   "exports/tables/EDA_hypotheses_06_EDA_Marketing_Finance.csv"
+  ],
+  "partage": "notebook",
+  "cle": [
+   "question"
+  ],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "eda_q01_ventes_annuelles": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "annee",
+    "INT",
+    true
+   ],
+   [
+    "commandes",
+    "FLOAT",
+    true
+   ],
+   [
+    "ca_reconnu_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "panier_moyen_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "croissance_ca",
+    "FLOAT",
+    true
+   ],
+   [
+    "croissance_commandes",
+    "FLOAT",
+    true
+   ],
+   [
+    "base_croissance",
+    "NVARCHAR(100)",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/Q01_ventes_annuelles.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q01_ventes_mensuelles": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "mois",
+    "DATE",
+    true
+   ],
+   [
+    "ca_reconnu",
+    "FLOAT",
+    true
+   ],
+   [
+    "commandes",
+    "INT",
+    true
+   ]
+  ],
+  "lignes": 48,
+  "sources": [
+   "exports/tables/Q01_ventes_mensuelles.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q02_ca_par_periode_commerciale": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "periode_commerciale",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "jours",
+    "INT",
+    true
+   ],
+   [
+    "ca_moyen_jour",
+    "FLOAT",
+    true
+   ],
+   [
+    "indice",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 9,
+  "sources": [
+   "exports/tables/Q02_ca_par_periode_commerciale.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q03_categories": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "ca_ht",
+    "FLOAT",
+    true
+   ],
+   [
+    "marge",
+    "FLOAT",
+    true
+   ],
+   [
+    "lignes",
+    "INT",
+    true
+   ],
+   [
+    "taux_marge",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_ca",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 9,
+  "sources": [
+   "exports/tables/Q03_categories.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q04_gammes_prix": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "gamme_prix",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "lignes",
+    "FLOAT",
+    true
+   ],
+   [
+    "ca_ht",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_marge",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_remise_promo",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_ca",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 5,
+  "sources": [
+   "exports/tables/Q04_gammes_prix.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q05_nouveaux_clients": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "annee",
+    "INT",
+    true
+   ],
+   [
+    "clients",
+    "INT",
+    true
+   ],
+   [
+    "nouveaux",
+    "INT",
+    true
+   ],
+   [
+    "part_nouveaux",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/Q05_nouveaux_clients.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q06_valeur_par_canal_inscription": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "canal_inscription",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "clients",
+    "INT",
+    true
+   ],
+   [
+    "ca_reconnu_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "ca_par_client",
+    "FLOAT",
+    true
+   ],
+   [
+    "commandes_par_client",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 7,
+  "sources": [
+   "exports/tables/Q06_valeur_par_canal_inscription.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q06_valeur_par_type": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "type_client",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "clients",
+    "INT",
+    true
+   ],
+   [
+    "ca_reconnu_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "ca_par_client",
+    "FLOAT",
+    true
+   ],
+   [
+    "commandes_par_client",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 2,
+  "sources": [
+   "exports/tables/Q06_valeur_par_type.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q07_cohortes_retention": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cohorte",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "0",
+    "FLOAT",
+    true
+   ],
+   [
+    "1",
+    "FLOAT",
+    true
+   ],
+   [
+    "2",
+    "FLOAT",
+    true
+   ],
+   [
+    "3",
+    "FLOAT",
+    true
+   ],
+   [
+    "4",
+    "FLOAT",
+    true
+   ],
+   [
+    "5",
+    "FLOAT",
+    true
+   ],
+   [
+    "6",
+    "FLOAT",
+    true
+   ],
+   [
+    "7",
+    "FLOAT",
+    true
+   ],
+   [
+    "8",
+    "FLOAT",
+    true
+   ],
+   [
+    "9",
+    "FLOAT",
+    true
+   ],
+   [
+    "10",
+    "FLOAT",
+    true
+   ],
+   [
+    "11",
+    "FLOAT",
+    true
+   ],
+   [
+    "12",
+    "FLOAT",
+    true
+   ],
+   [
+    "13",
+    "FLOAT",
+    true
+   ],
+   [
+    "14",
+    "FLOAT",
+    true
+   ],
+   [
+    "15",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 16,
+  "sources": [
+   "exports/tables/Q07_cohortes_retention.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q08_regions": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "region",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "commandes",
+    "INT",
+    true
+   ],
+   [
+    "ca_reconnu_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "panier_moyen_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_ca",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 7,
+  "sources": [
+   "exports/tables/Q08_regions.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q09_echec_paiement": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "mode_paiement",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "tentatives",
+    "INT",
+    true
+   ],
+   [
+    "taux_reussite",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_echec",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 5,
+  "sources": [
+   "exports/tables/Q09_echec_paiement.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q09_parts_canal": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "trimestre",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "application_mobile",
+    "FLOAT",
+    true
+   ],
+   [
+    "reseaux_sociaux",
+    "FLOAT",
+    true
+   ],
+   [
+    "site_web",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 16,
+  "sources": [
+   "exports/tables/Q09_parts_canal.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q10_causes_echec": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "code_erreur",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "echecs",
+    "INT",
+    true
+   ],
+   [
+    "montant_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "part",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 5,
+  "sources": [
+   "exports/tables/Q10_causes_echec.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "eda_q11_performance_canaux_media": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "canal_media",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "depense_ht",
+    "FLOAT",
+    true
+   ],
+   [
+    "ca_attribue_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "roas",
+    "FLOAT",
+    true
+   ],
+   [
+    "ctr",
+    "FLOAT",
+    true
+   ],
+   [
+    "cpa_ht",
+    "FLOAT",
+    true
+   ],
+   [
+    "nouveaux_clients",
+    "INT",
+    true
+   ],
+   [
+    "part_depense",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 7,
+  "sources": [
+   "exports/tables/Q11_performance_canaux_media.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "eda_q11_roas_annuel": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "canal_media",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "2023",
+    "FLOAT",
+    true
+   ],
+   [
+    "2024",
+    "FLOAT",
+    true
+   ],
+   [
+    "2025",
+    "FLOAT",
+    true
+   ],
+   [
+    "2026",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 7,
+  "sources": [
+   "exports/tables/Q11_roas_annuel.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "eda_q12_coupons_annuels": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "annee",
+    "INT",
+    true
+   ],
+   [
+    "commandes",
+    "INT",
+    true
+   ],
+   [
+    "part_avec_coupon",
+    "FLOAT",
+    true
+   ],
+   [
+    "remise_coupon_ttc",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/Q12_coupons_annuels.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "eda_q13_retard_transporteur_semestre": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "transporteur",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "2023-S1",
+    "FLOAT",
+    true
+   ],
+   [
+    "2023-S2",
+    "FLOAT",
+    true
+   ],
+   [
+    "2024-S1",
+    "FLOAT",
+    true
+   ],
+   [
+    "2024-S2",
+    "FLOAT",
+    true
+   ],
+   [
+    "2025-S1",
+    "FLOAT",
+    true
+   ],
+   [
+    "2025-S2",
+    "FLOAT",
+    true
+   ],
+   [
+    "2026-S1",
+    "FLOAT",
+    true
+   ],
+   [
+    "2026-S2",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/Q13_retard_transporteur_semestre.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "eda_q14_entrepots": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "nom_entrepot",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "expeditions",
+    "INT",
+    true
+   ],
+   [
+    "taux_non_livree",
+    "FLOAT",
+    true
+   ],
+   [
+    "preparation_moy_h",
+    "FLOAT",
+    true
+   ],
+   [
+    "delai_livraison_moy_j",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_retard",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 3,
+  "sources": [
+   "exports/tables/Q14_entrepots.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "eda_q15_note_selon_retard": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "tranche_retard",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "avis",
+    "FLOAT",
+    true
+   ],
+   [
+    "note_moyenne",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/Q15_note_selon_retard.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q16_retours_categorie": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "lignes",
+    "INT",
+    true
+   ],
+   [
+    "taux_retour",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 9,
+  "sources": [
+   "exports/tables/Q16_retours_categorie.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:29"
+ },
+ "eda_q17_motifs_remboursement": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "responsabilite",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "motif",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "demandes",
+    "INT",
+    true
+   ],
+   [
+    "taux_refus",
+    "FLOAT",
+    true
+   ],
+   [
+    "delai_moy_j",
+    "FLOAT",
+    true
+   ],
+   [
+    "rembourse_ttc",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 12,
+  "sources": [
+   "exports/tables/Q17_motifs_remboursement.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "eda_q19_stock_mensuel": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "annee_mois",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "taux_rupture",
+    "FLOAT",
+    true
+   ],
+   [
+    "valeur_stock_ht",
+    "FLOAT",
+    true
+   ],
+   [
+    "mois",
+    "DATE",
+    true
+   ]
+  ],
+  "lignes": 47,
+  "sources": [
+   "exports/tables/Q19_stock_mensuel.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "eda_q21_fournisseurs": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "nom_fournisseur",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "lignes",
+    "INT",
+    true
+   ],
+   [
+    "taux_retard",
+    "FLOAT",
+    true
+   ],
+   [
+    "fiabilite_annoncee",
+    "FLOAT",
+    true
+   ],
+   [
+    "local",
+    "BIT",
+    true
+   ]
+  ],
+  "lignes": 40,
+  "sources": [
+   "exports/tables/Q21_fournisseurs.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "eda_q21_fournisseurs_pays": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "pays",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "origine",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "lignes_recues",
+    "INT",
+    true
+   ],
+   [
+    "delai_moy_j",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_retard",
+    "FLOAT",
+    true
+   ],
+   [
+    "retard_moy_j",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 6,
+  "sources": [
+   "exports/tables/Q21_fournisseurs_pays.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:30"
+ },
+ "ml01_cibles": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cas",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "cible",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "periode",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "lignes",
+    "INT",
+    true
+   ],
+   [
+    "moyenne",
+    "FLOAT",
+    true
+   ],
+   [
+    "mediane",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_de_zero",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 8,
+  "sources": [
+   "exports/tables/ML01_cibles.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:32"
+ },
+ "ml01_derive": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cas",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "variable",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "psi",
+    "FLOAT",
+    true
+   ],
+   [
+    "niveau",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "statut",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 76,
+  "sources": [
+   "exports/tables/ML01_derive.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:32"
+ },
+ "ml01_fiche_jeux_de_donnees": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cas",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "titre",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "type",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "grain",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "cible",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "lignes apprentissage",
+    "INT",
+    true
+   ],
+   [
+    "lignes test",
+    "INT",
+    true
+   ],
+   [
+    "variables numériques",
+    "INT",
+    true
+   ],
+   [
+    "variables catégorielles",
+    "INT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/ML01_fiche_jeux_de_donnees.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:32"
+ },
+ "ml01_fuites": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cas",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "colonnes écartées",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "raison",
+    "NVARCHAR(255)",
+    true
+   ],
+   [
+    "statut",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 12,
+  "sources": [
+   "exports/tables/ML01_fuites.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:32"
+ },
+ "ml01_valeurs_manquantes": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cas",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "variable",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "part_vide_apprentissage",
+    "FLOAT",
+    true
+   ],
+   [
+    "traitement",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "raison",
+    "NVARCHAR(100)",
+    true
+   ]
+  ],
+  "lignes": 7,
+  "sources": [
+   "exports/tables/ML01_valeurs_manquantes.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:32"
+ },
+ "ml02_choix_alpha": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "version_modele",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "alpha",
+    "FLOAT",
+    true
+   ],
+   [
+    "MAPE validation (S2 2025)",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 10,
+  "sources": [
+   "exports/tables/ML02_choix_alpha.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml02_mape_categories": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "Naïf × croissance",
+    "FLOAT",
+    true
+   ],
+   [
+    "Holt-Winters (référence)",
+    "FLOAT",
+    true
+   ],
+   [
+    "Ridge « mois »",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 9,
+  "sources": [
+   "exports/tables/ML02_mape_categories.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml02_prevision_precedente_face_au_reel": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "MAPE",
+    "FLOAT",
+    true
+   ],
+   [
+    "WAPE",
+    "FLOAT",
+    true
+   ],
+   [
+    "biais",
+    "FLOAT",
+    true
+   ],
+   [
+    "mois comparés",
+    "INT",
+    true
+   ]
+  ],
+  "lignes": 2,
+  "sources": [
+   "exports/tables/ML02_prevision_precedente_face_au_reel.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml03_apport_data_mining": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "AUC 2026",
+    "FLOAT",
+    true
+   ],
+   [
+    "écart",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 2,
+  "sources": [
+   "exports/tables/ML03_apport_data_mining.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml03_cout_equite": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "AUC",
+    "FLOAT",
+    true
+   ],
+   [
+    "precision",
+    "FLOAT",
+    true
+   ],
+   [
+    "rappel",
+    "FLOAT",
+    true
+   ],
+   [
+    "F1",
+    "FLOAT",
+    true
+   ],
+   [
+    "seuil",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 2,
+  "sources": [
+   "exports/tables/ML03_cout_equite.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml03_equite": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "variable",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "groupe",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "photos",
+    "INT",
+    true
+   ],
+   [
+    "taux_churn_reel",
+    "FLOAT",
+    true
+   ],
+   [
+    "AUC",
+    "FLOAT",
+    true
+   ],
+   [
+    "rappel",
+    "FLOAT",
+    true
+   ],
+   [
+    "precision",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 9,
+  "sources": [
+   "exports/tables/ML03_equite.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml03_importance": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "perte_AUC",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 28,
+  "sources": [
+   "exports/tables/ML03_importance.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml03_validation": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "modele",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "AUC validation",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 6,
+  "sources": [
+   "exports/tables/ML03_validation.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml04_coefficients_v3": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "pour 2026 (appris sur 2025)",
+    "FLOAT",
+    true
+   ],
+   [
+    "pour 2027 (appris sur 2026, mois complets)",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 9,
+  "sources": [
+   "exports/tables/ML04_coefficients_v3.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:34"
+ },
+ "ml04_erreur_par_volume": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "classe",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "produits",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_du_volume",
+    "FLOAT",
+    true
+   ],
+   [
+    "WAPE",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/ML04_erreur_par_volume.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:34"
+ },
+ "ml04_prevision_precedente_face_au_reel": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "WAPE",
+    "FLOAT",
+    true
+   ],
+   [
+    "MAE",
+    "FLOAT",
+    true
+   ],
+   [
+    "biais",
+    "FLOAT",
+    true
+   ],
+   [
+    "couples produit x mois",
+    "INT",
+    true
+   ]
+  ],
+  "lignes": 2,
+  "sources": [
+   "exports/tables/ML04_prevision_precedente_face_au_reel.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:34"
+ },
+ "ml04_validation": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "modele",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "WAPE validation",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 5,
+  "sources": [
+   "exports/tables/ML04_validation.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:34"
+ },
+ "ml04_wape_categories": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "Moyenne de l'année précédente (référence)",
+    "FLOAT",
+    true
+   ],
+   [
+    "Gradient boosting (Poisson)",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 9,
+  "sources": [
+   "exports/tables/ML04_wape_categories.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:34"
+ },
+ "ml06_par_transporteur": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "transporteur",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "expeditions",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_reel",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_prevu",
+    "FLOAT",
+    true
+   ],
+   [
+    "AUC",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/ML06_par_transporteur.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:34"
+ },
+ "ml06_validation": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "modele",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "fenetre",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "AUC validation",
+    "FLOAT",
+    true
+   ],
+   [
+    "lignes",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux prévu",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux réel",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 7,
+  "sources": [
+   "exports/tables/ML06_validation.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:34"
+ },
+ "ml08_churn_par_segment": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "segment_rfm",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "clients",
+    "INT",
+    true
+   ],
+   [
+    "proba_moyenne",
+    "FLOAT",
+    true
+   ],
+   [
+    "en_alerte",
+    "INT",
+    true
+   ],
+   [
+    "montant_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_en_alerte",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 8,
+  "sources": [
+   "exports/tables/ML08_churn_par_segment.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:35"
+ },
+ "ml08_retard_en_cours": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "transporteur",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "colis",
+    "INT",
+    true
+   ],
+   [
+    "proba_moyenne",
+    "FLOAT",
+    true
+   ],
+   [
+    "en_alerte",
+    "INT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/ML08_retard_en_cours.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:35"
+ },
+ "ml10_controle_prochain_achat": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "clients",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_revenus",
+    "FLOAT",
+    true
+   ],
+   [
+    "ecart_absolu_median_j",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_a_30_jours_pres",
+    "FLOAT",
+    true
+   ],
+   [
+    "annonces_30_jours",
+    "FLOAT",
+    true
+   ],
+   [
+    "precision_30_jours",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 2,
+  "sources": [
+   "exports/tables/ML10_controle_prochain_achat.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:35"
+ },
+ "ml10_controle_valeur": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "biais_total",
+    "FLOAT",
+    true
+   ],
+   [
+    "spearman",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_reel_top10",
+    "FLOAT",
+    true
+   ],
+   [
+    "clients",
+    "INT",
+    true
+   ],
+   [
+    "periode_reelle",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 2,
+  "sources": [
+   "exports/tables/ML10_controle_valeur.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:35"
+ },
+ "ml10_priorites_relance": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "decile_valeur",
+    "INT",
+    true
+   ],
+   [
+    "dans les 30 jours",
+    "INT",
+    true
+   ],
+   [
+    "date dépassée",
+    "INT",
+    true
+   ],
+   [
+    "plus tard",
+    "INT",
+    true
+   ]
+  ],
+  "lignes": 10,
+  "sources": [
+   "exports/tables/ML10_priorites_relance.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:35"
+ },
+ "ml10_prochain_achat_par_segment": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "segment_rfm",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "dans les 30 jours",
+    "INT",
+    true
+   ],
+   [
+    "date dépassée",
+    "INT",
+    true
+   ],
+   [
+    "plus tard",
+    "INT",
+    true
+   ],
+   [
+    "delai_median_j",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 8,
+  "sources": [
+   "exports/tables/ML10_prochain_achat_par_segment.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:35"
+ },
+ "ml10_valeur_par_segment": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "segment_rfm",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "clients",
+    "INT",
+    true
+   ],
+   [
+    "valeur_totale",
+    "FLOAT",
+    true
+   ],
+   [
+    "valeur_moyenne",
+    "FLOAT",
+    true
+   ],
+   [
+    "panier_moyen",
+    "FLOAT",
+    true
+   ],
+   [
+    "commandes_par_an",
+    "FLOAT",
+    true
+   ],
+   [
+    "proba_churn",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_valeur",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 8,
+  "sources": [
+   "exports/tables/ML10_valeur_par_segment.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:35"
+ },
+ "ml11_controle_recos": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "date_calcul",
+    "DATE",
+    true
+   ],
+   [
+    "periode_controle",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "paires",
+    "INT",
+    true
+   ],
+   [
+    "taux_reco",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_hasard",
+    "FLOAT",
+    true
+   ],
+   [
+    "gain_sur_hasard",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 1,
+  "sources": [
+   "exports/tables/ML11_controle_recos.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:36"
+ },
+ "ml11_recos_par_categorie": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "produits",
+    "INT",
+    true
+   ],
+   [
+    "produits_proposes",
+    "INT",
+    true
+   ]
+  ],
+  "lignes": 9,
+  "sources": [
+   "exports/tables/ML11_recos_par_categorie.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:36"
+ },
+ "ml11_recos_variante": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cle",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "produits_avec_propositions",
+    "FLOAT",
+    true
+   ],
+   [
+    "produits_avec_moins_de_5",
+    "FLOAT",
+    true
+   ],
+   [
+    "produits_proposes",
+    "FLOAT",
+    true
+   ],
+   [
+    "paires",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_reco",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_hasard",
+    "FLOAT",
+    true
+   ],
+   [
+    "gain_sur_hasard",
+    "FLOAT",
+    true
+   ],
+   [
+    "retenue",
+    "BIT",
+    true
+   ]
+  ],
+  "lignes": 2,
+  "sources": [
+   "exports/tables/ML11_recos_variante.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:36"
+ },
+ "ml11_test_ab": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "nature",
+    "NVARCHAR(255)",
+    true
+   ],
+   [
+    "indicateur",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "periode_base",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "tirage",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "taux_base",
+    "FLOAT",
+    true
+   ],
+   [
+    "effet_declare",
+    "FLOAT",
+    true
+   ],
+   [
+    "n_requis_par_groupe",
+    "INT",
+    true
+   ],
+   [
+    "mois_requis",
+    "FLOAT",
+    true
+   ],
+   [
+    "n_a",
+    "INT",
+    true
+   ],
+   [
+    "n_b",
+    "INT",
+    true
+   ],
+   [
+    "taux_a",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_b",
+    "FLOAT",
+    true
+   ],
+   [
+    "difference",
+    "FLOAT",
+    true
+   ],
+   [
+    "ic_bas",
+    "FLOAT",
+    true
+   ],
+   [
+    "ic_haut",
+    "FLOAT",
+    true
+   ],
+   [
+    "effet_relatif",
+    "FLOAT",
+    true
+   ],
+   [
+    "effet_relatif_ic_bas",
+    "FLOAT",
+    true
+   ],
+   [
+    "effet_relatif_ic_haut",
+    "FLOAT",
+    true
+   ],
+   [
+    "z",
+    "FLOAT",
+    true
+   ],
+   [
+    "p_valeur",
+    "FLOAT",
+    true
+   ],
+   [
+    "significatif",
+    "BIT",
+    true
+   ],
+   [
+    "puissance_empirique",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 1,
+  "sources": [
+   "exports/tables/ML11_test_ab.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:36"
+ },
+ "ml_metriques_churn": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cas",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "modele",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "role",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "AUC_validation",
+    "FLOAT",
+    true
+   ],
+   [
+    "AUC",
+    "FLOAT",
+    true
+   ],
+   [
+    "precision_moyenne",
+    "FLOAT",
+    true
+   ],
+   [
+    "precision",
+    "FLOAT",
+    true
+   ],
+   [
+    "rappel",
+    "FLOAT",
+    true
+   ],
+   [
+    "F1",
+    "FLOAT",
+    true
+   ],
+   [
+    "seuil",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_reel",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_prevu",
+    "FLOAT",
+    true
+   ],
+   [
+    "capture_top_20",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_positifs_top_20",
+    "FLOAT",
+    true
+   ],
+   [
+    "AUC_apprentissage",
+    "FLOAT",
+    true
+   ],
+   [
+    "retenu",
+    "BIT",
+    true
+   ]
+  ],
+  "lignes": 4,
+  "sources": [
+   "exports/tables/ML_metriques_churn.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml_metriques_demande": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cas",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "modele",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "role",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "WAPE_validation",
+    "FLOAT",
+    true
+   ],
+   [
+    "WAPE_produit_mois",
+    "FLOAT",
+    true
+   ],
+   [
+    "MAE_produit_mois",
+    "FLOAT",
+    true
+   ],
+   [
+    "biais",
+    "FLOAT",
+    true
+   ],
+   [
+    "WAPE_categorie_mois",
+    "FLOAT",
+    true
+   ],
+   [
+    "gain_vs_reference",
+    "FLOAT",
+    true
+   ],
+   [
+    "retenu",
+    "BIT",
+    true
+   ]
+  ],
+  "lignes": 6,
+  "sources": [
+   "exports/tables/ML_metriques_demande.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:34"
+ },
+ "ml_metriques_retard": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cas",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "modele",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "fenetre",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "role",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "AUC_validation",
+    "FLOAT",
+    true
+   ],
+   [
+    "AUC",
+    "FLOAT",
+    true
+   ],
+   [
+    "precision_moyenne",
+    "FLOAT",
+    true
+   ],
+   [
+    "precision",
+    "FLOAT",
+    true
+   ],
+   [
+    "rappel",
+    "FLOAT",
+    true
+   ],
+   [
+    "F1",
+    "FLOAT",
+    true
+   ],
+   [
+    "seuil",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_reel",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_prevu",
+    "FLOAT",
+    true
+   ],
+   [
+    "capture_top_20",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_positifs_top_20",
+    "FLOAT",
+    true
+   ],
+   [
+    "AUC_apprentissage",
+    "FLOAT",
+    true
+   ],
+   [
+    "retenu",
+    "BIT",
+    true
+   ]
+  ],
+  "lignes": 3,
+  "sources": [
+   "exports/tables/ML_metriques_retard.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:34"
+ },
+ "ml_metriques_ventes": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cas",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "modele",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "role",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "MAPE_total",
+    "FLOAT",
+    true
+   ],
+   [
+    "WAPE_total",
+    "FLOAT",
+    true
+   ],
+   [
+    "biais_total",
+    "FLOAT",
+    true
+   ],
+   [
+    "MAPE_moyen_categories",
+    "FLOAT",
+    true
+   ],
+   [
+    "gain_vs_reference",
+    "FLOAT",
+    true
+   ],
+   [
+    "MAPE_validation",
+    "FLOAT",
+    true
+   ],
+   [
+    "retenu",
+    "BIT",
+    true
+   ]
+  ],
+  "lignes": 5,
+  "sources": [
+   "exports/tables/ML_metriques_ventes.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml_pred_churn_test": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "client_sk",
+    "INT",
+    false
+   ],
+   [
+    "date_observation",
+    "DATE",
+    false
+   ],
+   [
+    "churn",
+    "INT",
+    true
+   ],
+   [
+    "proba_churn",
+    "FLOAT",
+    true
+   ],
+   [
+    "prediction",
+    "INT",
+    true
+   ]
+  ],
+  "lignes": 16768,
+  "sources": [
+   "exports/predictions/churn_test.parquet"
+  ],
+  "partage": null,
+  "cle": [
+   "client_sk",
+   "date_observation"
+  ],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml_pred_demande_test": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "produit_id",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "mois",
+    "DATE",
+    false
+   ],
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "quantite",
+    "FLOAT",
+    true
+   ],
+   [
+    "Naïf saisonnier",
+    "FLOAT",
+    true
+   ],
+   [
+    "Moyenne de l'année précédente (référence)",
+    "FLOAT",
+    true
+   ],
+   [
+    "Gradient boosting (Poisson)",
+    "FLOAT",
+    true
+   ],
+   [
+    "Gradient boosting (quadratique)",
+    "FLOAT",
+    true
+   ],
+   [
+    "Catégorie × part produit (v2)",
+    "FLOAT",
+    true
+   ],
+   [
+    "v2 corrigée du biais (v3)",
+    "FLOAT",
+    true
+   ],
+   [
+    "prevision_retenue",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 6545,
+  "sources": [
+   "exports/predictions/demande_test.parquet"
+  ],
+  "partage": null,
+  "cle": [
+   "produit_id",
+   "mois"
+  ],
+  "publie_le": "24/12/2026 00:34"
+ },
+ "ml_pred_retard_test": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "livraison_id",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "date_expedition",
+    "DATE",
+    true
+   ],
+   [
+    "transporteur",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "en_retard",
+    "INT",
+    true
+   ],
+   [
+    "proba_retard",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 34798,
+  "sources": [
+   "exports/predictions/retard_test.parquet"
+  ],
+  "partage": null,
+  "cle": [
+   "livraison_id"
+  ],
+  "publie_le": "24/12/2026 00:34"
+ },
+ "ml_pred_ventes_prevision": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "mois",
+    "DATE",
+    false
+   ],
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "prevision_ca_ttc",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 117,
+  "sources": [
+   "exports/predictions/ventes_prevision.parquet"
+  ],
+  "partage": null,
+  "cle": [
+   "categorie",
+   "mois"
+  ],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml_pred_ventes_test": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "mois",
+    "DATE",
+    false
+   ],
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "prevision",
+    "FLOAT",
+    true
+   ],
+   [
+    "reel",
+    "FLOAT",
+    true
+   ],
+   [
+    "Naïf saisonnier",
+    "FLOAT",
+    true
+   ],
+   [
+    "Naïf × croissance",
+    "FLOAT",
+    true
+   ],
+   [
+    "Holt-Winters (référence)",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 99,
+  "sources": [
+   "exports/predictions/ventes_test.parquet"
+  ],
+  "partage": null,
+  "cle": [
+   "categorie",
+   "mois"
+  ],
+  "publie_le": "24/12/2026 00:33"
+ },
+ "ml_registre_modeles": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "nom",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "cas",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "role",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "version_modele",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "appris_le",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "periode_apprentissage",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "lignes_apprentissage",
+    "FLOAT",
+    true
+   ],
+   [
+    "taux_cible",
+    "FLOAT",
+    true
+   ],
+   [
+    "empreinte_donnees",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "nb_variables",
+    "INT",
+    true
+   ],
+   [
+    "reglages",
+    "NVARCHAR(1000)",
+    true
+   ],
+   [
+    "seuil",
+    "FLOAT",
+    true
+   ],
+   [
+    "source",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "fichier",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "notes",
+    "NVARCHAR(500)",
+    true
+   ],
+   [
+    "variables",
+    "NVARCHAR(1000)",
+    true
+   ],
+   [
+    "mesure_AUC_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "mesure_rappel_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "mesure_precision_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "version_python",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "version_scikit-learn",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "version_pandas",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "mesure_WAPE_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "mesure_MAPE_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "mesure_capture_top_20_test",
+    "FLOAT",
+    true
+   ],
+   [
+    "mesure_F1_production_rejouee",
+    "FLOAT",
+    true
+   ],
+   [
+    "mesure_seuil_modele_evalue",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 7,
+  "sources": [
+   "exports/tables/ML_registre_modeles.csv"
+  ],
+  "partage": null,
+  "cle": [
+   "nom"
+  ],
+  "publie_le": "24/12/2026 00:35"
+ },
+ "ml_scores_churn_actuels": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "client_sk",
+    "INT",
+    false
+   ],
+   [
+    "date_scoring",
+    "DATE",
+    true
+   ],
+   [
+    "segment_rfm",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "cluster",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "recence_j",
+    "INT",
+    true
+   ],
+   [
+    "frequence",
+    "INT",
+    true
+   ],
+   [
+    "montant_reconnu_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "proba_churn",
+    "FLOAT",
+    true
+   ],
+   [
+    "alerte_churn",
+    "INT",
+    true
+   ],
+   [
+    "decile_risque",
+    "INT",
+    true
+   ],
+   [
+    "version_modele",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 10247,
+  "sources": [
+   "exports/predictions/churn_scores_actuels.parquet"
+  ],
+  "partage": null,
+  "cle": [
+   "client_sk"
+  ],
+  "publie_le": "24/12/2026 00:35"
+ },
+ "ml_scores_demande": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "produit_id",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "mois",
+    "DATE",
+    false
+   ],
+   [
+    "quantite_plancher",
+    "FLOAT",
+    true
+   ],
+   [
+    "quantite_prevue",
+    "FLOAT",
+    true
+   ],
+   [
+    "stock_depart",
+    "FLOAT",
+    true
+   ],
+   [
+    "demande_cumulee",
+    "FLOAT",
+    true
+   ],
+   [
+    "rupture_sans_reappro",
+    "INT",
+    true
+   ],
+   [
+    "date_scoring",
+    "DATE",
+    true
+   ],
+   [
+    "version_modele",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 7140,
+  "sources": [
+   "exports/predictions/demande_scores_annee_suivante.parquet"
+  ],
+  "partage": null,
+  "cle": [
+   "produit_id",
+   "mois"
+  ],
+  "publie_le": "24/12/2026 00:35"
+ },
+ "ml_scores_retard_en_cours": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "livraison_id",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "commande_id",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "date_expedition",
+    "DATE",
+    true
+   ],
+   [
+    "transporteur",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "region",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "zone_livraison",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "entrepot",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "proba_retard",
+    "FLOAT",
+    true
+   ],
+   [
+    "alerte_retard",
+    "INT",
+    true
+   ],
+   [
+    "date_scoring",
+    "DATE",
+    true
+   ],
+   [
+    "version_modele",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 306,
+  "sources": [
+   "exports/predictions/retard_scores_en_cours.parquet"
+  ],
+  "partage": null,
+  "cle": [
+   "livraison_id"
+  ],
+  "publie_le": "24/12/2026 00:35"
+ },
+ "ml_suivi": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "cas",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "objet",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "periode",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "indicateur",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "valeur",
+    "FLOAT",
+    true
+   ],
+   [
+    "seuil",
+    "FLOAT",
+    true
+   ],
+   [
+    "statut",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 161,
+  "sources": [
+   "exports/tables/ML_suivi.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:36"
+ },
+ "ml_suivi_historique": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "date_donnees",
+    "DATE",
+    false
+   ],
+   [
+    "calcule_le",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "cas",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "objet",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "periode",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "indicateur",
+    "NVARCHAR(100)",
+    false
+   ],
+   [
+    "valeur",
+    "FLOAT",
+    true
+   ],
+   [
+    "seuil",
+    "FLOAT",
+    true
+   ],
+   [
+    "statut",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 161,
+  "sources": [
+   "exports/tables/ML_suivi_historique.csv"
+  ],
+  "partage": null,
+  "cle": [
+   "date_donnees",
+   "cas",
+   "objet",
+   "periode",
+   "indicateur"
+  ],
+  "publie_le": "24/12/2026 00:36"
+ },
+ "ml_valeur_clients": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "client_sk",
+    "INT",
+    false
+   ],
+   [
+    "segment_rfm",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "cluster",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "proba_churn",
+    "FLOAT",
+    true
+   ],
+   [
+    "alerte_churn",
+    "INT",
+    true
+   ],
+   [
+    "decile_risque",
+    "INT",
+    true
+   ],
+   [
+    "commandes_12m",
+    "INT",
+    true
+   ],
+   [
+    "ca_12m_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "panier_moyen_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "commandes_par_an",
+    "INT",
+    true
+   ],
+   [
+    "valeur_12m_ttc",
+    "FLOAT",
+    true
+   ],
+   [
+    "rang_valeur",
+    "INT",
+    true
+   ],
+   [
+    "decile_valeur",
+    "INT",
+    true
+   ],
+   [
+    "date_calcul",
+    "DATE",
+    true
+   ],
+   [
+    "nb_commandes",
+    "INT",
+    true
+   ],
+   [
+    "derniere_commande",
+    "DATE",
+    true
+   ],
+   [
+    "delai_retenu_j",
+    "FLOAT",
+    true
+   ],
+   [
+    "source_delai",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "date_prochain_achat",
+    "DATE",
+    true
+   ],
+   [
+    "jours_avant",
+    "INT",
+    true
+   ],
+   [
+    "statut_prochain_achat",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 10247,
+  "sources": [
+   "exports/predictions/valeur_clients.parquet"
+  ],
+  "partage": null,
+  "cle": [
+   "client_sk"
+  ],
+  "publie_le": "24/12/2026 00:35"
+ },
+ "tm_avis": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "avis_id",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "commande_id",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "client_sk",
+    "INT",
+    true
+   ],
+   [
+    "produit_id",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "date_avis",
+    "DATE",
+    true
+   ],
+   [
+    "note",
+    "INT",
+    true
+   ],
+   [
+    "sentiment_dwh",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "langue",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "texte_nettoye",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "texte_fr",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "themes",
+    "NVARCHAR(100)",
+    true
+   ],
+   [
+    "nb_themes",
+    "INT",
+    true
+   ],
+   [
+    "polarite_globale",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "coherence",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 9716,
+  "sources": [
+   "exports/tables/TM_avis.csv"
+  ],
+  "partage": null,
+  "cle": [
+   "avis_id"
+  ],
+  "publie_le": "24/12/2026 00:32"
+ },
+ "tm_avis_themes": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "avis_id",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "theme",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "polarite",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "langue",
+    "NVARCHAR(50)",
+    true
+   ]
+  ],
+  "lignes": 16009,
+  "sources": [
+   "exports/tables/TM_avis_themes.csv"
+  ],
+  "partage": null,
+  "cle": [
+   "avis_id",
+   "theme"
+  ],
+  "publie_le": "24/12/2026 00:32"
+ },
+ "tm_produits": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "produit_id",
+    "NVARCHAR(50)",
+    false
+   ],
+   [
+    "categorie",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "nb_avis",
+    "INT",
+    true
+   ],
+   [
+    "note_moyenne",
+    "FLOAT",
+    true
+   ],
+   [
+    "nb_commentes",
+    "INT",
+    true
+   ],
+   [
+    "part_derja",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_positif",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_negatif",
+    "FLOAT",
+    true
+   ],
+   [
+    "theme_negatif_principal",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "nb_incoherents",
+    "INT",
+    true
+   ]
+  ],
+  "lignes": 568,
+  "sources": [
+   "exports/tables/TM_produits.csv"
+  ],
+  "partage": null,
+  "cle": [
+   "produit_id"
+  ],
+  "publie_le": "24/12/2026 00:32"
+ },
+ "tm_verification_faits": {
+  "colonnes": [
+   [
+    "date_photo",
+    "DATE",
+    false
+   ],
+   [
+    "version",
+    "NVARCHAR(30)",
+    true
+   ],
+   [
+    "theme",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "polarite",
+    "NVARCHAR(50)",
+    true
+   ],
+   [
+    "avis",
+    "INT",
+    true
+   ],
+   [
+    "part_colis_en_retard",
+    "FLOAT",
+    true
+   ],
+   [
+    "part_retour",
+    "FLOAT",
+    true
+   ],
+   [
+    "motifs_lies",
+    "NVARCHAR(255)",
+    true
+   ],
+   [
+    "part_retour_motif_lie",
+    "FLOAT",
+    true
+   ]
+  ],
+  "lignes": 16,
+  "sources": [
+   "exports/tables/TM_verification_faits.csv"
+  ],
+  "partage": null,
+  "cle": [],
+  "publie_le": "24/12/2026 00:32"
+ }
+}

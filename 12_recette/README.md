@@ -4,13 +4,13 @@ Chaque étape de la chaîne a sa recette : dossier, cahier, rapport avec les cap
 
 | Dossier | Étape | État |
 |---|---|---|
-| `00_cadrage_conception` | Cadrage et conception | Prononcée le 23/12/2026, avec 5 réserves |
-| `01_boutique` | Dépôt, données de référence et boutique | Prononcée le 23/12/2026, avec 2 réserves |
+| `00_cadrage_conception` | Cadrage et conception | Conforme, 5 réserves. PV à signer en fin de fusion |
+| `01_boutique` | Dépôt, données de référence et boutique | Conforme, 2 réserves. PV à signer en fin de fusion |
 | `02_simulation` | Activité simulée de 2026 | À venir |
-| `03_staging` | Lecture des changements, nettoyage, intégration | Prononcée le 23/12/2026, avec 3 réserves |
-| `04_entrepot_ssis` | Entrepôt et chargement SSIS | Prononcée le 23/12/2026, avec 3 réserves |
-| `05_cubes` | 6 cubes SSAS | Prononcée le 23/12/2026, avec 2 réserves |
-| `06_analyses_ml` | Exploration, data mining, modèles | À venir |
+| `03_staging` | Lecture des changements, nettoyage, intégration | Conforme, 3 réserves. PV à signer en fin de fusion |
+| `04_entrepot_ssis` | Entrepôt et chargement SSIS | Conforme, 3 réserves. PV à signer en fin de fusion |
+| `05_cubes` | 6 cubes SSAS | Conforme, 2 réserves. PV à signer en fin de fusion |
+| `06_analyses_ml` | Exploration, data mining, modèles | Conforme, 4 réserves. PV à signer en fin de fusion |
 | `07_tableaux_de_bord` | 7 rapports Power BI | À venir |
 | `08_back_office` | Back-office Streamlit | À venir |
 | `09_vue_360` | Vues 360 client, produit, fournisseur, transporteur | À venir |

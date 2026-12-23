@@ -1,0 +1,37 @@
+{
+ "nom": "prevision_ventes_ridge_production",
+ "cas": "ventes",
+ "role": "production",
+ "version": "2026.12.24.0035",
+ "appris_le": "2026-12-24 00:35:22",
+ "periode_apprentissage": "mois de 01/2023 à 11/2026",
+ "lignes_apprentissage": 423,
+ "taux_cible": 59063.47399527187,
+ "empreinte_donnees": "749eb203f72a3daa",
+ "variables": [
+  "t",
+  "part_jours_soldes_hiver",
+  "part_jours_ramadan",
+  "part_jours_pre_aid_fitr",
+  "part_jours_pre_aid_idha",
+  "part_jours_soldes_ete",
+  "part_jours_rentree_scolaire",
+  "part_jours_black_friday",
+  "part_jours_fin_annee",
+  "categorie"
+ ],
+ "nb_variables": 10,
+ "reglages": "{'modele': Ridge(alpha=np.float64(1.0)), 'version': 'mois', 'alpha': np.float64(1.0), 'categories': ['Beauté & Santé', 'Bébé & Enfants', 'Fournitures & Livres', 'Maison & Cuisine', 'Mode', 'Sport & Loisirs', 'Électroménager', 'Électronique & High-Tech', 'Épicerie fine'], 'appris_sur': 'mois de 01/20",
+ "seuil": null,
+ "mesures": {
+  "MAPE_test": 0.11128334233832461
+ },
+ "versions": {
+  "python": "3.13.1",
+  "scikit-learn": "1.9.1",
+  "pandas": "3.1.2"
+ },
+ "source": "TuniShop_DWH",
+ "fichier": "",
+ "notes": "Ridge « mois » (retenu sur la validation) réappris sur tous les mois complets par 02_Prevision_Ventes ; sert à la prévision 2027"
+}

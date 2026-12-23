@@ -21,6 +21,17 @@ Fiche_preparation*
 *.sqlite
 *.sqlite3
 
+# Analyses : fichiers recalculés à chaque exécution. Restent publiés : fiches des modèles, seuils, dictionnaire
+07_analyses_ml/exports/variables/
+07_analyses_ml/exports/copie_dwh/
+07_analyses_ml/exports/figures/
+07_analyses_ml/exports/tables/
+07_analyses_ml/exports/predictions/
+07_analyses_ml/exports/journaux/
+07_analyses_ml/exports/rapports/
+*.parquet
+*.joblib
+
 # Python et Jupyter
 __pycache__/
 *.pyc
