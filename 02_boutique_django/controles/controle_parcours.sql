@@ -50,6 +50,19 @@ INSERT INTO #controle SELECT 11, N'Commandes confirmées sans leur événement',
         SELECT COUNT(*) AS n FROM dbo.commande AS c WHERE c.commande_id > 'CMD0066268' AND c.statut_commande <>
         'paiement_echoue' AND (SELECT COUNT(*) FROM dbo.evenement AS e WHERE e.commande_id = c.commande_id AND
         e.type_evenement = 'commande_confirmee') <> 1) AS x;
+INSERT INTO #controle SELECT 12, N'Commandes annulées dont le stock n''est pas rendu', x.n, N'0', CASE WHEN x.n = 0 THEN 1 ELSE 0 END FROM (
+        SELECT COUNT(*) AS n FROM dbo.commande AS c WHERE c.commande_id > 'CMD0066268' AND c.statut_commande = 'annulee'
+        AND COALESCE((SELECT SUM(m.quantite) FROM dbo.mouvement_stock AS m WHERE m.reference_id = c.commande_id AND
+        m.type_mouvement = 'annulation_commande'), 0) <> COALESCE((SELECT SUM(l.quantite) FROM dbo.ligne_commande AS l
+        WHERE l.commande_id = c.commande_id), 0)) AS x;
+INSERT INTO #controle SELECT 13, N'Commandes annulées qui gardent une livraison', x.n, N'0', CASE WHEN x.n = 0 THEN 1 ELSE 0 END FROM (
+        SELECT COUNT(*) AS n FROM dbo.commande AS c WHERE c.commande_id > 'CMD0066268' AND c.statut_commande = 'annulee'
+        AND (SELECT COUNT(*) FROM dbo.livraison AS lv WHERE lv.commande_id = c.commande_id) > 0) AS x;
+INSERT INTO #controle SELECT 14, N'Commandes payées puis annulées sans remboursement du total', x.n, N'0', CASE WHEN x.n = 0 THEN 1 ELSE 0 END FROM (
+        SELECT COUNT(*) AS n FROM dbo.commande AS c WHERE c.commande_id > 'CMD0066268' AND c.statut_commande = 'annulee'
+        AND (SELECT COUNT(*) FROM dbo.paiement AS pa WHERE pa.commande_id = c.commande_id AND pa.statut_paiement =
+        'reussi') > 0 AND (SELECT COUNT(*) FROM dbo.remboursement AS r WHERE r.commande_id = c.commande_id AND
+        r.type_remboursement = 'annulation' AND ABS(r.montant_rembourse_ttc - c.montant_total_ttc) <= 0.0005) <> 1) AS x;
 
 -- Détail : chaque ligne doit afficher OK
 SELECT numero, controle, obtenu, attendu, CASE WHEN reussi = 1 THEN 'OK' ELSE 'ECART' END AS statut

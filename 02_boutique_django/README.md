@@ -61,7 +61,7 @@ L'import lit `01_donnees_reference/reference` : 567 429 lignes, 21 tables. Il pe
 python manage.py runserver
 ```
 
-Adresse : http://127.0.0.1:8000/. Après une commande, `controles/controle_parcours.sql` doit répondre `PARCOURS CONFORME`, 11 contrôles sur 11.
+Adresse : http://127.0.0.1:8000/. Après une commande, `controles/controle_parcours.sql` doit répondre `PARCOURS CONFORME`, 14 contrôles sur 14.
 
 Les recommandations et le niveau de fidélité viennent de [07_analyses_ml](../07_analyses_ml). Sans ces analyses, ces zones n'affichent pas de données inventées.
 

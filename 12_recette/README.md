@@ -1,10 +1,19 @@
 # Recette
 
-Chaque étape a son dossier : périmètre, cas de test, résultats, puis procès-verbal. Les exemplaires publiés ne sont pas signés.
+Chaque étape de la chaîne a sa recette : dossier, cahier, rapport avec les captures, procès-verbal. Les exemplaires publiés ne sont pas signés.
 
 | Dossier | Étape | État |
 |---|---|---|
 | `00_cadrage_conception` | Cadrage et conception | Prononcée le 23/12/2026, avec 5 réserves |
-| `01_staging` à `08_demo_airflow` | Une recette par étape de la chaîne | À venir |
-| `09_fusion` | Dépôt, données, boutique, simulation | À venir |
-| `10_bout_en_bout` | Une commande suivie de la boutique aux écrans | À venir |
+| `01_boutique` | Dépôt, données de référence et boutique | 29 cas conformes, 2 réserves proposées, décision à prononcer |
+| `02_simulation` | Activité simulée de 2026 | À venir |
+| `03_staging` | Lecture des changements, nettoyage, intégration | À venir |
+| `04_entrepot_ssis` | Entrepôt et chargement SSIS | À venir |
+| `05_cubes` | 6 cubes SSAS | À venir |
+| `06_analyses_ml` | Exploration, data mining, modèles | À venir |
+| `07_tableaux_de_bord` | 7 rapports Power BI | À venir |
+| `08_back_office` | Back-office Streamlit | À venir |
+| `09_vue_360` | Vues 360 client, produit, fournisseur, transporteur | À venir |
+| `10_automatisation` | SQL Server Agent et contrôles de nuit | À venir |
+| `11_demo_airflow` | Démonstration en ligne et Airflow | À venir |
+| `12_bout_en_bout` | Une commande suivie de la boutique aux écrans | À venir |
