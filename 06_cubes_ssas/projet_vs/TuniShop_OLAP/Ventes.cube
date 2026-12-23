@@ -1,0 +1,1892 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine" dwd:design-time-name="e0cbc979-23e0-474b-8b6e-3b811f9096d8">
+  <ID>Ventes</ID>
+  <Name>Ventes</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="66" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="4632" scrolltop="2589" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="75" x="24130" y="16531" backcolor="16119285" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="010000009001b0300100065461686f6d61"/>
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000"/>
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj/>
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="v_dim_mode_paiement" left="6103" top="16707" logicalid="33" controlid="1" masterid="0" hint1="0" hint2="0" width="4149" height="1947" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000351000009b070000"/>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="olap_v_dim_mode_paiement" vartype="8"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0"/>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="v_dim_produit" left="25813" top="21627" logicalid="34" controlid="2" masterid="0" hint1="0" hint2="0" width="3704" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000780e000088130000"/>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="olap_v_dim_produit" vartype="8"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0"/>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="v_dim_date" left="12652" top="21054" logicalid="35" controlid="3" masterid="0" hint1="0" hint2="0" width="3937" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000610f000088130000"/>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="olap_v_dim_date" vartype="8"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0"/>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" left="20" top="19507" logicalid="36" controlid="4" masterid="0" hint1="0" hint2="0" width="3683" height="3747" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000630e0000a30e0000"/>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="olap_v_fact_paiements" vartype="8"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0"/>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" left="51" top="12107" logicalid="37" controlid="5" masterid="0" hint1="0" hint2="0" width="3620" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000240e000088130000"/>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="olap_v_dim_client" vartype="8"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0"/>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="v_dim_geographie" left="30705" top="8333" logicalid="38" controlid="6" masterid="0" hint1="0" hint2="0" width="3112" height="2667" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000280c00006b0a0000"/>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="olap_v_dim_geographie" vartype="8"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0"/>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="v_fact_commandes" left="18073" top="0" logicalid="39" controlid="7" masterid="0" hint1="0" hint2="0" width="4699" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00005b12000088130000"/>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="olap_v_fact_commandes" vartype="8"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0"/>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="v_dim_canal" left="32425" top="13400" logicalid="40" controlid="8" masterid="0" hint1="0" hint2="0" width="3000" height="2307" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b000003090000"/>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="olap_v_dim_canal" vartype="8"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0"/>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" left="37825" top="18107" logicalid="41" controlid="9" masterid="0" hint1="0" hint2="0" width="3000" height="1947" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b00009b070000"/>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="olap_v_dim_coupon" vartype="8"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0"/>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="v_dim_entrepot" left="25305" top="8333" logicalid="42" controlid="10" masterid="0" hint1="0" hint2="0" width="3000" height="2667" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b00006b0a0000"/>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="olap_v_dim_entrepot" vartype="8"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0"/>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="v_dim_statut_commande" left="18989" top="7400" logicalid="43" controlid="11" masterid="0" hint1="0" hint2="0" width="3916" height="2307" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00004c0f000003090000"/>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="olap_v_dim_statut_commande" vartype="8"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0"/>
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="v_fact_ventes" left="25305" top="14227" logicalid="44" controlid="12" masterid="0" hint1="0" hint2="0" width="4720" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00007012000088130000"/>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="olap_v_fact_ventes" vartype="8"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0"/>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="7778" top="4700" logicalid="45" controlid="13" masterid="0" hint1="0" hint2="0" width="10744" height="12507" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_commandes_mode_paiement_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="7" sourceattachpoint="6" destattachpoint="1" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="8177" y="16707"/>
+              <point x="8177" y="10854"/>
+              <point x="18222" y="10854"/>
+              <point x="18222" y="5000"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="3403" top="17281" logicalid="46" controlid="14" masterid="0" hint1="0" hint2="0" width="3000" height="3299" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_paiements_mode_paiement_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="4" sourceattachpoint="16" destattachpoint="17" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="6103" y="17680"/>
+              <point x="4903" y="17680"/>
+              <point x="4903" y="20280"/>
+              <point x="3703" y="20280"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="27266" top="18927" logicalid="47" controlid="15" masterid="0" hint1="0" hint2="0" width="799" height="3200" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_ventes_produit_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="12" sourceattachpoint="6" destattachpoint="9" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="27665" y="21627"/>
+              <point x="27665" y="19227"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="16289" top="18077" logicalid="48" controlid="16" masterid="0" hint1="0" hint2="0" width="9316" height="5877" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_ventes_date_commande_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="12" sourceattachpoint="23" destattachpoint="32" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="16589" y="23554"/>
+              <point x="20947" y="23554"/>
+              <point x="20947" y="18377"/>
+              <point x="25305" y="18377"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="14771" top="4700" logicalid="49" controlid="17" masterid="0" hint1="0" hint2="0" width="4851" height="16854" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_commandes_date_commande_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="7" sourceattachpoint="8" destattachpoint="5" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="15170" y="21054"/>
+              <point x="15170" y="13027"/>
+              <point x="19322" y="13027"/>
+              <point x="19322" y="5000"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="13121" top="4700" logicalid="50" controlid="18" masterid="0" hint1="0" hint2="0" width="7051" height="16854" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_commandes_date_livraison_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="7" sourceattachpoint="2" destattachpoint="7" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="13520" y="21054"/>
+              <point x="13520" y="13027"/>
+              <point x="19872" y="13027"/>
+              <point x="19872" y="5000"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="3403" top="21630" logicalid="51" controlid="19" masterid="0" hint1="0" hint2="0" width="9549" height="2324" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_paiements_date_paiement_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="4" sourceattachpoint="22" destattachpoint="23" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="12652" y="23554"/>
+              <point x="8178" y="23554"/>
+              <point x="8178" y="21930"/>
+              <point x="3703" y="21930"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="1462" top="16608" logicalid="52" controlid="20" masterid="0" hint1="0" hint2="0" width="799" height="3199" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_paiements_client_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="5" destid="4" sourceattachpoint="7" destattachpoint="6" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="1861" y="17107"/>
+              <point x="1861" y="19507"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="3371" top="14208" logicalid="53" controlid="21" masterid="0" hint1="0" hint2="0" width="22234" height="2819" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_ventes_client_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="5" destid="12" sourceattachpoint="23" destattachpoint="26" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="3671" y="14607"/>
+              <point x="14488" y="14607"/>
+              <point x="14488" y="16727"/>
+              <point x="25305" y="16727"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="1462" top="4700" logicalid="54" controlid="22" masterid="0" hint1="0" hint2="0" width="17610" height="7907" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_commandes_client_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="5" destid="7" sourceattachpoint="6" destattachpoint="3" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="1861" y="12107"/>
+              <point x="1861" y="8554"/>
+              <point x="18772" y="8554"/>
+              <point x="18772" y="5000"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="27915" top="10501" logicalid="55" controlid="23" masterid="0" hint1="0" hint2="0" width="4746" height="4026" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_ventes_geographie_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="6" destid="12" sourceattachpoint="5" destattachpoint="10" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="32261" y="11000"/>
+              <point x="32261" y="12613"/>
+              <point x="28215" y="12613"/>
+              <point x="28215" y="14227"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="21772" top="4700" logicalid="56" controlid="24" masterid="0" hint1="0" hint2="0" width="10889" height="4133" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_commandes_geographie_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="6" destid="7" sourceattachpoint="4" destattachpoint="15" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="32261" y="8333"/>
+              <point x="32261" y="6667"/>
+              <point x="22072" y="6667"/>
+              <point x="22072" y="5000"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="21222" top="4700" logicalid="57" controlid="25" masterid="0" hint1="0" hint2="0" width="5983" height="4133" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_commandes_entrepot_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="10" destid="7" sourceattachpoint="4" destattachpoint="13" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="26805" y="8333"/>
+              <point x="26805" y="6667"/>
+              <point x="21522" y="6667"/>
+              <point x="21522" y="5000"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="20672" top="4700" logicalid="58" controlid="26" masterid="0" hint1="0" hint2="0" width="13653" height="9200" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_commandes_canal_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="8" destid="7" sourceattachpoint="4" destattachpoint="11" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="33925" y="13400"/>
+              <point x="33925" y="9200"/>
+              <point x="20972" y="9200"/>
+              <point x="20972" y="5000"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="20122" top="4700" logicalid="59" controlid="27" masterid="0" hint1="0" hint2="0" width="19603" height="13907" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_commandes_coupon_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="9" destid="7" sourceattachpoint="4" destattachpoint="9" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="39325" y="18107"/>
+              <point x="39325" y="11554"/>
+              <point x="20422" y="11554"/>
+              <point x="20422" y="5000"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="20548" top="4700" logicalid="60" controlid="28" masterid="0" hint1="0" hint2="0" width="2374" height="3200" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_commandes_statut_commande_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="11" destid="7" sourceattachpoint="6" destattachpoint="17" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="20947" y="7400"/>
+              <point x="20947" y="6200"/>
+              <point x="22622" y="6200"/>
+              <point x="22622" y="5000"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="29725" top="14154" logicalid="61" controlid="29" masterid="0" hint1="0" hint2="0" width="3000" height="1773" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_ventes_canal_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="8" destid="12" sourceattachpoint="12" destattachpoint="23" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="32425" y="14553"/>
+              <point x="31225" y="14553"/>
+              <point x="31225" y="15627"/>
+              <point x="30025" y="15627"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="29725" top="16977" logicalid="62" controlid="30" masterid="0" hint1="0" hint2="0" width="8400" height="2503" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_ventes_coupon_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="9" destid="12" sourceattachpoint="12" destattachpoint="29" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="37825" y="19080"/>
+              <point x="33925" y="19080"/>
+              <point x="33925" y="17277"/>
+              <point x="30025" y="17277"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="26265" top="10501" logicalid="63" controlid="31" masterid="0" hint1="0" hint2="0" width="940" height="4026" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_ventes_entrepot_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="10" destid="12" sourceattachpoint="5" destattachpoint="4" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="26805" y="11000"/>
+              <point x="26805" y="12613"/>
+              <point x="26565" y="12613"/>
+              <point x="26565" y="14227"/>
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline" left="22605" top="8154" logicalid="64" controlid="32" masterid="0" hint1="0" hint2="0" width="3000" height="7223" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1"/>
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_v_fact_ventes_statut_commande_sk]" vartype="8"/>
+                <property name="Virtual" value="0" vartype="11"/>
+                <property name="VisibleAP" value="0" vartype="3"/>
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="11" destid="12" sourceattachpoint="17" destattachpoint="20" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="22905" y="8553"/>
+              <point x="24105" y="8553"/>
+              <point x="24105" y="15077"/>
+              <point x="25305" y="15077"/>
+            </connector>
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>4632</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>2589</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>20</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>0</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>75</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Language>1036</Language>
+  <Collation>Latin1_General_CI_AS</Collation>
+  <Dimensions>
+    <Dimension dwd:design-time-name="a585ea95-e3b8-4150-a917-436c2e9dc666">
+      <ID>Date</ID>
+      <Name>Date</Name>
+      <DimensionID>Date</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="721bdb44-b87f-4950-be54-cd9f246be48f">
+          <AttributeID>Jour</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="fe71cf50-502e-47cb-b04e-d31f1013cfb0">
+          <AttributeID>Mois</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="6482f84b-0767-47a5-ad18-f45ff18e0f31">
+          <AttributeID>Trimestre</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="0036f69f-2136-4fb2-acc5-9c50c7c7fcd1">
+          <AttributeID>Semestre</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="85b051f7-43f9-4cc6-a43f-5c6f7f381089">
+          <AttributeID>Annee</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="41a10eef-ac3d-44a1-b7ae-1cd278a7a039">
+          <AttributeID>Jour Semaine</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="19dd620c-81bc-4ee9-b442-2cccfbcbe627">
+          <AttributeID>Periode Commerciale</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="faf07890-b652-4bd0-86a0-c7bf415cea6b">
+          <AttributeID>Ramadan</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="c01a305d-aa42-4600-973d-2fedbc91b8ea">
+          <AttributeID>Jour Ferie</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="1603a3b5-af3d-4ee4-ad14-ffe29ccdcc28">
+          <HierarchyID>Calendrier</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="b2fc57ab-f2b8-43ee-a1a7-7eec60fcc1b9">
+      <ID>Produit</ID>
+      <Name>Produit</Name>
+      <DimensionID>Produit</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="5d6c42da-48b0-4abd-93bd-5e8ca4f239bd">
+          <AttributeID>Produit</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="0b68fc7a-5f6b-45bf-892e-4c58707c34a9">
+          <AttributeID>Sous Categorie</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="209cf065-0540-4fa2-b2c3-60694c64f6b8">
+          <AttributeID>Categorie</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="5bc8ed12-23be-479f-94f3-4dddbc4fc916">
+          <AttributeID>Marque</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="e4b5bdd6-02ac-416b-8aeb-c04e2fa17f9f">
+          <AttributeID>Gamme Prix</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="78c0aab2-33ab-4fdf-bdce-054f82830b36">
+          <AttributeID>Statut Produit</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="311df203-4336-4af0-84da-7549dd41eac3">
+          <AttributeID>Code Produit</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="c4f54c0d-109e-42dd-a1a9-2543aeaba2c6">
+          <HierarchyID>Categories</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="926ad690-9c09-4ed1-954d-d9c3ef1c7e93">
+      <ID>Client</ID>
+      <Name>Client</Name>
+      <DimensionID>Client</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="3aefd68d-756d-4f0b-ab35-3f10de9d83ca">
+          <AttributeID>Client</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="2cd79041-08f6-4676-9bf7-1a754c362113">
+          <AttributeID>Gouvernorat</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="f57062c2-4100-4f50-91f6-9f8ef7e8f869">
+          <AttributeID>Region</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="67e79fed-dea7-4e88-a60f-e2c161d7e353">
+          <AttributeID>Segment Fidelite</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="c077f6de-c44a-4de8-9305-2736d8a9ea5c">
+          <AttributeID>Type Client</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="be8f6ce6-988e-4d79-bc01-137a4e2c27a8">
+          <AttributeID>Tranche Age</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="74359278-4c63-40f1-aaf0-b0fd02bd1a51">
+          <AttributeID>Canal Inscription</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="96656337-2c46-44d2-a9e3-5626a29943e6">
+          <AttributeID>Cohorte Inscription</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="bf852d75-cd8c-45dd-bf91-52bac40462f3">
+          <HierarchyID>Geographie Client</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="6c74a99c-9f58-4e86-9dee-a1bb401b0a49">
+      <ID>Geographie</ID>
+      <Name>Géographie</Name>
+      <DimensionID>Geographie</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="4a42a81c-f354-40ee-8d04-2a09827eb6a8">
+          <AttributeID>Gouvernorat</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="2c12d3ef-1ab5-480e-8f4f-d17abbe54105">
+          <AttributeID>Region</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="54659abb-39a6-43eb-a312-4c428f1fb223">
+          <AttributeID>Zone Livraison</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="b0086800-1a3d-4ede-82a5-47cdc5c79d1e">
+          <HierarchyID>Regions</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="78c762cf-f1c0-4322-bd51-1a38f8f225db">
+      <ID>Canal</ID>
+      <Name>Canal</Name>
+      <DimensionID>Canal</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="9d8ec493-aad4-4d5c-a939-c6a3a4d1588a">
+          <AttributeID>Canal Appareil</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="0f6efec7-946d-44d7-8b0b-623b257e2051">
+          <AttributeID>Canal</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="77d6e642-223b-4e03-b967-e0aee9040132">
+          <AttributeID>Appareil</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="1bd8afde-c257-460f-8ac5-e4117b858b73">
+          <HierarchyID>Canaux</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="6363a6de-32f0-477c-a2df-69e20eb34f85">
+      <ID>Mode Paiement</ID>
+      <Name>Mode Paiement</Name>
+      <DimensionID>Mode Paiement</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="22e311c8-f2e7-4f46-acf0-4f9c00389d0b">
+          <AttributeID>Libelle Mode Paiement</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="716b706c-d4a2-47c5-8567-fa2dc885b817">
+          <AttributeID>Mode Paiement</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="90ee00fe-78ca-425d-8b7c-33c2a7deefce">
+      <ID>Statut Commande</ID>
+      <Name>Statut Commande</Name>
+      <DimensionID>Statut Commande</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="ac724a2c-e6eb-43c4-9947-4d2b347e686a">
+          <AttributeID>Libelle</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="1cdcdc1a-7d12-4eee-9849-92631d4aef7e">
+          <AttributeID>Famille Statut</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="2d65c4f4-4092-4c3d-98f7-4e808c2828ae">
+          <AttributeID>Statut</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="ec0e3b08-dfa8-4c95-9529-24bc514f9391">
+          <HierarchyID>Familles</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="a2aaf824-444b-4d5a-9468-a73ba9006074">
+      <ID>Coupon</ID>
+      <Name>Coupon</Name>
+      <DimensionID>Coupon</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="f3d2b12c-6a80-4208-aec0-c901d788c8a1">
+          <AttributeID>Coupon</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="54b538db-479e-4808-8c7f-28b7ddb788b5">
+          <AttributeID>Type Remise</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="f190aa38-affa-4aa4-8bdd-1499bec24407">
+      <ID>Entrepot</ID>
+      <Name>Entrepôt</Name>
+      <DimensionID>Entrepot</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="1100dbaa-6b8d-4c1a-ae99-e14e5a8cbf7d">
+          <AttributeID>Entrepot</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="ceac4b9c-58fd-494f-8c0e-00b6c827e46b">
+          <AttributeID>Region</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+  </Dimensions>
+  <MeasureGroups>
+    <MeasureGroup dwd:design-time-name="ee816a9c-8e4f-49f2-a932-03e89717f98a">
+      <ID>Ventes</ID>
+      <Name>Ventes</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="43f38776-9613-4e85-b1e8-945948a1c975">
+          <ID>Nb Lignes Vente</ID>
+          <Name>Nb Lignes Vente</Name>
+          <DataType>Integer</DataType>
+          <Source dwd:design-time-name="7efdb2fe-ac0d-487a-9fb5-60983e70eeed">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="e57e9c86-182b-4b6d-9c66-c9b92c369577">
+              <TableID>olap_v_fact_ventes</TableID>
+              <ColumnID>nb_lignes</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="0608a64d-fcaf-416f-8a7d-5f796c87c12b">
+          <ID>Quantite Vendue</ID>
+          <Name>Quantite Vendue</Name>
+          <DataType>Integer</DataType>
+          <Source dwd:design-time-name="b734129b-10cd-4dc9-84e6-ff62dd528fc5">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="e37c13e0-c50f-4df3-b605-2bfbcf4fcdd6">
+              <TableID>olap_v_fact_ventes</TableID>
+              <ColumnID>quantite</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="b3a35f4f-cea1-4ea0-8df9-b4d0f5b55332">
+          <ID>Montant Brut TTC</ID>
+          <Name>Montant Brut TTC</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="eaedac38-48f2-4db0-a770-adac475a83ea">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="dd01c835-461d-46b8-aea1-b0beb12d7fb3">
+              <TableID>olap_v_fact_ventes</TableID>
+              <ColumnID>montant_brut_ttc</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="6acd4247-a1ea-4a0c-b1eb-65b7cde713d0">
+          <ID>Remise Promo TTC</ID>
+          <Name>Remise Promo TTC</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="edba90eb-d751-4662-b688-8a0901d11c88">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="e19c49a3-5e70-4816-a913-1307cbfe14e4">
+              <TableID>olap_v_fact_ventes</TableID>
+              <ColumnID>montant_remise_promo_ttc</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="2355a756-99e8-4ef2-8ee0-3db05ce180af">
+          <ID>Montant Ligne TTC</ID>
+          <Name>Montant Ligne TTC</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="91ded07c-0877-4b48-a7d2-effe2159fb54">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="80b1168d-f719-4d8e-ad18-65ffd157b487">
+              <TableID>olap_v_fact_ventes</TableID>
+              <ColumnID>montant_ttc</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="b5d1fe7d-05a4-49a1-a9f8-e1cabba2464a">
+          <ID>Montant Ligne HT</ID>
+          <Name>Montant Ligne HT</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="eb1b6ba4-1ed9-4f11-bf14-2eed1d1015a0">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="6ef93a5f-d15e-4df6-a4c0-a4b89df3ba7c">
+              <TableID>olap_v_fact_ventes</TableID>
+              <ColumnID>montant_ht</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="b78e3e32-d065-4403-9e5d-87b73b73ddf8">
+          <ID>Montant TVA</ID>
+          <Name>Montant TVA</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="b8ead580-415e-4053-a5d5-281bb6fa8508">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="5ec44125-94ea-4dad-b79d-4573c675e5af">
+              <TableID>olap_v_fact_ventes</TableID>
+              <ColumnID>montant_tva</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="38b195a4-19ab-4bc3-a8fe-27d97753802f">
+          <ID>Cout Achat HT</ID>
+          <Name>Cout Achat HT</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="163a1d4d-a1e1-4859-9acf-4bcf30f1cc3e">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="e42c6f85-9314-4847-8638-a1832f4a4d0f">
+              <TableID>olap_v_fact_ventes</TableID>
+              <ColumnID>cout_achat_ht</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="662eb08e-32ff-4048-8b44-3f739e699c0f">
+          <ID>Marge Brute HT</ID>
+          <Name>Marge Brute HT</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="a4788221-d3ca-44a3-b9d0-ec984db2f6d5">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="7bca64ca-9913-440a-971d-f0498a7774ad">
+              <TableID>olap_v_fact_ventes</TableID>
+              <ColumnID>marge_brute_ht</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="2dd3a5e6-2934-4efc-93c5-b45348940879">
+          <CubeDimensionID>Date</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="826b9622-6336-4016-a50b-2d8ff2bad554">
+              <AttributeID>Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="7def7e8c-fa03-4ee4-9fc2-81f5128b8495">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="4e1a0295-2a6f-435d-af96-302888369efa">
+                    <TableID>olap_v_fact_ventes</TableID>
+                    <ColumnID>date_commande_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="aae6d595-d20e-4e44-a5a5-030b7fcf1953">
+          <CubeDimensionID>Produit</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="613ec5a8-a706-4eeb-bbc6-bcde025a15a7">
+              <AttributeID>Produit</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="ec2f6e10-cae0-4501-9e7a-d4d29536072c">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="370e0ec8-aa49-43ec-91ca-704a5f500f86">
+                    <TableID>olap_v_fact_ventes</TableID>
+                    <ColumnID>produit_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="3a4bcee3-6209-43b7-b2a1-46d4af89b5f0">
+          <CubeDimensionID>Client</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="1045f103-662a-4096-9436-18ae5834a3f3">
+              <AttributeID>Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="2a6b3b13-8e8f-4406-bcd8-1e3622271429">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="565ee6ce-272a-4278-84c0-856efa68f12b">
+                    <TableID>olap_v_fact_ventes</TableID>
+                    <ColumnID>client_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="3b3b5b96-1a0f-437e-9073-7f696ec5a098">
+          <CubeDimensionID>Geographie</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="bd86042a-4c8f-46e1-aa1e-5ac3c5b02d2a">
+              <AttributeID>Gouvernorat</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="5c401e20-b0e9-4818-8dac-56eab71c6255">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="9a46b59d-ae92-48b9-8655-43d7b3f60cfe">
+                    <TableID>olap_v_fact_ventes</TableID>
+                    <ColumnID>geographie_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="86d7ca67-c43a-4f0f-91b3-5ffac0362a9b">
+          <CubeDimensionID>Canal</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="709334a3-d5bf-434c-927d-86d74d1f44db">
+              <AttributeID>Canal Appareil</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="cda7c049-54f3-45d2-9232-1602bff96f7a">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="f1f19e80-276e-498a-bc21-2ed752cb3dac">
+                    <TableID>olap_v_fact_ventes</TableID>
+                    <ColumnID>canal_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="85dfb2fb-31f2-47f1-ae45-e9fef2007ab7">
+          <CubeDimensionID>Statut Commande</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="09a02acc-55ea-4405-86c4-191f74cbfa01">
+              <AttributeID>Libelle</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="c6bcae7f-84c5-4fed-ae86-60e1c16ed15f">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="e1f5a294-1364-40e0-9731-e7cb0e9c1217">
+                    <TableID>olap_v_fact_ventes</TableID>
+                    <ColumnID>statut_commande_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="d635cf22-653f-4ca1-9e97-92ef6c0af7be">
+          <CubeDimensionID>Coupon</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="11034729-fc7d-4416-bb4d-0939aea18e77">
+              <AttributeID>Coupon</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="a02061a8-5375-4374-903f-aac2741bfbea">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="2c608039-bfe9-40cb-abdf-67a6ac6a9cee">
+                    <TableID>olap_v_fact_ventes</TableID>
+                    <ColumnID>coupon_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="b1b48e6d-ed76-4eb8-ba93-0f33b8af4a38">
+          <CubeDimensionID>Entrepot</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="77670484-e592-471f-ae3d-7ad69e0cc3e5">
+              <AttributeID>Entrepot</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="7bfb1b44-087b-410f-b22d-3af6f64184b9">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="acb64fae-0cc1-4622-9b3c-a3729998ab46">
+                    <TableID>olap_v_fact_ventes</TableID>
+                    <ColumnID>entrepot_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions/>
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="5f7f8183-6258-4609-823f-b1fd1be2720a">
+      <ID>Commandes</ID>
+      <Name>Commandes</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="929ea334-ba66-44bd-a7a8-ded7e20c7a59">
+          <ID>Nb Commandes</ID>
+          <Name>Nb Commandes</Name>
+          <DataType>Integer</DataType>
+          <Source dwd:design-time-name="1b523e40-6d0a-4fbd-b771-3eaa94c775fc">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="f1f49124-7859-4b3f-9e21-863a48de230e">
+              <TableID>olap_v_fact_commandes</TableID>
+              <ColumnID>nb_commandes</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="d2892b63-c983-4870-9bfa-70aec8e4b5af">
+          <ID>Nb Articles</ID>
+          <Name>Nb Articles</Name>
+          <DataType>Integer</DataType>
+          <Source dwd:design-time-name="1d94af19-6114-47b4-8ada-ef2a6a4cd324">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="4344bec6-7705-4c86-9de6-acd44b759ff0">
+              <TableID>olap_v_fact_commandes</TableID>
+              <ColumnID>nb_articles</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="79df11f0-26a0-4e21-b876-ca5e705828ba">
+          <ID>Montant Total TTC</ID>
+          <Name>Montant Total TTC</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="92bc548b-fbf2-4db3-a410-e5013fa7e1c2">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="ad3f5d11-105c-4c2d-a10a-b435f083c134">
+              <TableID>olap_v_fact_commandes</TableID>
+              <ColumnID>montant_total_ttc</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="7b999807-afd3-4b8d-bb19-d5014e46a495">
+          <ID>Remise Coupon TTC</ID>
+          <Name>Remise Coupon TTC</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="3d2e4ee5-96e5-4883-8db9-63a12c120f53">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="31b68461-6b6e-4673-9099-6c014e01d360">
+              <TableID>olap_v_fact_commandes</TableID>
+              <ColumnID>remise_coupon_ttc</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="ed7fd260-cdc7-4b64-b581-cbf5240b531e">
+          <ID>Frais Livraison TTC</ID>
+          <Name>Frais Livraison TTC</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="9b63f357-359f-493c-9901-8efbab3f2eff">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="9e4385dd-af85-4d49-9960-5f450d26cd00">
+              <TableID>olap_v_fact_commandes</TableID>
+              <ColumnID>frais_livraison_ttc</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="c450db13-a4c0-46eb-be08-f58df39d5d30">
+          <ID>Cout Transport Commande HT</ID>
+          <Name>Cout Transport Commande HT</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="27d00b8b-3788-48c1-8d4d-67e37cfc7eee">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="d418fb0b-1355-4197-92e0-66e0d2061d8a">
+              <TableID>olap_v_fact_commandes</TableID>
+              <ColumnID>cout_transport_ht</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="6e4e94b8-24bc-4e0a-9fab-0ebfbc130a71">
+          <ID>Montant Rembourse Commande TTC</ID>
+          <Name>Montant Rembourse Commande TTC</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="b701f53c-815b-4891-a73e-4b457eb05f7b">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="d7027cd5-7f5b-459c-8fae-77a259b2ffb1">
+              <TableID>olap_v_fact_commandes</TableID>
+              <ColumnID>montant_rembourse_ttc</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="645e8891-0912-4992-a0e4-d7683fa9ba9a">
+          <ID>Nb Premieres Commandes</ID>
+          <Name>Nb Premieres Commandes</Name>
+          <DataType>Integer</DataType>
+          <Source dwd:design-time-name="3a71a74f-7e94-4bfc-a3c7-3f790f6e2f4a">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="0eebe1c0-73f0-46b4-9773-48acff3e115f">
+              <TableID>olap_v_fact_commandes</TableID>
+              <ColumnID>nb_premieres_commandes</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="0d9244b8-3c8e-57bc-b145-f2e1996fce4b">
+          <ID>Nb Commandes En Ligne</ID>
+          <Name>Nb Commandes En Ligne</Name>
+          <DataType>Integer</DataType>
+          <Source dwd:design-time-name="2f6aeb7f-9792-5c01-bbd7-1a068430ed78">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="c13dbdfd-ab0e-5bee-9870-d4a5866e240d">
+              <TableID>olap_v_fact_commandes</TableID>
+              <ColumnID>nb_commandes_en_ligne</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="270cd1ca-4b8f-5f6c-9b59-b5c0007bbaad">
+          <ID>Nb Echecs En Ligne</ID>
+          <Name>Nb Echecs En Ligne</Name>
+          <DataType>Integer</DataType>
+          <Source dwd:design-time-name="1e5d14ab-fea3-5e62-a931-2475d0d7a908">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="5c01eb5f-2983-5a8b-973c-864f31e8e3f4">
+              <TableID>olap_v_fact_commandes</TableID>
+              <ColumnID>nb_echecs_en_ligne</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="f774dbdb-83ed-5097-b0dd-4ee9adf627b2">
+          <ID>Nb Annulations Rupture</ID>
+          <Name>Nb Annulations Rupture</Name>
+          <DataType>Integer</DataType>
+          <Source dwd:design-time-name="7c3867fa-3d45-5541-b750-1a39d465c69c">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="b8e8b7e3-7fd7-5836-8dda-7375059ef266">
+              <TableID>olap_v_fact_commandes</TableID>
+              <ColumnID>nb_annulations_rupture</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="70169805-43ee-485b-b944-d77e8e8e47ed">
+          <CubeDimensionID>Date</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="d87806ca-2161-4cd3-8e55-da6f806937d3">
+              <AttributeID>Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="5cb71b93-8fd6-4cc7-8a90-8969711c18bc">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="9c070764-f9f7-452d-984c-3c254d554365">
+                    <TableID>olap_v_fact_commandes</TableID>
+                    <ColumnID>date_commande_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="f384dffb-6d4a-46ed-9d9c-3775bf5ae286">
+          <CubeDimensionID>Client</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="ca66dc69-9f6b-4660-a45e-4ac35398faab">
+              <AttributeID>Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="f83f2625-942d-469b-8a08-caef27977ee8">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="2bae3363-5a3a-49f1-b0d1-3e1742f5d73e">
+                    <TableID>olap_v_fact_commandes</TableID>
+                    <ColumnID>client_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="8f6342c3-8c65-4818-8b2f-87f55092fd2c">
+          <CubeDimensionID>Geographie</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="afe73ba9-19f9-4a2f-a839-badc8d655763">
+              <AttributeID>Gouvernorat</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="9b9f4142-9fea-4abe-a5d0-97a594906312">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="7e25ecae-923a-4fa4-8d13-0883a400a429">
+                    <TableID>olap_v_fact_commandes</TableID>
+                    <ColumnID>geographie_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="33292c4e-fc42-492b-8581-083b0ba378e6">
+          <CubeDimensionID>Canal</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="d9d4d632-2ac3-4600-87ed-b5272bdb9f45">
+              <AttributeID>Canal Appareil</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="e9810cb9-54c8-49fa-ba84-8bd6d343fcb5">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="18f54b06-10a4-4e2c-bca4-7258fd57cc79">
+                    <TableID>olap_v_fact_commandes</TableID>
+                    <ColumnID>canal_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="b9c102cd-8e14-422b-9bf1-4979b43a87d3">
+          <CubeDimensionID>Mode Paiement</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="3fe27cd7-3a37-49a9-a9f9-ae4ace9bdfe0">
+              <AttributeID>Libelle Mode Paiement</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="62127b04-b586-4c41-b723-18a0c6238af9">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="2bfd8d1c-0f1e-4702-854c-56d53b211b71">
+                    <TableID>olap_v_fact_commandes</TableID>
+                    <ColumnID>mode_paiement_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="1e6e46d7-9483-4980-87e8-0ac3e27287d8">
+          <CubeDimensionID>Statut Commande</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="06f031aa-d125-4c11-bb74-0a70805e3fcc">
+              <AttributeID>Libelle</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="f06665eb-f954-47cb-92e8-80048cd6302e">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="7c16d53c-7ac8-4a84-83c8-1290b8b4f9ec">
+                    <TableID>olap_v_fact_commandes</TableID>
+                    <ColumnID>statut_commande_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="e7c9b65c-395b-4888-9de8-38a1758898a5">
+          <CubeDimensionID>Coupon</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="68e05fc9-3dac-412a-adde-0b476b12f158">
+              <AttributeID>Coupon</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="2b572a4c-f370-4661-8f82-85b5e8561a7d">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="9483e73c-5fc5-4fd7-9ac2-29a66feb9d31">
+                    <TableID>olap_v_fact_commandes</TableID>
+                    <ColumnID>coupon_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="233f43fd-95a1-4806-8ab4-fc2ce2ba8ff7">
+          <CubeDimensionID>Entrepot</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="357f9cfc-ecd8-462a-b86a-c340f1dbeb6d">
+              <AttributeID>Entrepot</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="ea60cb3d-2f9f-43e0-96c6-a61a05189327">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6d3840c3-e8fc-44aa-a692-d2f0694732fd">
+                    <TableID>olap_v_fact_commandes</TableID>
+                    <ColumnID>entrepot_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions/>
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="8c2b2ffd-e843-40e2-91cf-c337fed213b8">
+      <ID>Paiements</ID>
+      <Name>Paiements</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="c1deadf5-fbfe-4105-bdf9-fb14ec6c3c3e">
+          <ID>Nb Tentatives Paiement</ID>
+          <Name>Nb Tentatives Paiement</Name>
+          <DataType>Integer</DataType>
+          <Source dwd:design-time-name="076ff2a3-fdb9-46fe-8794-366db957b6a0">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="2be15f89-20fe-4e1b-b210-eff50652608d">
+              <TableID>olap_v_fact_paiements</TableID>
+              <ColumnID>nb_tentatives</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="747dff5f-4d7f-4f02-bb19-f5e0f80c3a6f">
+          <ID>Nb Paiements Reussis</ID>
+          <Name>Nb Paiements Reussis</Name>
+          <DataType>Integer</DataType>
+          <Source dwd:design-time-name="6d20381d-7959-4428-9ea2-18f620edfdb2">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="ec4ff8d8-9c79-47a7-b26f-cccbd0368c22">
+              <TableID>olap_v_fact_paiements</TableID>
+              <ColumnID>nb_reussies</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+        </Measure>
+        <Measure dwd:design-time-name="0b6873c4-f883-4fad-a582-0a5318f17b7b">
+          <ID>Montant Paiements TTC</ID>
+          <Name>Montant Paiements TTC</Name>
+          <DataType>Double</DataType>
+          <Source dwd:design-time-name="bdfad72e-77a7-454d-8305-1dd54b318f0b">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="1246ae87-12e8-48bd-a959-acb1f6ac2502">
+              <TableID>olap_v_fact_paiements</TableID>
+              <ColumnID>montant_ttc</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0.000</FormatString>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="709c8d84-ca92-4aae-8dc5-b310aca2d25b">
+          <CubeDimensionID>Date</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="3080cd39-be8d-498a-9f6c-955ed18b174f">
+              <AttributeID>Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="39aee919-08dc-4c70-b6dd-afd3205fd928">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="b4c98dbe-4d83-437f-911e-5140796c36b0">
+                    <TableID>olap_v_fact_paiements</TableID>
+                    <ColumnID>date_paiement_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="3ada1537-412e-42c2-990b-a69bd15be7cf">
+          <CubeDimensionID>Client</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="20df4d43-3360-45f5-a72c-2ccd27abd08f">
+              <AttributeID>Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="bf59f191-207e-42cd-b9e5-96880f249a30">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="3bba6107-bf8c-4bf5-b8fe-94b618b19bfb">
+                    <TableID>olap_v_fact_paiements</TableID>
+                    <ColumnID>client_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="9f427602-c02d-4eab-a8f8-8fdcdb2a5a71">
+          <CubeDimensionID>Mode Paiement</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="1bf8e3d5-7ef7-4c29-a713-b8e67cc87e9f">
+              <AttributeID>Libelle Mode Paiement</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="7c3c41db-7dd3-4bd1-957e-3db3a78b014c">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="9f867c5e-8ce4-4c83-ba10-1a587d985494">
+                    <TableID>olap_v_fact_paiements</TableID>
+                    <ColumnID>mode_paiement_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions/>
+    </MeasureGroup>
+  </MeasureGroups>
+  <Source dwd:design-time-name="acc8f026-fcce-4281-ab4b-be2efd0503fe">
+    <DataSourceViewID>TuniShop</DataSourceViewID>
+  </Source>
+  <MdxScripts>
+    <MdxScript dwd:design-time-name="b1398574-595b-458d-8e2e-b7eaa1b55a74">
+      <ID>MdxScript</ID>
+      <Name>MdxScript</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <Commands>
+        <Command>
+          <Text>/* =====================================================================
+   TuniShop · Calculs du cube Ventes
+   Chiffre d'affaires, marge, panier, canaux, annulations, paiements.
+   Copie lisible du script contenu dans Ventes.cube. Une division par zéro donne une cellule vide.
+   ===================================================================== */
+CALCULATE;
+/* =====================================================================
+   Année précédente, sur la même période
+   Coupure : dernier jour avec des commandes (mesure Nb Commandes de ce cube), recalculée à chaque traitement.
+   Même coupure pour les 6 cubes : un KPI présent dans deux cubes a la même évolution.
+   [Comparable A-1] garde les jours de la période A-1 (année, semestre, trimestre ou mois en cours)
+   jusqu'à la coupure moins un an : 2026 partiel face à 2025
+   à la même date ; une période close avant la coupure garde l'année précédente entière.
+   SOLVE_ORDER -1 : les taux et moyennes se recalculent sur la période réduite.
+   ===================================================================== */
+CREATE SET CURRENTCUBE.[Dernier Jour Donnees] AS
+    Tail(NonEmpty([Date].[Jour].[Jour].Members, [Measures].[Nb Commandes]), 1);
+CREATE SET CURRENTCUBE.[Jours Comparables A-1] AS
+    { [Date].[Jour].[Jour].Members.Item(0) :
+       LinkMember(ParallelPeriod([Date].[Calendrier].[Année], 1,
+                  LinkMember([Dernier Jour Donnees].Item(0), [Date].[Calendrier])), [Date].[Jour]) };
+CREATE MEMBER CURRENTCUBE.[Date].[Jour].[Comparable A-1] AS
+    Aggregate(Exists([Jours Comparables A-1],
+        { ([Date].[Année].CurrentMember, [Date].[Semestre].CurrentMember,
+            [Date].[Trimestre].CurrentMember, [Date].[Mois].CurrentMember) })),
+    SOLVE_ORDER = -1, VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Commande TTC] AS
+    [Measures].[Montant Total TTC],
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Commandes Passees] AS
+    [Measures].[Nb Commandes],
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Reconnu TTC] AS
+    ([Measures].[Montant Total TTC], [Statut Commande].[Famille Statut].&amp;[aboutie]),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Commandes Reconnues] AS
+    ([Measures].[Nb Commandes], [Statut Commande].[Famille Statut].&amp;[aboutie]),
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Rembourse TTC] AS
+    ([Measures].[Montant Rembourse Commande TTC], [Statut Commande].[Famille Statut].&amp;[aboutie]),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Net TTC] AS
+    [Measures].[CA Reconnu TTC] - [Measures].[Rembourse TTC],
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA HT Reconnu] AS
+    ([Measures].[Montant Ligne HT], [Statut Commande].[Famille Statut].&amp;[aboutie]),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Marge Brute Reconnue HT] AS
+    ([Measures].[Marge Brute HT], [Statut Commande].[Famille Statut].&amp;[aboutie]),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Marge Brute] AS
+    IIF([Measures].[CA HT Reconnu] = 0, NULL, [Measures].[Marge Brute Reconnue HT] / [Measures].[CA HT Reconnu]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Panier Moyen TTC] AS
+    IIF([Measures].[Commandes Reconnues] = 0, NULL, [Measures].[CA Reconnu TTC] / [Measures].[Commandes Reconnues]),
+    FORMAT_STRING = "#,##0.00", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Articles Par Commande] AS
+    IIF([Measures].[Commandes Reconnues] = 0, NULL,
+        ([Measures].[Nb Articles], [Statut Commande].[Famille Statut].&amp;[aboutie]) / [Measures].[Commandes Reconnues]),
+    FORMAT_STRING = "0.000", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Remise Produit] AS
+    IIF(([Measures].[Montant Brut TTC], [Statut Commande].[Famille Statut].&amp;[aboutie]) = 0, NULL,
+        ([Measures].[Remise Promo TTC], [Statut Commande].[Famille Statut].&amp;[aboutie])
+        / ([Measures].[Montant Brut TTC], [Statut Commande].[Famille Statut].&amp;[aboutie])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+-- Parts : numérateur = un canal / un mode ; dénominateur = tous les canaux / tous les modes
+CREATE MEMBER CURRENTCUBE.[Measures].[Part Application Mobile] AS
+    IIF(([Measures].[Nb Commandes], [Canal].[Canal].[All]) = 0, NULL,
+        ([Measures].[Nb Commandes], [Canal].[Canal].&amp;[application_mobile])
+        / ([Measures].[Nb Commandes], [Canal].[Canal].[All])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part Paiement A La Livraison] AS
+    IIF(([Measures].[Nb Commandes], [Mode Paiement].[Mode Paiement].[All]) = 0, NULL,
+        ([Measures].[Nb Commandes], [Mode Paiement].[Mode Paiement].&amp;[paiement_a_la_livraison])
+        / ([Measures].[Nb Commandes], [Mode Paiement].[Mode Paiement].[All])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Annulation] AS
+    IIF(([Measures].[Nb Commandes], Root([Statut Commande])) = 0, NULL,
+        ([Measures].[Nb Commandes], [Statut Commande].[Statut].&amp;[annulee])
+        / ([Measures].[Nb Commandes], Root([Statut Commande]))),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Operations', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Refus Tous Modes] AS
+    IIF(([Measures].[Nb Commandes], [Statut Commande].[Famille Statut].&amp;[aboutie])
+        + ([Measures].[Nb Commandes], [Statut Commande].[Statut].&amp;[livraison_echouee]) = 0, NULL,
+        ([Measures].[Nb Commandes], [Statut Commande].[Statut].&amp;[livraison_echouee])
+        / (([Measures].[Nb Commandes], [Statut Commande].[Famille Statut].&amp;[aboutie])
+           + ([Measures].[Nb Commandes], [Statut Commande].[Statut].&amp;[livraison_echouee]))),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Operations', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Echec Par Tentative] AS
+    IIF([Measures].[Nb Tentatives Paiement] = 0, NULL,
+        1 - [Measures].[Nb Paiements Reussis] / [Measures].[Nb Tentatives Paiement]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Operations', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Reconnu A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[CA Reconnu TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[CA Reconnu TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI\Temps', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution CA Reconnu] AS
+    IIF(IsEmpty([Measures].[CA Reconnu TTC]) OR IsEmpty([Measures].[CA Reconnu A-1]) OR [Measures].[CA Reconnu A-1] = 0, NULL,
+        ([Measures].[CA Reconnu TTC] - [Measures].[CA Reconnu A-1]) / [Measures].[CA Reconnu A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'KPI\Temps', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Reconnu Cumul Annuel] AS
+    Sum(PeriodsToDate([Date].[Calendrier].[Année], [Date].[Calendrier].CurrentMember),
+        [Measures].[CA Reconnu TTC]),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI\Temps', VISIBLE = 1;
+
+/* =====================================================================
+   Comparaison à l'année précédente et feux de tendance (même règle que le cube Direction)
+   A-1 : même KPI sur la période parallèle de l'année précédente (hiérarchie Calendrier).
+   Evolution : variation relative ; Ecart : différence en points de pourcentage (taux).
+   Statut : 1 favorable, 0 stable (|évolution| &lt; 2 % ou |écart| &lt; 0,5 point), -1 défavorable ; NULL sans année précédente.
+   Couleur : #1E7B4F, #5B6B7C, #B42318. Pas de feu pour les KPI sans sens favorable (volumes, parts, remises, valeur du stock).
+   ===================================================================== */
+
+/* ---------- Année précédente ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Commande TTC A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[CA Commande TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[CA Commande TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Net TTC A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[CA Net TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[CA Net TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Commandes Reconnues A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Commandes Reconnues], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Commandes Reconnues], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Panier Moyen TTC A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Panier Moyen TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Panier Moyen TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.00", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Articles Par Commande A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Articles Par Commande], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Articles Par Commande], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.000", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA HT Reconnu A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[CA HT Reconnu], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[CA HT Reconnu], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Marge Brute Reconnue HT A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Marge Brute Reconnue HT], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Marge Brute Reconnue HT], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Marge Brute A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Marge Brute], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Marge Brute], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Remise Produit A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Remise Produit], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Remise Produit], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Annulation A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Annulation], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Annulation], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Refus Tous Modes A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Refus Tous Modes], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Refus Tous Modes], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Echec Par Tentative A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Echec Par Tentative], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Echec Par Tentative], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part Paiement A La Livraison A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Part Paiement A La Livraison], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Part Paiement A La Livraison], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part Application Mobile A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Part Application Mobile], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Part Application Mobile], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+
+/* ---------- Évolutions et écarts ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution CA Commande TTC] AS
+    IIF(IsEmpty([Measures].[CA Commande TTC]) OR IsEmpty([Measures].[CA Commande TTC A-1]) OR [Measures].[CA Commande TTC A-1] = 0, NULL,
+        ([Measures].[CA Commande TTC] - [Measures].[CA Commande TTC A-1]) / [Measures].[CA Commande TTC A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution CA Net TTC] AS
+    IIF(IsEmpty([Measures].[CA Net TTC]) OR IsEmpty([Measures].[CA Net TTC A-1]) OR [Measures].[CA Net TTC A-1] = 0, NULL,
+        ([Measures].[CA Net TTC] - [Measures].[CA Net TTC A-1]) / [Measures].[CA Net TTC A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Commandes Reconnues] AS
+    IIF(IsEmpty([Measures].[Commandes Reconnues]) OR IsEmpty([Measures].[Commandes Reconnues A-1]) OR [Measures].[Commandes Reconnues A-1] = 0, NULL,
+        ([Measures].[Commandes Reconnues] - [Measures].[Commandes Reconnues A-1]) / [Measures].[Commandes Reconnues A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Panier Moyen] AS
+    IIF(IsEmpty([Measures].[Panier Moyen TTC]) OR IsEmpty([Measures].[Panier Moyen TTC A-1]) OR [Measures].[Panier Moyen TTC A-1] = 0, NULL,
+        ([Measures].[Panier Moyen TTC] - [Measures].[Panier Moyen TTC A-1]) / [Measures].[Panier Moyen TTC A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Articles Par Commande] AS
+    IIF(IsEmpty([Measures].[Articles Par Commande]) OR IsEmpty([Measures].[Articles Par Commande A-1]) OR [Measures].[Articles Par Commande A-1] = 0, NULL,
+        ([Measures].[Articles Par Commande] - [Measures].[Articles Par Commande A-1]) / [Measures].[Articles Par Commande A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution CA HT Reconnu] AS
+    IIF(IsEmpty([Measures].[CA HT Reconnu]) OR IsEmpty([Measures].[CA HT Reconnu A-1]) OR [Measures].[CA HT Reconnu A-1] = 0, NULL,
+        ([Measures].[CA HT Reconnu] - [Measures].[CA HT Reconnu A-1]) / [Measures].[CA HT Reconnu A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Marge Brute Reconnue HT] AS
+    IIF(IsEmpty([Measures].[Marge Brute Reconnue HT]) OR IsEmpty([Measures].[Marge Brute Reconnue HT A-1]) OR [Measures].[Marge Brute Reconnue HT A-1] = 0, NULL,
+        ([Measures].[Marge Brute Reconnue HT] - [Measures].[Marge Brute Reconnue HT A-1]) / [Measures].[Marge Brute Reconnue HT A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Marge Brute] AS
+    IIF(IsEmpty([Measures].[Taux Marge Brute]) OR IsEmpty([Measures].[Taux Marge Brute A-1]), NULL,
+        ([Measures].[Taux Marge Brute] - [Measures].[Taux Marge Brute A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Remise Produit] AS
+    IIF(IsEmpty([Measures].[Taux Remise Produit]) OR IsEmpty([Measures].[Taux Remise Produit A-1]), NULL,
+        ([Measures].[Taux Remise Produit] - [Measures].[Taux Remise Produit A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Annulation] AS
+    IIF(IsEmpty([Measures].[Taux Annulation]) OR IsEmpty([Measures].[Taux Annulation A-1]), NULL,
+        ([Measures].[Taux Annulation] - [Measures].[Taux Annulation A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Refus Tous Modes] AS
+    IIF(IsEmpty([Measures].[Taux Refus Tous Modes]) OR IsEmpty([Measures].[Taux Refus Tous Modes A-1]), NULL,
+        ([Measures].[Taux Refus Tous Modes] - [Measures].[Taux Refus Tous Modes A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Echec Par Tentative] AS
+    IIF(IsEmpty([Measures].[Taux Echec Par Tentative]) OR IsEmpty([Measures].[Taux Echec Par Tentative A-1]), NULL,
+        ([Measures].[Taux Echec Par Tentative] - [Measures].[Taux Echec Par Tentative A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Part Paiement A La Livraison] AS
+    IIF(IsEmpty([Measures].[Part Paiement A La Livraison]) OR IsEmpty([Measures].[Part Paiement A La Livraison A-1]), NULL,
+        ([Measures].[Part Paiement A La Livraison] - [Measures].[Part Paiement A La Livraison A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Part Application Mobile] AS
+    IIF(IsEmpty([Measures].[Part Application Mobile]) OR IsEmpty([Measures].[Part Application Mobile A-1]), NULL,
+        ([Measures].[Part Application Mobile] - [Measures].[Part Application Mobile A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+
+/* ---------- Feux de tendance ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut CA Commande TTC] AS
+    IIF(IsEmpty([Measures].[Evolution CA Commande TTC]), NULL,
+        IIF([Measures].[Evolution CA Commande TTC] &gt; 0.02, 1, IIF([Measures].[Evolution CA Commande TTC] &lt; -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut CA Reconnu] AS
+    IIF(IsEmpty([Measures].[Evolution CA Reconnu]), NULL,
+        IIF([Measures].[Evolution CA Reconnu] &gt; 0.02, 1, IIF([Measures].[Evolution CA Reconnu] &lt; -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut CA Net TTC] AS
+    IIF(IsEmpty([Measures].[Evolution CA Net TTC]), NULL,
+        IIF([Measures].[Evolution CA Net TTC] &gt; 0.02, 1, IIF([Measures].[Evolution CA Net TTC] &lt; -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Commandes Reconnues] AS
+    IIF(IsEmpty([Measures].[Evolution Commandes Reconnues]), NULL,
+        IIF([Measures].[Evolution Commandes Reconnues] &gt; 0.02, 1, IIF([Measures].[Evolution Commandes Reconnues] &lt; -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Panier Moyen] AS
+    IIF(IsEmpty([Measures].[Evolution Panier Moyen]), NULL,
+        IIF([Measures].[Evolution Panier Moyen] &gt; 0.02, 1, IIF([Measures].[Evolution Panier Moyen] &lt; -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Articles Par Commande] AS
+    IIF(IsEmpty([Measures].[Evolution Articles Par Commande]), NULL,
+        IIF([Measures].[Evolution Articles Par Commande] &gt; 0.02, 1, IIF([Measures].[Evolution Articles Par Commande] &lt; -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut CA HT Reconnu] AS
+    IIF(IsEmpty([Measures].[Evolution CA HT Reconnu]), NULL,
+        IIF([Measures].[Evolution CA HT Reconnu] &gt; 0.02, 1, IIF([Measures].[Evolution CA HT Reconnu] &lt; -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Marge Brute Reconnue HT] AS
+    IIF(IsEmpty([Measures].[Evolution Marge Brute Reconnue HT]), NULL,
+        IIF([Measures].[Evolution Marge Brute Reconnue HT] &gt; 0.02, 1, IIF([Measures].[Evolution Marge Brute Reconnue HT] &lt; -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Marge Brute] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Marge Brute]), NULL,
+        IIF([Measures].[Ecart Taux Marge Brute] &gt; 0.5, 1, IIF([Measures].[Ecart Taux Marge Brute] &lt; -0.5, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Annulation] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Annulation]), NULL,
+        IIF([Measures].[Ecart Taux Annulation] &gt; 0.5, -1, IIF([Measures].[Ecart Taux Annulation] &lt; -0.5, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Refus Tous Modes] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Refus Tous Modes]), NULL,
+        IIF([Measures].[Ecart Taux Refus Tous Modes] &gt; 0.5, -1, IIF([Measures].[Ecart Taux Refus Tous Modes] &lt; -0.5, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Echec Par Tentative] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Echec Par Tentative]), NULL,
+        IIF([Measures].[Ecart Taux Echec Par Tentative] &gt; 0.5, -1, IIF([Measures].[Ecart Taux Echec Par Tentative] &lt; -0.5, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur CA Commande TTC] AS
+    IIF(IsEmpty([Measures].[Statut CA Commande TTC]), "#5B6B7C",
+        IIF([Measures].[Statut CA Commande TTC] = 1, "#1E7B4F", IIF([Measures].[Statut CA Commande TTC] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur CA Reconnu] AS
+    IIF(IsEmpty([Measures].[Statut CA Reconnu]), "#5B6B7C",
+        IIF([Measures].[Statut CA Reconnu] = 1, "#1E7B4F", IIF([Measures].[Statut CA Reconnu] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur CA Net TTC] AS
+    IIF(IsEmpty([Measures].[Statut CA Net TTC]), "#5B6B7C",
+        IIF([Measures].[Statut CA Net TTC] = 1, "#1E7B4F", IIF([Measures].[Statut CA Net TTC] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Commandes Reconnues] AS
+    IIF(IsEmpty([Measures].[Statut Commandes Reconnues]), "#5B6B7C",
+        IIF([Measures].[Statut Commandes Reconnues] = 1, "#1E7B4F", IIF([Measures].[Statut Commandes Reconnues] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Panier Moyen] AS
+    IIF(IsEmpty([Measures].[Statut Panier Moyen]), "#5B6B7C",
+        IIF([Measures].[Statut Panier Moyen] = 1, "#1E7B4F", IIF([Measures].[Statut Panier Moyen] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Articles Par Commande] AS
+    IIF(IsEmpty([Measures].[Statut Articles Par Commande]), "#5B6B7C",
+        IIF([Measures].[Statut Articles Par Commande] = 1, "#1E7B4F", IIF([Measures].[Statut Articles Par Commande] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur CA HT Reconnu] AS
+    IIF(IsEmpty([Measures].[Statut CA HT Reconnu]), "#5B6B7C",
+        IIF([Measures].[Statut CA HT Reconnu] = 1, "#1E7B4F", IIF([Measures].[Statut CA HT Reconnu] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Marge Brute Reconnue HT] AS
+    IIF(IsEmpty([Measures].[Statut Marge Brute Reconnue HT]), "#5B6B7C",
+        IIF([Measures].[Statut Marge Brute Reconnue HT] = 1, "#1E7B4F", IIF([Measures].[Statut Marge Brute Reconnue HT] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Marge Brute] AS
+    IIF(IsEmpty([Measures].[Statut Taux Marge Brute]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Marge Brute] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Marge Brute] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Annulation] AS
+    IIF(IsEmpty([Measures].[Statut Taux Annulation]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Annulation] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Annulation] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Refus Tous Modes] AS
+    IIF(IsEmpty([Measures].[Statut Taux Refus Tous Modes]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Refus Tous Modes] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Refus Tous Modes] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Echec Par Tentative] AS
+    IIF(IsEmpty([Measures].[Statut Taux Echec Par Tentative]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Echec Par Tentative] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Echec Par Tentative] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+
+/* ---------- Paiement en ligne et rupture de stock ---------- */
+-- KPI-13 : commandes en ligne jamais payées. À ne pas confondre avec [Taux Echec Par Tentative]
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Echec Paiement En Ligne] AS
+    IIF([Measures].[Nb Commandes En Ligne] = 0, NULL, [Measures].[Nb Echecs En Ligne] / [Measures].[Nb Commandes En Ligne]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Operations', VISIBLE = 1;
+-- KPI-21 : commandes annulées faute de stock
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Annulation Rupture] AS
+    IIF([Measures].[Nb Commandes] = 0, NULL, [Measures].[Nb Annulations Rupture] / [Measures].[Nb Commandes]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Operations', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Echec Paiement En Ligne A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Echec Paiement En Ligne], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Echec Paiement En Ligne], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Echec Paiement En Ligne] AS
+    IIF(IsEmpty([Measures].[Taux Echec Paiement En Ligne]) OR IsEmpty([Measures].[Taux Echec Paiement En Ligne A-1]), NULL,
+        ([Measures].[Taux Echec Paiement En Ligne] - [Measures].[Taux Echec Paiement En Ligne A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Echec Paiement En Ligne] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Echec Paiement En Ligne]), NULL,
+        IIF([Measures].[Ecart Taux Echec Paiement En Ligne] &gt; 0.5, -1, IIF([Measures].[Ecart Taux Echec Paiement En Ligne] &lt; -0.5, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Echec Paiement En Ligne] AS
+    IIF(IsEmpty([Measures].[Statut Taux Echec Paiement En Ligne]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Echec Paiement En Ligne] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Echec Paiement En Ligne] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Annulation Rupture A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Annulation Rupture], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Annulation Rupture], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Annulation Rupture] AS
+    IIF(IsEmpty([Measures].[Taux Annulation Rupture]) OR IsEmpty([Measures].[Taux Annulation Rupture A-1]), NULL,
+        ([Measures].[Taux Annulation Rupture] - [Measures].[Taux Annulation Rupture A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Annulation Rupture] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Annulation Rupture]), NULL,
+        IIF([Measures].[Ecart Taux Annulation Rupture] &gt; 0.5, -1, IIF([Measures].[Ecart Taux Annulation Rupture] &lt; -0.5, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Annulation Rupture] AS
+    IIF(IsEmpty([Measures].[Statut Taux Annulation Rupture]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Annulation Rupture] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Annulation Rupture] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+</Text>
+        </Command>
+      </Commands>
+    </MdxScript>
+  </MdxScripts>
+</Cube>

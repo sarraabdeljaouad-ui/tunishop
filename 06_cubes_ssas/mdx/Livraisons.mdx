@@ -1,0 +1,329 @@
+﻿/* =====================================================================
+   TuniShop · Calculs du cube Livraisons
+   Délais, ponctualité, refus, coûts, retours face à leur cible, avis.
+   Copie lisible du script contenu dans Livraisons.cube. Une division par zéro donne une cellule vide.
+   ===================================================================== */
+CALCULATE;
+/* =====================================================================
+   Année précédente, sur la même période
+   Coupure : dernier jour avec des commandes (lue dans le cube Ventes), recalculée à chaque traitement.
+   Même coupure pour les 6 cubes : un KPI présent dans deux cubes a la même évolution.
+   [Comparable A-1] garde les jours de la période A-1 (année, semestre, trimestre ou mois en cours)
+   jusqu'à la coupure moins un an : 2026 partiel face à 2025
+   à la même date ; une période close avant la coupure garde l'année précédente entière.
+   SOLVE_ORDER -1 : les taux et moyennes se recalculent sur la période réduite.
+   ===================================================================== */
+CREATE SET CURRENTCUBE.[Dernier Jour Donnees] AS
+    { StrToMember("[Date].[Jour].&[" +
+        LookupCube("Ventes", "Tail(NonEmpty([Date].[Jour].[Jour].Members, [Measures].[Nb Commandes]), 1).Item(0).Properties(""KEY"")")
+        + "]") };
+CREATE SET CURRENTCUBE.[Jours Comparables A-1] AS
+    { [Date].[Jour].[Jour].Members.Item(0) :
+       LinkMember(ParallelPeriod([Date].[Calendrier].[Année], 1,
+                  LinkMember([Dernier Jour Donnees].Item(0), [Date].[Calendrier])), [Date].[Jour]) };
+CREATE MEMBER CURRENTCUBE.[Date].[Jour].[Comparable A-1] AS
+    Aggregate(Exists([Jours Comparables A-1],
+        { ([Date].[Année].CurrentMember, [Date].[Semestre].CurrentMember,
+            [Date].[Trimestre].CurrentMember, [Date].[Mois].CurrentMember) })),
+    SOLVE_ORDER = -1, VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[OTD] AS
+    IIF([Measures].[Nb Livrees] = 0, NULL, [Measures].[Nb Livrees A Temps] / [Measures].[Nb Livrees]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Logistique', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Retard] AS
+    IIF([Measures].[Nb Livrees] = 0, NULL, [Measures].[Nb Livrees En Retard] / [Measures].[Nb Livrees]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Logistique', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Delai Commande Livraison J] AS
+    IIF([Measures].[Nb Livrees] = 0, NULL, [Measures].[Somme Delai Livraison J] / [Measures].[Nb Livrees]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI\Logistique', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Retard Moyen J] AS
+    IIF([Measures].[Nb Livrees En Retard] = 0, NULL, [Measures].[Somme Retard J] / [Measures].[Nb Livrees En Retard]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI\Logistique', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Livraison 1er Passage] AS
+    IIF([Measures].[Nb Livrees] = 0, NULL, [Measures].[Nb Livrees 1er Passage] / [Measures].[Nb Livrees]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Logistique', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Cout Transport Moyen HT] AS
+    IIF([Measures].[Nb Livraisons] = 0, NULL, [Measures].[Cout Transport HT] / [Measures].[Nb Livraisons]),
+    FORMAT_STRING = "#,##0.00", DISPLAY_FOLDER = 'KPI\Logistique', VISIBLE = 1;
+-- Retours acceptés ou en cours (type « retour », statut différent de « refuse ») par livraison livrée
+-- Attention : indicateur par livraison, différent du taux de retour par ligne du dictionnaire
+CREATE MEMBER CURRENTCUBE.[Measures].[Retours Par Colis Livre] AS
+    IIF([Measures].[Nb Livrees] = 0, NULL, [Measures].[Nb Retours] / [Measures].[Nb Livrees]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\SAV', VISIBLE = 1;
+-- Moyenne sur les seuls remboursements dont le délai est renseigné (comme AVERAGE / mean())
+CREATE MEMBER CURRENTCUBE.[Measures].[Delai Moyen Remboursement J] AS
+    IIF([Measures].[Nb Delais Rembourses] = 0, NULL, [Measures].[Somme Delai Remboursement J] / [Measures].[Nb Delais Rembourses]),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'KPI\SAV', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Note Moyenne] AS
+    IIF([Measures].[Nb Avis Notes] = 0, NULL, [Measures].[Somme Notes] / [Measures].[Nb Avis Notes]),
+    FORMAT_STRING = "0.000", DISPLAY_FOLDER = 'KPI\SAV', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part Avis Negatifs] AS
+    IIF([Measures].[Nb Avis] = 0, NULL, [Measures].[Nb Avis Negatifs] / [Measures].[Nb Avis]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\SAV', VISIBLE = 1;
+/* =====================================================================
+   Comparaison à l'année précédente et feux de tendance (même règle que le cube Direction)
+   A-1 : même KPI sur la période parallèle de l'année précédente (hiérarchie Calendrier).
+   Evolution : variation relative ; Ecart : différence en points de pourcentage (taux).
+   Statut : 1 favorable, 0 stable (|évolution| < 2 % ou |écart| < 0,5 point), -1 défavorable ; NULL sans année précédente.
+   Couleur : #1E7B4F, #5B6B7C, #B42318. Pas de feu pour les KPI sans sens favorable (volumes, parts, remises, valeur du stock).
+   ===================================================================== */
+
+/* ---------- Année précédente ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[OTD A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[OTD], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[OTD], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Retard A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Retard], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Retard], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Delai Commande Livraison J A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Delai Commande Livraison J], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Delai Commande Livraison J], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Retard Moyen J A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Retard Moyen J], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Retard Moyen J], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Livraison 1er Passage A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Livraison 1er Passage], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Livraison 1er Passage], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Cout Transport Moyen HT A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Cout Transport Moyen HT], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Cout Transport Moyen HT], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.00", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Retours Par Colis Livre A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Retours Par Colis Livre], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Retours Par Colis Livre], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Delai Moyen Remboursement J A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Delai Moyen Remboursement J], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Delai Moyen Remboursement J], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Montant Rembourse TTC A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Montant Rembourse TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Montant Rembourse TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Note Moyenne A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Note Moyenne], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Note Moyenne], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.000", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part Avis Negatifs A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Part Avis Negatifs], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Part Avis Negatifs], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+
+/* ---------- Évolutions et écarts ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart OTD] AS
+    IIF(IsEmpty([Measures].[OTD]) OR IsEmpty([Measures].[OTD A-1]), NULL,
+        ([Measures].[OTD] - [Measures].[OTD A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Retard] AS
+    IIF(IsEmpty([Measures].[Taux Retard]) OR IsEmpty([Measures].[Taux Retard A-1]), NULL,
+        ([Measures].[Taux Retard] - [Measures].[Taux Retard A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Delai Commande Livraison J] AS
+    IIF(IsEmpty([Measures].[Delai Commande Livraison J]) OR IsEmpty([Measures].[Delai Commande Livraison J A-1]) OR [Measures].[Delai Commande Livraison J A-1] = 0, NULL,
+        ([Measures].[Delai Commande Livraison J] - [Measures].[Delai Commande Livraison J A-1]) / [Measures].[Delai Commande Livraison J A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Retard Moyen J] AS
+    IIF(IsEmpty([Measures].[Retard Moyen J]) OR IsEmpty([Measures].[Retard Moyen J A-1]) OR [Measures].[Retard Moyen J A-1] = 0, NULL,
+        ([Measures].[Retard Moyen J] - [Measures].[Retard Moyen J A-1]) / [Measures].[Retard Moyen J A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Livraison 1er Passage] AS
+    IIF(IsEmpty([Measures].[Taux Livraison 1er Passage]) OR IsEmpty([Measures].[Taux Livraison 1er Passage A-1]), NULL,
+        ([Measures].[Taux Livraison 1er Passage] - [Measures].[Taux Livraison 1er Passage A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Cout Transport Moyen HT] AS
+    IIF(IsEmpty([Measures].[Cout Transport Moyen HT]) OR IsEmpty([Measures].[Cout Transport Moyen HT A-1]) OR [Measures].[Cout Transport Moyen HT A-1] = 0, NULL,
+        ([Measures].[Cout Transport Moyen HT] - [Measures].[Cout Transport Moyen HT A-1]) / [Measures].[Cout Transport Moyen HT A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Retours Par Colis Livre] AS
+    IIF(IsEmpty([Measures].[Retours Par Colis Livre]) OR IsEmpty([Measures].[Retours Par Colis Livre A-1]), NULL,
+        ([Measures].[Retours Par Colis Livre] - [Measures].[Retours Par Colis Livre A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Delai Moyen Remboursement J] AS
+    IIF(IsEmpty([Measures].[Delai Moyen Remboursement J]) OR IsEmpty([Measures].[Delai Moyen Remboursement J A-1]) OR [Measures].[Delai Moyen Remboursement J A-1] = 0, NULL,
+        ([Measures].[Delai Moyen Remboursement J] - [Measures].[Delai Moyen Remboursement J A-1]) / [Measures].[Delai Moyen Remboursement J A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Montant Rembourse TTC] AS
+    IIF(IsEmpty([Measures].[Montant Rembourse TTC]) OR IsEmpty([Measures].[Montant Rembourse TTC A-1]) OR [Measures].[Montant Rembourse TTC A-1] = 0, NULL,
+        ([Measures].[Montant Rembourse TTC] - [Measures].[Montant Rembourse TTC A-1]) / [Measures].[Montant Rembourse TTC A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Note Moyenne] AS
+    IIF(IsEmpty([Measures].[Note Moyenne]) OR IsEmpty([Measures].[Note Moyenne A-1]) OR [Measures].[Note Moyenne A-1] = 0, NULL,
+        ([Measures].[Note Moyenne] - [Measures].[Note Moyenne A-1]) / [Measures].[Note Moyenne A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Part Avis Negatifs] AS
+    IIF(IsEmpty([Measures].[Part Avis Negatifs]) OR IsEmpty([Measures].[Part Avis Negatifs A-1]), NULL,
+        ([Measures].[Part Avis Negatifs] - [Measures].[Part Avis Negatifs A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+
+/* ---------- Feux de tendance ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut OTD] AS
+    IIF(IsEmpty([Measures].[Ecart OTD]), NULL,
+        IIF([Measures].[Ecart OTD] > 0.5, 1, IIF([Measures].[Ecart OTD] < -0.5, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Retard] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Retard]), NULL,
+        IIF([Measures].[Ecart Taux Retard] > 0.5, -1, IIF([Measures].[Ecart Taux Retard] < -0.5, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Delai Commande Livraison J] AS
+    IIF(IsEmpty([Measures].[Evolution Delai Commande Livraison J]), NULL,
+        IIF([Measures].[Evolution Delai Commande Livraison J] > 0.02, -1, IIF([Measures].[Evolution Delai Commande Livraison J] < -0.02, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Retard Moyen J] AS
+    IIF(IsEmpty([Measures].[Evolution Retard Moyen J]), NULL,
+        IIF([Measures].[Evolution Retard Moyen J] > 0.02, -1, IIF([Measures].[Evolution Retard Moyen J] < -0.02, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Livraison 1er Passage] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Livraison 1er Passage]), NULL,
+        IIF([Measures].[Ecart Taux Livraison 1er Passage] > 0.5, 1, IIF([Measures].[Ecart Taux Livraison 1er Passage] < -0.5, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Cout Transport Moyen HT] AS
+    IIF(IsEmpty([Measures].[Evolution Cout Transport Moyen HT]), NULL,
+        IIF([Measures].[Evolution Cout Transport Moyen HT] > 0.02, -1, IIF([Measures].[Evolution Cout Transport Moyen HT] < -0.02, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Retours Par Colis Livre] AS
+    IIF(IsEmpty([Measures].[Ecart Retours Par Colis Livre]), NULL,
+        IIF([Measures].[Ecart Retours Par Colis Livre] > 0.5, -1, IIF([Measures].[Ecart Retours Par Colis Livre] < -0.5, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Delai Moyen Remboursement J] AS
+    IIF(IsEmpty([Measures].[Evolution Delai Moyen Remboursement J]), NULL,
+        IIF([Measures].[Evolution Delai Moyen Remboursement J] > 0.02, -1, IIF([Measures].[Evolution Delai Moyen Remboursement J] < -0.02, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Montant Rembourse TTC] AS
+    IIF(IsEmpty([Measures].[Evolution Montant Rembourse TTC]), NULL,
+        IIF([Measures].[Evolution Montant Rembourse TTC] > 0.02, -1, IIF([Measures].[Evolution Montant Rembourse TTC] < -0.02, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Note Moyenne] AS
+    IIF(IsEmpty([Measures].[Evolution Note Moyenne]), NULL,
+        IIF([Measures].[Evolution Note Moyenne] > 0.02, 1, IIF([Measures].[Evolution Note Moyenne] < -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Part Avis Negatifs] AS
+    IIF(IsEmpty([Measures].[Ecart Part Avis Negatifs]), NULL,
+        IIF([Measures].[Ecart Part Avis Negatifs] > 0.5, -1, IIF([Measures].[Ecart Part Avis Negatifs] < -0.5, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur OTD] AS
+    IIF(IsEmpty([Measures].[Statut OTD]), "#5B6B7C",
+        IIF([Measures].[Statut OTD] = 1, "#1E7B4F", IIF([Measures].[Statut OTD] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Retard] AS
+    IIF(IsEmpty([Measures].[Statut Taux Retard]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Retard] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Retard] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Delai Commande Livraison J] AS
+    IIF(IsEmpty([Measures].[Statut Delai Commande Livraison J]), "#5B6B7C",
+        IIF([Measures].[Statut Delai Commande Livraison J] = 1, "#1E7B4F", IIF([Measures].[Statut Delai Commande Livraison J] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Retard Moyen J] AS
+    IIF(IsEmpty([Measures].[Statut Retard Moyen J]), "#5B6B7C",
+        IIF([Measures].[Statut Retard Moyen J] = 1, "#1E7B4F", IIF([Measures].[Statut Retard Moyen J] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Livraison 1er Passage] AS
+    IIF(IsEmpty([Measures].[Statut Taux Livraison 1er Passage]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Livraison 1er Passage] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Livraison 1er Passage] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Cout Transport Moyen HT] AS
+    IIF(IsEmpty([Measures].[Statut Cout Transport Moyen HT]), "#5B6B7C",
+        IIF([Measures].[Statut Cout Transport Moyen HT] = 1, "#1E7B4F", IIF([Measures].[Statut Cout Transport Moyen HT] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Retours Par Colis Livre] AS
+    IIF(IsEmpty([Measures].[Statut Retours Par Colis Livre]), "#5B6B7C",
+        IIF([Measures].[Statut Retours Par Colis Livre] = 1, "#1E7B4F", IIF([Measures].[Statut Retours Par Colis Livre] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Delai Moyen Remboursement J] AS
+    IIF(IsEmpty([Measures].[Statut Delai Moyen Remboursement J]), "#5B6B7C",
+        IIF([Measures].[Statut Delai Moyen Remboursement J] = 1, "#1E7B4F", IIF([Measures].[Statut Delai Moyen Remboursement J] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Montant Rembourse TTC] AS
+    IIF(IsEmpty([Measures].[Statut Montant Rembourse TTC]), "#5B6B7C",
+        IIF([Measures].[Statut Montant Rembourse TTC] = 1, "#1E7B4F", IIF([Measures].[Statut Montant Rembourse TTC] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Note Moyenne] AS
+    IIF(IsEmpty([Measures].[Statut Note Moyenne]), "#5B6B7C",
+        IIF([Measures].[Statut Note Moyenne] = 1, "#1E7B4F", IIF([Measures].[Statut Note Moyenne] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Part Avis Negatifs] AS
+    IIF(IsEmpty([Measures].[Statut Part Avis Negatifs]), "#5B6B7C",
+        IIF([Measures].[Statut Part Avis Negatifs] = 1, "#1E7B4F", IIF([Measures].[Statut Part Avis Negatifs] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+
+/* ---------- Refus des colis payables à la livraison ---------- */
+-- KPI-16 : se lit par première commande et par tranche de panier (dimension Profil commande)
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Refus A La Livraison] AS
+    IIF([Measures].[Nb Colis COD Clos] = 0, NULL, [Measures].[Nb Colis COD Refuses] / [Measures].[Nb Colis COD Clos]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Logistique', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Refus A La Livraison A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Refus A La Livraison], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Refus A La Livraison], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Refus A La Livraison] AS
+    IIF(IsEmpty([Measures].[Taux Refus A La Livraison]) OR IsEmpty([Measures].[Taux Refus A La Livraison A-1]), NULL,
+        ([Measures].[Taux Refus A La Livraison] - [Measures].[Taux Refus A La Livraison A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Refus A La Livraison] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Refus A La Livraison]), NULL,
+        IIF([Measures].[Ecart Taux Refus A La Livraison] > 0.5, -1, IIF([Measures].[Ecart Taux Refus A La Livraison] < -0.5, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Refus A La Livraison] AS
+    IIF(IsEmpty([Measures].[Statut Taux Refus A La Livraison]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Refus A La Livraison] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Refus A La Livraison] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+
+/* ---------- Retours face à leur cible, à la date de commande ---------- */
+-- KPI-18 : lignes retournées sur lignes livrées. À ne pas confondre avec [Retours Par Colis Livre]
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Retour Lignes] AS
+    IIF([Measures].[Nb Lignes Livrees] = 0, NULL, [Measures].[Nb Lignes Retournees] / [Measures].[Nb Lignes Livrees]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\SAV', VISIBLE = 1;
+-- KPI-37 : cible de chaque sous-catégorie, pondérée par les lignes livrées
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Retour Cible] AS
+    IIF([Measures].[Nb Lignes Livrees] = 0, NULL, [Measures].[Somme Cible Retour] / [Measures].[Nb Lignes Livrees]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\SAV', VISIBLE = 1;
+-- KPI-38 : écart en points. Positif : la cible est dépassée
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Retour Cible] AS
+    IIF(IsEmpty([Measures].[Taux Retour Lignes]) OR IsEmpty([Measures].[Taux Retour Cible]), NULL,
+        ([Measures].[Taux Retour Lignes] - [Measures].[Taux Retour Cible]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'KPI\SAV', VISIBLE = 1;
+-- KPI-19 : sous-catégories visibles dans la sélection et au-dessus de leur cible
+CREATE MEMBER CURRENTCUBE.[Measures].[Sous Categories Au Dessus Cible] AS
+    IIF([Measures].[Nb Lignes Livrees] = 0, NULL,
+        Count(Filter(EXISTING [Produit].[Sous-catégorie].[Sous-catégorie].Members,
+            [Measures].[Nb Lignes Retournees] - [Measures].[Somme Cible Retour] > 0.000001))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'KPI\SAV', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Retour Cible] AS
+    IIF(IsEmpty([Measures].[Ecart Retour Cible]), NULL, IIF([Measures].[Ecart Retour Cible] > 0, -1, 1)),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Retour Cible] AS
+    IIF(IsEmpty([Measures].[Statut Retour Cible]), "#5B6B7C",
+        IIF([Measures].[Statut Retour Cible] = 1, "#1E7B4F", IIF([Measures].[Statut Retour Cible] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Retour Lignes A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Retour Lignes], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Retour Lignes], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Retour Lignes] AS
+    IIF(IsEmpty([Measures].[Taux Retour Lignes]) OR IsEmpty([Measures].[Taux Retour Lignes A-1]), NULL,
+        ([Measures].[Taux Retour Lignes] - [Measures].[Taux Retour Lignes A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Retour Lignes] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Retour Lignes]), NULL,
+        IIF([Measures].[Ecart Taux Retour Lignes] > 0.5, -1, IIF([Measures].[Ecart Taux Retour Lignes] < -0.5, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Retour Lignes] AS
+    IIF(IsEmpty([Measures].[Statut Taux Retour Lignes]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Retour Lignes] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Retour Lignes] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;

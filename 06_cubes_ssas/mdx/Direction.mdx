@@ -1,0 +1,267 @@
+﻿/* =====================================================================
+   TuniShop · Calculs du cube Direction
+   Synthèse des 5 domaines pour le tableau de bord de direction.
+   Copie lisible du script contenu dans Direction.cube. Une division par zéro donne une cellule vide.
+   ===================================================================== */
+CALCULATE;
+/* =====================================================================
+   Année précédente, sur la même période
+   Coupure : dernier jour avec des commandes (mesure Nb Commandes de ce cube), recalculée à chaque traitement.
+   Même coupure pour les 6 cubes : un KPI présent dans deux cubes a la même évolution.
+   [Comparable A-1] garde les jours de la période A-1 (année, semestre, trimestre ou mois en cours)
+   jusqu'à la coupure moins un an : 2026 partiel face à 2025
+   à la même date ; une période close avant la coupure garde l'année précédente entière.
+   SOLVE_ORDER -1 : les taux et moyennes se recalculent sur la période réduite.
+   ===================================================================== */
+CREATE SET CURRENTCUBE.[Dernier Jour Donnees] AS
+    Tail(NonEmpty([Date].[Jour].[Jour].Members, [Measures].[Nb Commandes]), 1);
+CREATE SET CURRENTCUBE.[Jours Comparables A-1] AS
+    { [Date].[Jour].[Jour].Members.Item(0) :
+       LinkMember(ParallelPeriod([Date].[Calendrier].[Année], 1,
+                  LinkMember([Dernier Jour Donnees].Item(0), [Date].[Calendrier])), [Date].[Jour]) };
+CREATE MEMBER CURRENTCUBE.[Date].[Jour].[Comparable A-1] AS
+    Aggregate(Exists([Jours Comparables A-1],
+        { ([Date].[Année].CurrentMember, [Date].[Semestre].CurrentMember,
+            [Date].[Trimestre].CurrentMember, [Date].[Mois].CurrentMember) })),
+    SOLVE_ORDER = -1, VISIBLE = 0;
+
+/* ---------- 1. Ventes (source : 11a) ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Reconnu TTC] AS
+    ([Measures].[Montant Total TTC], [Statut Commande].[Famille Statut].&[aboutie]),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI Direction\1 Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Commandes Reconnues] AS
+    ([Measures].[Nb Commandes], [Statut Commande].[Famille Statut].&[aboutie]),
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'KPI Direction\1 Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA HT Reconnu] AS
+    ([Measures].[Montant Ligne HT], [Statut Commande].[Famille Statut].&[aboutie]),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI Direction\1 Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Marge Brute Reconnue HT] AS
+    ([Measures].[Marge Brute HT], [Statut Commande].[Famille Statut].&[aboutie]),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI Direction\1 Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Marge Brute] AS
+    IIF([Measures].[CA HT Reconnu] = 0, NULL, [Measures].[Marge Brute Reconnue HT] / [Measures].[CA HT Reconnu]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI Direction\1 Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Panier Moyen TTC] AS
+    IIF([Measures].[Commandes Reconnues] = 0, NULL, [Measures].[CA Reconnu TTC] / [Measures].[Commandes Reconnues]),
+    FORMAT_STRING = "#,##0.00", DISPLAY_FOLDER = 'KPI Direction\1 Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Reconnu A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[CA Reconnu TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[CA Reconnu TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI Direction\1 Ventes', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution CA Reconnu] AS
+    IIF(IsEmpty([Measures].[CA Reconnu TTC]) OR IsEmpty([Measures].[CA Reconnu A-1]) OR [Measures].[CA Reconnu A-1] = 0, NULL,
+        ([Measures].[CA Reconnu TTC] - [Measures].[CA Reconnu A-1]) / [Measures].[CA Reconnu A-1]),
+    FORMAT_STRING = "0.0%", DISPLAY_FOLDER = 'KPI Direction\1 Ventes', VISIBLE = 1;
+
+/* ---------- 2. Clients (source : 11e) ---------- */
+-- Clients actifs = clients distincts, hors commandes en échec de paiement
+CREATE MEMBER CURRENTCUBE.[Measures].[Clients Actifs] AS
+    Aggregate(
+        Except([Statut Commande].[Statut].[Statut].MEMBERS, { [Statut Commande].[Statut].&[paiement_echoue] }),
+        [Measures].[Nb Clients]),
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'KPI Direction\2 Clients', VISIBLE = 1;
+
+/* ---------- 3. Stock (source : 11b ; Valeur Stock HT = mesure de base LastNonEmpty) ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Rupture Stock] AS
+    IIF([Measures].[Nb Inventaires] = 0, NULL, [Measures].[Nb Ruptures] / [Measures].[Nb Inventaires]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI Direction\3 Stock', VISIBLE = 1;
+
+/* ---------- 4. Achats (source : 11c ; Montant Achat HT = mesure de base) ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Service Fournisseur] AS
+    IIF([Measures].[Quantite Commandee Recue] = 0, NULL, [Measures].[Quantite Recue] / [Measures].[Quantite Commandee Recue]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI Direction\4 Achats', VISIBLE = 1;
+
+/* ---------- 5. Livraisons et satisfaction (source : 11d) ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[OTD] AS
+    IIF([Measures].[Nb Livrees] = 0, NULL, [Measures].[Nb Livrees A Temps] / [Measures].[Nb Livrees]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI Direction\5 Livraisons', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Note Moyenne] AS
+    IIF([Measures].[Nb Avis Notes] = 0, NULL, [Measures].[Somme Notes] / [Measures].[Nb Avis Notes]),
+    FORMAT_STRING = "0.000", DISPLAY_FOLDER = 'KPI Direction\5 Livraisons', VISIBLE = 1;
+
+/* ---------- 6. Marketing (source : 11e) ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[ROAS] AS
+    IIF([Measures].[Depense HT] = 0, NULL, [Measures].[CA Attribue TTC] / [Measures].[Depense HT]),
+    FORMAT_STRING = "0.000", DISPLAY_FOLDER = 'KPI Direction\6 Marketing', VISIBLE = 1;
+/* =====================================================================
+   Comparaison à l'année précédente et feux de tendance
+   A-1      : même KPI sur la période parallèle de l'année précédente (hiérarchie Calendrier).
+   Evolution : variation relative (montants, nombres, panier, note, ROAS).
+   Ecart     : différence en points de pourcentage (taux).
+   Statut    : 1 = favorable, 0 = stable, -1 = défavorable, NULL sans année précédente.
+               Stable : |évolution| < 2 % ou |écart| < 0,5 point. Pas de statut pour la valeur
+               du stock et le montant des achats (une hausse n'est ni bonne ni mauvaise en soi).
+   Couleur   : #1E7B4F (vert, favorable), #5B6B7C (gris, stable ou sans comparaison), #B42318 (rouge).
+   Aucun objectif chiffré : les feux comparent à l'année précédente, pas à une cible.
+   ===================================================================== */
+
+/* ---------- 7. Année précédente ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Marge Brute A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Marge Brute], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Marge Brute], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI Direction\7 Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Panier Moyen TTC A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Panier Moyen TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Panier Moyen TTC], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.00", DISPLAY_FOLDER = 'KPI Direction\7 Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Clients Actifs A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Clients Actifs], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Clients Actifs], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'KPI Direction\7 Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Valeur Stock HT A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Valeur Stock HT], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Valeur Stock HT], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI Direction\7 Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Rupture Stock A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Rupture Stock], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Rupture Stock], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI Direction\7 Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Montant Achat HT A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Montant Achat HT], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Montant Achat HT], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'KPI Direction\7 Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Service Fournisseur A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Service Fournisseur], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Service Fournisseur], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI Direction\7 Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[OTD A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[OTD], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[OTD], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI Direction\7 Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Note Moyenne A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Note Moyenne], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Note Moyenne], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.000", DISPLAY_FOLDER = 'KPI Direction\7 Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[ROAS A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[ROAS], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[ROAS], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.000", DISPLAY_FOLDER = 'KPI Direction\7 Année précédente', VISIBLE = 1;
+
+/* ---------- 8. Évolutions et écarts ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Marge Brute] AS
+    IIF(IsEmpty([Measures].[Taux Marge Brute]) OR IsEmpty([Measures].[Taux Marge Brute A-1]), NULL,
+        ([Measures].[Taux Marge Brute] - [Measures].[Taux Marge Brute A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'KPI Direction\8 Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Panier Moyen] AS
+    IIF(IsEmpty([Measures].[Panier Moyen TTC]) OR IsEmpty([Measures].[Panier Moyen TTC A-1]) OR [Measures].[Panier Moyen TTC A-1] = 0, NULL,
+        ([Measures].[Panier Moyen TTC] - [Measures].[Panier Moyen TTC A-1]) / [Measures].[Panier Moyen TTC A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'KPI Direction\8 Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Clients Actifs] AS
+    IIF(IsEmpty([Measures].[Clients Actifs]) OR IsEmpty([Measures].[Clients Actifs A-1]) OR [Measures].[Clients Actifs A-1] = 0, NULL,
+        ([Measures].[Clients Actifs] - [Measures].[Clients Actifs A-1]) / [Measures].[Clients Actifs A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'KPI Direction\8 Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Valeur Stock] AS
+    IIF(IsEmpty([Measures].[Valeur Stock HT]) OR IsEmpty([Measures].[Valeur Stock HT A-1]) OR [Measures].[Valeur Stock HT A-1] = 0, NULL,
+        ([Measures].[Valeur Stock HT] - [Measures].[Valeur Stock HT A-1]) / [Measures].[Valeur Stock HT A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'KPI Direction\8 Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Rupture Stock] AS
+    IIF(IsEmpty([Measures].[Taux Rupture Stock]) OR IsEmpty([Measures].[Taux Rupture Stock A-1]), NULL,
+        ([Measures].[Taux Rupture Stock] - [Measures].[Taux Rupture Stock A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'KPI Direction\8 Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Montant Achat] AS
+    IIF(IsEmpty([Measures].[Montant Achat HT]) OR IsEmpty([Measures].[Montant Achat HT A-1]) OR [Measures].[Montant Achat HT A-1] = 0, NULL,
+        ([Measures].[Montant Achat HT] - [Measures].[Montant Achat HT A-1]) / [Measures].[Montant Achat HT A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'KPI Direction\8 Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Service Fournisseur] AS
+    IIF(IsEmpty([Measures].[Taux Service Fournisseur]) OR IsEmpty([Measures].[Taux Service Fournisseur A-1]), NULL,
+        ([Measures].[Taux Service Fournisseur] - [Measures].[Taux Service Fournisseur A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'KPI Direction\8 Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart OTD] AS
+    IIF(IsEmpty([Measures].[OTD]) OR IsEmpty([Measures].[OTD A-1]), NULL,
+        ([Measures].[OTD] - [Measures].[OTD A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'KPI Direction\8 Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Note Moyenne] AS
+    IIF(IsEmpty([Measures].[Note Moyenne]) OR IsEmpty([Measures].[Note Moyenne A-1]) OR [Measures].[Note Moyenne A-1] = 0, NULL,
+        ([Measures].[Note Moyenne] - [Measures].[Note Moyenne A-1]) / [Measures].[Note Moyenne A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'KPI Direction\8 Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution ROAS] AS
+    IIF(IsEmpty([Measures].[ROAS]) OR IsEmpty([Measures].[ROAS A-1]) OR [Measures].[ROAS A-1] = 0, NULL,
+        ([Measures].[ROAS] - [Measures].[ROAS A-1]) / [Measures].[ROAS A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'KPI Direction\8 Evolutions', VISIBLE = 1;
+
+/* ---------- 9. Feux de tendance ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut CA Reconnu] AS
+    IIF(IsEmpty([Measures].[Evolution CA Reconnu]), NULL,
+        IIF([Measures].[Evolution CA Reconnu] > 0.02, 1, IIF([Measures].[Evolution CA Reconnu] < -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Marge Brute] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Marge Brute]), NULL,
+        IIF([Measures].[Ecart Taux Marge Brute] > 0.5, 1, IIF([Measures].[Ecart Taux Marge Brute] < -0.5, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Panier Moyen] AS
+    IIF(IsEmpty([Measures].[Evolution Panier Moyen]), NULL,
+        IIF([Measures].[Evolution Panier Moyen] > 0.02, 1, IIF([Measures].[Evolution Panier Moyen] < -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Clients Actifs] AS
+    IIF(IsEmpty([Measures].[Evolution Clients Actifs]), NULL,
+        IIF([Measures].[Evolution Clients Actifs] > 0.02, 1, IIF([Measures].[Evolution Clients Actifs] < -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Rupture Stock] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Rupture Stock]), NULL,
+        IIF([Measures].[Ecart Taux Rupture Stock] > 0.5, -1, IIF([Measures].[Ecart Taux Rupture Stock] < -0.5, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Service Fournisseur] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Service Fournisseur]), NULL,
+        IIF([Measures].[Ecart Taux Service Fournisseur] > 0.5, 1, IIF([Measures].[Ecart Taux Service Fournisseur] < -0.5, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut OTD] AS
+    IIF(IsEmpty([Measures].[Ecart OTD]), NULL,
+        IIF([Measures].[Ecart OTD] > 0.5, 1, IIF([Measures].[Ecart OTD] < -0.5, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Note Moyenne] AS
+    IIF(IsEmpty([Measures].[Evolution Note Moyenne]), NULL,
+        IIF([Measures].[Evolution Note Moyenne] > 0.02, 1, IIF([Measures].[Evolution Note Moyenne] < -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut ROAS] AS
+    IIF(IsEmpty([Measures].[Evolution ROAS]), NULL,
+        IIF([Measures].[Evolution ROAS] > 0.02, 1, IIF([Measures].[Evolution ROAS] < -0.02, -1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+
+/* ---------- 10. Couleurs des feux (pour la mise en forme « Valeur du champ » de Power BI) ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur CA Reconnu] AS
+    IIF(IsEmpty([Measures].[Statut CA Reconnu]), "#5B6B7C",
+        IIF([Measures].[Statut CA Reconnu] = 1, "#1E7B4F", IIF([Measures].[Statut CA Reconnu] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Marge Brute] AS
+    IIF(IsEmpty([Measures].[Statut Taux Marge Brute]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Marge Brute] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Marge Brute] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Panier Moyen] AS
+    IIF(IsEmpty([Measures].[Statut Panier Moyen]), "#5B6B7C",
+        IIF([Measures].[Statut Panier Moyen] = 1, "#1E7B4F", IIF([Measures].[Statut Panier Moyen] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Clients Actifs] AS
+    IIF(IsEmpty([Measures].[Statut Clients Actifs]), "#5B6B7C",
+        IIF([Measures].[Statut Clients Actifs] = 1, "#1E7B4F", IIF([Measures].[Statut Clients Actifs] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Rupture Stock] AS
+    IIF(IsEmpty([Measures].[Statut Taux Rupture Stock]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Rupture Stock] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Rupture Stock] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Service Fournisseur] AS
+    IIF(IsEmpty([Measures].[Statut Taux Service Fournisseur]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Service Fournisseur] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Service Fournisseur] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur OTD] AS
+    IIF(IsEmpty([Measures].[Statut OTD]), "#5B6B7C",
+        IIF([Measures].[Statut OTD] = 1, "#1E7B4F", IIF([Measures].[Statut OTD] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Note Moyenne] AS
+    IIF(IsEmpty([Measures].[Statut Note Moyenne]), "#5B6B7C",
+        IIF([Measures].[Statut Note Moyenne] = 1, "#1E7B4F", IIF([Measures].[Statut Note Moyenne] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur ROAS] AS
+    IIF(IsEmpty([Measures].[Statut ROAS]), "#5B6B7C",
+        IIF([Measures].[Statut ROAS] = 1, "#1E7B4F", IIF([Measures].[Statut ROAS] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'KPI Direction\9 Feux', VISIBLE = 1;

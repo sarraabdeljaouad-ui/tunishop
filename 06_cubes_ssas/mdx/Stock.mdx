@@ -1,0 +1,138 @@
+﻿/* =====================================================================
+   TuniShop · Calculs du cube Stock
+   Niveaux de fin de mois, ruptures, entrées et sorties.
+   Copie lisible du script contenu dans Stock.cube. Une division par zéro donne une cellule vide.
+   ===================================================================== */
+CALCULATE;
+/* =====================================================================
+   Année précédente, sur la même période
+   Coupure : dernier jour avec des commandes (lue dans le cube Ventes), recalculée à chaque traitement.
+   Même coupure pour les 6 cubes : un KPI présent dans deux cubes a la même évolution.
+   [Comparable A-1] garde les jours de la période A-1 (année, semestre, trimestre ou mois en cours)
+   jusqu'à la coupure moins un an : 2026 partiel face à 2025
+   à la même date ; une période close avant la coupure garde l'année précédente entière.
+   SOLVE_ORDER -1 : les taux et moyennes se recalculent sur la période réduite.
+   ===================================================================== */
+CREATE SET CURRENTCUBE.[Dernier Jour Donnees] AS
+    { StrToMember("[Date].[Jour].&[" +
+        LookupCube("Ventes", "Tail(NonEmpty([Date].[Jour].[Jour].Members, [Measures].[Nb Commandes]), 1).Item(0).Properties(""KEY"")")
+        + "]") };
+CREATE SET CURRENTCUBE.[Jours Comparables A-1] AS
+    { [Date].[Jour].[Jour].Members.Item(0) :
+       LinkMember(ParallelPeriod([Date].[Calendrier].[Année], 1,
+                  LinkMember([Dernier Jour Donnees].Item(0), [Date].[Calendrier])), [Date].[Jour]) };
+CREATE MEMBER CURRENTCUBE.[Date].[Jour].[Comparable A-1] AS
+    Aggregate(Exists([Jours Comparables A-1],
+        { ([Date].[Année].CurrentMember, [Date].[Semestre].CurrentMember,
+            [Date].[Trimestre].CurrentMember, [Date].[Mois].CurrentMember) })),
+    SOLVE_ORDER = -1, VISIBLE = 0;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Rupture Stock] AS
+    IIF([Measures].[Nb Inventaires] = 0, NULL, [Measures].[Nb Ruptures] / [Measures].[Nb Inventaires]),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'KPI\Operations', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Entrees Stock] AS
+    ([Measures].[Quantite Mouvement], [Type Mouvement].[Famille Mouvement].&[Entrée]),
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'KPI\Stock', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Sorties Stock] AS
+    -([Measures].[Quantite Mouvement], [Type Mouvement].[Famille Mouvement].&[Sortie]),
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'KPI\Stock', VISIBLE = 1;
+/* =====================================================================
+   Comparaison à l'année précédente et feux de tendance (même règle que le cube Direction)
+   A-1 : même KPI sur la période parallèle de l'année précédente (hiérarchie Calendrier).
+   Evolution : variation relative ; Ecart : différence en points de pourcentage (taux).
+   Statut : 1 favorable, 0 stable (|évolution| < 2 % ou |écart| < 0,5 point), -1 défavorable ; NULL sans année précédente.
+   Couleur : #1E7B4F, #5B6B7C, #B42318. Pas de feu pour les KPI sans sens favorable (volumes, parts, remises, valeur du stock).
+   ===================================================================== */
+
+/* ---------- Année précédente ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Valeur Stock HT A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Valeur Stock HT], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Valeur Stock HT], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux Rupture Stock A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Taux Rupture Stock], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Taux Rupture Stock], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "0.00%", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Entrees Stock A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Entrees Stock], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Entrees Stock], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Sorties Stock A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Sorties Stock], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Sorties Stock], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Stock Fin Mois A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Stock Fin Mois], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Stock Fin Mois], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Quantite En Commande A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Quantite En Commande], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Quantite En Commande], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Nb Ruptures A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Nb Ruptures], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Nb Ruptures], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Cout Des Ventes HT A-1] AS
+    IIF([Date].[Calendrier].CurrentMember.Level IS [Date].[Calendrier].[Jour],
+        ([Measures].[Cout Des Ventes HT], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember)),
+        ([Measures].[Cout Des Ventes HT], ParallelPeriod([Date].[Calendrier].[Année], 1, [Date].[Calendrier].CurrentMember), [Date].[Jour].[Comparable A-1])),
+    FORMAT_STRING = "#,##0.000", DISPLAY_FOLDER = 'Comparaison\Année précédente', VISIBLE = 1;
+
+/* ---------- Évolutions et écarts ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Valeur Stock] AS
+    IIF(IsEmpty([Measures].[Valeur Stock HT]) OR IsEmpty([Measures].[Valeur Stock HT A-1]) OR [Measures].[Valeur Stock HT A-1] = 0, NULL,
+        ([Measures].[Valeur Stock HT] - [Measures].[Valeur Stock HT A-1]) / [Measures].[Valeur Stock HT A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Ecart Taux Rupture Stock] AS
+    IIF(IsEmpty([Measures].[Taux Rupture Stock]) OR IsEmpty([Measures].[Taux Rupture Stock A-1]), NULL,
+        ([Measures].[Taux Rupture Stock] - [Measures].[Taux Rupture Stock A-1]) * 100),
+    FORMAT_STRING = "+0.00;-0.00;0.00", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Entrees Stock] AS
+    IIF(IsEmpty([Measures].[Entrees Stock]) OR IsEmpty([Measures].[Entrees Stock A-1]) OR [Measures].[Entrees Stock A-1] = 0, NULL,
+        ([Measures].[Entrees Stock] - [Measures].[Entrees Stock A-1]) / [Measures].[Entrees Stock A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Sorties Stock] AS
+    IIF(IsEmpty([Measures].[Sorties Stock]) OR IsEmpty([Measures].[Sorties Stock A-1]) OR [Measures].[Sorties Stock A-1] = 0, NULL,
+        ([Measures].[Sorties Stock] - [Measures].[Sorties Stock A-1]) / [Measures].[Sorties Stock A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Stock Fin Mois] AS
+    IIF(IsEmpty([Measures].[Stock Fin Mois]) OR IsEmpty([Measures].[Stock Fin Mois A-1]) OR [Measures].[Stock Fin Mois A-1] = 0, NULL,
+        ([Measures].[Stock Fin Mois] - [Measures].[Stock Fin Mois A-1]) / [Measures].[Stock Fin Mois A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Quantite En Commande] AS
+    IIF(IsEmpty([Measures].[Quantite En Commande]) OR IsEmpty([Measures].[Quantite En Commande A-1]) OR [Measures].[Quantite En Commande A-1] = 0, NULL,
+        ([Measures].[Quantite En Commande] - [Measures].[Quantite En Commande A-1]) / [Measures].[Quantite En Commande A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Nb Ruptures] AS
+    IIF(IsEmpty([Measures].[Nb Ruptures]) OR IsEmpty([Measures].[Nb Ruptures A-1]) OR [Measures].[Nb Ruptures A-1] = 0, NULL,
+        ([Measures].[Nb Ruptures] - [Measures].[Nb Ruptures A-1]) / [Measures].[Nb Ruptures A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Evolution Cout Des Ventes HT] AS
+    IIF(IsEmpty([Measures].[Cout Des Ventes HT]) OR IsEmpty([Measures].[Cout Des Ventes HT A-1]) OR [Measures].[Cout Des Ventes HT A-1] = 0, NULL,
+        ([Measures].[Cout Des Ventes HT] - [Measures].[Cout Des Ventes HT A-1]) / [Measures].[Cout Des Ventes HT A-1]),
+    FORMAT_STRING = "+0.0%;-0.0%;0.0%", DISPLAY_FOLDER = 'Comparaison\Evolutions', VISIBLE = 1;
+
+/* ---------- Feux de tendance ---------- */
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Taux Rupture Stock] AS
+    IIF(IsEmpty([Measures].[Ecart Taux Rupture Stock]), NULL,
+        IIF([Measures].[Ecart Taux Rupture Stock] > 0.5, -1, IIF([Measures].[Ecart Taux Rupture Stock] < -0.5, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Statut Nb Ruptures] AS
+    IIF(IsEmpty([Measures].[Evolution Nb Ruptures]), NULL,
+        IIF([Measures].[Evolution Nb Ruptures] > 0.02, -1, IIF([Measures].[Evolution Nb Ruptures] < -0.02, 1, 0))),
+    FORMAT_STRING = "0", DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Taux Rupture Stock] AS
+    IIF(IsEmpty([Measures].[Statut Taux Rupture Stock]), "#5B6B7C",
+        IIF([Measures].[Statut Taux Rupture Stock] = 1, "#1E7B4F", IIF([Measures].[Statut Taux Rupture Stock] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Couleur Nb Ruptures] AS
+    IIF(IsEmpty([Measures].[Statut Nb Ruptures]), "#5B6B7C",
+        IIF([Measures].[Statut Nb Ruptures] = 1, "#1E7B4F", IIF([Measures].[Statut Nb Ruptures] = -1, "#B42318", "#5B6B7C"))),
+    DISPLAY_FOLDER = 'Comparaison\Feux', VISIBLE = 1;

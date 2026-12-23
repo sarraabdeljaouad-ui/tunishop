@@ -9,7 +9,7 @@ Chaque étape de la chaîne a sa recette : dossier, cahier, rapport avec les cap
 | `02_simulation` | Activité simulée de 2026 | À venir |
 | `03_staging` | Lecture des changements, nettoyage, intégration | Prononcée le 23/12/2026, avec 3 réserves |
 | `04_entrepot_ssis` | Entrepôt et chargement SSIS | Prononcée le 23/12/2026, avec 3 réserves |
-| `05_cubes` | 6 cubes SSAS | À venir |
+| `05_cubes` | 6 cubes SSAS | Prononcée le 23/12/2026, avec 2 réserves |
 | `06_analyses_ml` | Exploration, data mining, modèles | À venir |
 | `07_tableaux_de_bord` | 7 rapports Power BI | À venir |
 | `08_back_office` | Back-office Streamlit | À venir |

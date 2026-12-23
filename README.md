@@ -20,7 +20,7 @@ Le dépôt suit le chemin de la donnée.
 | [03_simulation](03_simulation) | Activité simulée de 2026 | À venir |
 | [04_staging](04_staging) | Lecture des changements, nettoyage, intégration | Fait |
 | [05_entrepot_dwh](05_entrepot_dwh) | Entrepôt en étoile, chargement SSIS | Fait |
-| [06_cubes_ssas](06_cubes_ssas) | 6 cubes multidimensionnels | À venir |
+| [06_cubes_ssas](06_cubes_ssas) | 6 cubes multidimensionnels | Fait |
 | [07_analyses_ml](07_analyses_ml) | Exploration, data mining, modèles | À venir |
 | [08_tableaux_de_bord](08_tableaux_de_bord) | 7 rapports Power BI | À venir |
 | [09_applications_streamlit](09_applications_streamlit) | Back-office et vue 360 | À venir |

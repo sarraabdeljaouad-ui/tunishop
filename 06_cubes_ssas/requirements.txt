@@ -1,0 +1,6 @@
+# Cubes : outil de déploiement et de contrôle (Windows)
+lxml==6.2.1
+pywin32==312
+pandas==3.1.2
+pyodbc==5.5.0
+python-dotenv==1.2.4

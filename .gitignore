@@ -16,6 +16,8 @@ Fiche_preparation*
 01_donnees_reference/generateur/tables.pkl
 01_donnees_reference/generateur/volumetrie.csv
 *.bak
+*.abf
+06_cubes_ssas/*.xmla
 *.sqlite
 *.sqlite3
 
