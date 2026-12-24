@@ -93,7 +93,7 @@ GO
 /* Montant remboursé hors gestes commerciaux : les gestes, versés en bons d'achat, ne sont pas déduits du CA net.
    Paiement en ligne : carte, portefeuille mobile ou carte prépayée. */
 CREATE OR ALTER VIEW olap.v_fact_commandes AS
-SELECT c.commande_id, c.date_commande_sk, c.date_livraison_sk, c.client_sk, c.geographie_sk, c.entrepot_sk, c.canal_sk,
+SELECT c.commande_id, c.date_commande_sk, c.date_livraison_sk, c.client_sk, ISNULL(u.client_unique_sk, c.client_sk) AS client_unique_sk, c.geographie_sk, c.entrepot_sk, c.canal_sk,
        c.campagne_sk, c.coupon_sk, c.mode_paiement_sk, c.statut_commande_sk,
        1 AS nb_commandes, c.nb_articles, c.sous_total_ttc, c.remise_coupon_ttc, c.frais_livraison_ttc, c.montant_total_ttc,
        c.cout_achat_ht, c.cout_transport_ht,
@@ -110,7 +110,9 @@ OUTER APPLY (SELECT SUM(r.montant_rembourse_ttc) AS gestes_ttc
              FROM bi.v_fact_remboursements r
              JOIN bi.v_dim_motif_retour m ON m.motif_retour_sk = r.motif_retour_sk
              WHERE r.commande_id = c.commande_id AND r.statut = 'rembourse'
-               AND m.type_remboursement = 'geste_commercial') g;
+               AND m.type_remboursement = 'geste_commercial') g
+LEFT JOIN (SELECT k.client_sk, MIN(k.client_sk) OVER (PARTITION BY k.client_id) AS client_unique_sk FROM bi.v_dim_client k) u
+       ON u.client_sk = c.client_sk;   -- une seule clé par client, quel que soit le nombre de ses fiches
 GO
 CREATE OR ALTER VIEW olap.v_fact_paiements AS
 SELECT paiement_id, commande_id, date_paiement_sk, client_sk, mode_paiement_sk,

@@ -684,6 +684,9 @@
         <Attribute dwd:design-time-name="be8f6ce6-988e-4d79-bc01-137a4e2c27a8">
           <AttributeID>Tranche Age</AttributeID>
         </Attribute>
+        <Attribute dwd:design-time-name="dbf4907c-061a-4b34-a247-f4f35144171d">
+          <AttributeID>Identifiant Client</AttributeID>
+        </Attribute>
         <Attribute dwd:design-time-name="74359278-4c63-40f1-aaf0-b0fd02bd1a51">
           <AttributeID>Canal Inscription</AttributeID>
         </Attribute>

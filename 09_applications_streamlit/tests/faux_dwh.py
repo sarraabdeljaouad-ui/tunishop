@@ -372,17 +372,17 @@ def logistique(requete: str, params) -> pd.DataFrame | None:
     if "sysjobhistory" in q:
         lignes, inst = [], 1400
         for jour in (16, 17, 18):
-            for step, nom, duree in ((1, "01 Staging nuit (Python)", 102), (2, "02 DWH (T-SQL)", 52), (0, "(Job outcome)", 154)):
+            for step, nom, duree in ((1, "01 Staging (Python)", 102), (2, "02 Entrepôt (SSIS)", 52), (0, "(Job outcome)", 154)):
                 inst += 1
                 lignes.append({"instance_id": inst, "step_id": step, "step_name": nom, "run_status": 1,
                                "run_date": 20261200 + jour, "run_time": 220000 if step != 2 else 220102,
                                "run_duration": duree, "message": "The job succeeded. The Job was invoked by Schedule 13"})
         return pd.DataFrame(lignes)
     if "sysjobsteps" in q:
-        return pd.DataFrame({"step_id": [1, 2], "step_name": ["01 Staging nuit (Python)", "02 DWH (T-SQL)"],
-                             "subsystem": ["CmdExec", "TSQL"], "commande": ["cmd /c …", "EXEC dw.usp_charger_dwh …"],
-                             "output_file_name": [r"C:\TuniShop\Logs_Agent\v2_01_Staging_nuit.log",
-                                                  r"C:\TuniShop\Logs_Agent\v2_02_DWH.log"]})
+        return pd.DataFrame({"step_id": [1, 2], "step_name": ["01 Staging (Python)", "02 Entrepôt (SSIS)"],
+                             "subsystem": ["CmdExec", "CmdExec"], "commande": ["cmd /c …", "cmd /c …"],
+                             "output_file_name": [r"C:\TuniShop\Logs_Agent\nuit_01_staging.log",
+                                                  r"C:\TuniShop\Logs_Agent\nuit_02_entrepot.log"]})
     if "sysschedules" in q:
         return pd.DataFrame({"job": ["TuniShop - Chaine complete", "TuniShop - Nuit"], "actif": [0, 1],
                              "planification": ["TuniShop - Chaque nuit", "TuniShop - 22 h"],

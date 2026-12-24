@@ -414,6 +414,9 @@
         <Attribute dwd:design-time-name="ff0adeb7-811c-4a78-a29d-c5456dbf87b1">
           <AttributeID>Tranche Age</AttributeID>
         </Attribute>
+        <Attribute dwd:design-time-name="c3aa399a-1276-40ec-a0b5-8e06417a23b9">
+          <AttributeID>Identifiant Client</AttributeID>
+        </Attribute>
         <Attribute dwd:design-time-name="9f1c049a-6b18-4774-ab4e-d40cf3256fc2">
           <AttributeID>Canal Inscription</AttributeID>
         </Attribute>
@@ -865,7 +868,7 @@
             <DataType>Integer</DataType>
             <Source xsi:type="ColumnBinding" dwd:design-time-name="9ce5727e-c573-41e5-8185-8877509cedd2">
               <TableID>olap_v_fact_commandes</TableID>
-              <ColumnID>client_sk</ColumnID>
+              <ColumnID>client_unique_sk</ColumnID>
             </Source>
           </Source>
           <FormatString>#,##0</FormatString>
@@ -1063,7 +1066,7 @@ CREATE MEMBER CURRENTCUBE.[Measures].[Commandes Hors Echec Paiement] AS
     FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'KPI\Clients', VISIBLE = 0;
 -- Clients ayant passé au moins 2 commandes (hors échec de paiement) sur la période affichée
 CREATE MEMBER CURRENTCUBE.[Measures].[Clients Fideles] AS
-    Count(Filter(EXISTING [Client].[Client].[Client].MEMBERS,
+    Count(Filter(EXISTING [Client].[Identifiant client].[Identifiant client].MEMBERS,
                  [Measures].[Commandes Hors Echec Paiement] &gt;= 2)),
     FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'KPI\Clients', VISIBLE = 1;
 CREATE MEMBER CURRENTCUBE.[Measures].[Taux Reachat] AS

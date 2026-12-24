@@ -118,3 +118,11 @@ def test_modeles_en_production():
     assert pd.isna(p.loc["clustering_kmeans", "modele"])
     assert texte_mesure("MAPE", 0.0839) == f"MAPE 8,4{F.ESPACE}%"
     assert texte_mesure("AUC", 0.8219) == "AUC 0,822"
+
+
+def test_aucun_chemin_du_poste_dans_les_commentaires():
+    from commun.metier import sans_chemin
+    assert sans_chemin(r"Chargement depuis C:\Users\X\Desktop\Projet TuniShop\1-Data\donnees") == "Chargement depuis …\\donnees"
+    assert sans_chemin("Chargement depuis C:\\Users\\X\\") == "Chargement depuis …"
+    assert sans_chemin("Clôturé par --forcer") == "Clôturé par --forcer"
+    assert sans_chemin(None) == "–"

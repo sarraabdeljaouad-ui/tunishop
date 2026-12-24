@@ -16,7 +16,7 @@ from commun import fenetres as W
 from commun import format_fr as F
 from commun import photo as P
 from commun import supervision as S
-from commun.metier import francais, modeles_production, passages_job, statut_lot, texte_mesure
+from commun.metier import francais, modeles_production, passages_job, statut_lot, texte_mesure, sans_chemin
 
 LIBELLES_ACTIONS = {
     "prevenir_client": "Prévenir le client", "expedier": "Expédier", "livrer": "Livrer",
@@ -146,7 +146,7 @@ with st.container(border=True):
             "Lot": anomalies["id_chargement"], "Début": anomalies["date_debut"].map(F.date_heure_fr),
             "Statut enregistré": anomalies["statut"],
             "Affiché": [statut_lot(s, d, maintenant) for s, d in zip(anomalies["statut"], anomalies["date_debut"])],
-            "Commentaire": anomalies["commentaire"],
+            "Commentaire": anomalies["commentaire"].map(sans_chemin),
         }), hide_index=True, width="stretch")
 
 with st.container(border=True):

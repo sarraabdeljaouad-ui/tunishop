@@ -46,6 +46,10 @@
           <AttributeID>Tranche Age</AttributeID>
           <Name>Tranche âge</Name>
         </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="31de020a-c472-4acf-a972-a84f5c9c6442">
+          <AttributeID>Identifiant Client</AttributeID>
+          <Name>Identifiant client</Name>
+        </AttributeRelationship>
         <AttributeRelationship dwd:design-time-name="7ef6c172-7341-4fbe-a904-186afb6b3288">
           <AttributeID>Canal Inscription</AttributeID>
           <Name>Canal inscription</Name>
@@ -149,6 +153,21 @@
           <Source xsi:type="ColumnBinding" dwd:design-time-name="026d55b7-1825-432b-8ed2-b86f29c5a18a">
             <TableID>olap_v_dim_client</TableID>
             <ColumnID>tranche_age</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <OrderBy>Name</OrderBy>
+    </Attribute>
+    <Attribute dwd:design-time-name="087a00d9-dd62-408b-9e9d-70bc07bd757b">
+      <ID>Identifiant Client</ID>
+      <Name>Identifiant client</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="6383214a-8e70-492c-9408-4109d2b3c5e7">
+          <DataType>WChar</DataType>
+          <DataSize>12</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="e388b5c2-e524-4001-a6c8-e4106a14993a">
+            <TableID>olap_v_dim_client</TableID>
+            <ColumnID>client_id</ColumnID>
           </Source>
         </KeyColumn>
       </KeyColumns>

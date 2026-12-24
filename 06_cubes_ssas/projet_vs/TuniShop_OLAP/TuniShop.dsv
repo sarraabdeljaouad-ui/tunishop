@@ -661,6 +661,7 @@
                   <xs:element name="date_commande_sk" msprop:FriendlyName="date_commande_sk" msprop:DbColumnName="date_commande_sk" msprop:design-time-name="f9b8e1c9-5d8e-4e11-bbe9-b0d0e1faa69c" type="xs:int"/>
                   <xs:element name="date_livraison_sk" msprop:FriendlyName="date_livraison_sk" msprop:DbColumnName="date_livraison_sk" msprop:design-time-name="e0fad547-5c0b-4694-9461-43488a1482cd" type="xs:int"/>
                   <xs:element name="client_sk" msprop:FriendlyName="client_sk" msprop:DbColumnName="client_sk" msprop:design-time-name="7da5bf7d-0aea-4288-a437-6f6906c2df03" type="xs:int"/>
+                  <xs:element name="client_unique_sk" msprop:DbColumnName="client_unique_sk" msprop:FriendlyName="client_unique_sk" type="xs:int"/>
                   <xs:element name="geographie_sk" msprop:FriendlyName="geographie_sk" msprop:DbColumnName="geographie_sk" msprop:design-time-name="b3b7a65d-d98c-4766-bf11-062098ee4b56" type="xs:int"/>
                   <xs:element name="entrepot_sk" msprop:FriendlyName="entrepot_sk" msprop:DbColumnName="entrepot_sk" msprop:design-time-name="efccb489-b2d2-4382-8b9b-a65846497541" type="xs:int"/>
                   <xs:element name="canal_sk" msprop:FriendlyName="canal_sk" msprop:DbColumnName="canal_sk" msprop:design-time-name="faabd1d3-a688-4ab3-8deb-0dfad4c28c1a" type="xs:int"/>

@@ -1314,7 +1314,7 @@
             <DataType>Integer</DataType>
             <Source xsi:type="ColumnBinding" dwd:design-time-name="c4a43c25-f3c9-4863-a48a-5736cc99e8ef">
               <TableID>olap_v_fact_commandes</TableID>
-              <ColumnID>client_sk</ColumnID>
+              <ColumnID>client_unique_sk</ColumnID>
             </Source>
           </Source>
           <FormatString>#,##0</FormatString>

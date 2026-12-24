@@ -89,3 +89,19 @@ SELECT 'Direction' AS cube, date_commande_sk / 10000 AS annee, COUNT(*) AS [Nb C
        SUM(CASE WHEN est_ca_reconnu = 1 THEN montant_total_ttc ELSE 0 END) AS [CA Reconnu TTC]
 FROM bi.v_fact_commandes GROUP BY date_commande_sk / 10000;
 GO
+/* Un client qui a plusieurs fiches (client_sk) compte une fois. Hors paiement échoué. */
+WITH x AS (
+    SELECT c.date_commande_sk / 10000 AS annee, k.client_id, COUNT(*) AS commandes
+    FROM bi.v_fact_commandes c
+    JOIN bi.v_dim_client k ON k.client_sk = c.client_sk
+    JOIN bi.v_dim_statut_commande s ON s.statut_commande_sk = c.statut_commande_sk
+    WHERE s.statut_commande <> 'paiement_echoue' GROUP BY c.date_commande_sk / 10000, k.client_id)
+SELECT 'Marketing Clients' AS cube, annee, COUNT(*) AS [Clients Actifs], SUM(CASE WHEN commandes >= 2 THEN 1 ELSE 0 END) AS [Clients Fideles]
+FROM x GROUP BY annee;
+GO
+SELECT 'Direction' AS cube, c.date_commande_sk / 10000 AS annee, COUNT(DISTINCT k.client_id) AS [Clients Actifs]
+FROM bi.v_fact_commandes c
+JOIN bi.v_dim_client k ON k.client_sk = c.client_sk
+JOIN bi.v_dim_statut_commande s ON s.statut_commande_sk = c.statut_commande_sk
+WHERE s.statut_commande <> 'paiement_echoue' GROUP BY c.date_commande_sk / 10000;
+GO

@@ -64,7 +64,7 @@ CREATE MEMBER CURRENTCUBE.[Measures].[Commandes Hors Echec Paiement] AS
     FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'KPI\Clients', VISIBLE = 0;
 -- Clients ayant passé au moins 2 commandes (hors échec de paiement) sur la période affichée
 CREATE MEMBER CURRENTCUBE.[Measures].[Clients Fideles] AS
-    Count(Filter(EXISTING [Client].[Client].[Client].MEMBERS,
+    Count(Filter(EXISTING [Client].[Identifiant client].[Identifiant client].MEMBERS,
                  [Measures].[Commandes Hors Echec Paiement] >= 2)),
     FORMAT_STRING = "#,##0", DISPLAY_FOLDER = 'KPI\Clients', VISIBLE = 1;
 CREATE MEMBER CURRENTCUBE.[Measures].[Taux Reachat] AS

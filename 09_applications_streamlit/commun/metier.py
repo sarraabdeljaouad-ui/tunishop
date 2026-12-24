@@ -323,6 +323,13 @@ def passages_job(histo: pd.DataFrame) -> list[dict]:
     return list(reversed(passages))
 
 
+def sans_chemin(texte) -> str:
+    """Remplace un chemin complet du poste (C:\\Users\\...) par « … » et le nom du dernier élément."""
+    if texte is None or (not isinstance(texte, str) and pd.isna(texte)):
+        return "–"
+    return re.sub(r"[A-Za-z]:\\(?:[^\\\r\n]+\\)*([^\\\r\n]*)", lambda m: "…\\" + m[1] if m[1] else "…", str(texte))
+
+
 def _sans_accents(t) -> str:
     import unicodedata
     return "".join(c for c in unicodedata.normalize("NFD", str(t or "").lower()) if unicodedata.category(c) != "Mn")

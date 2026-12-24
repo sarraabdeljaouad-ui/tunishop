@@ -73,6 +73,23 @@ class Projet(unittest.TestCase):
         self.assertGreater(n, 100)
 
 
+class Clients(unittest.TestCase):
+    """Un client qui a plusieurs fiches dans l'historique ne compte qu'une fois."""
+
+    def test_les_mesures_distinctes_comptent_le_client_unique(self):
+        colonnes = [m.findtext(f".//{q('ColumnID')}") for m in base().iter(q("Measure")) if m.findtext(q("AggregateFunction")) == "DistinctCount"]
+        self.assertEqual(colonnes, ["client_unique_sk"] * 2)
+
+    def test_les_clients_fideles_aussi(self):
+        self.assertIn("[Client].[Identifiant client].[Identifiant client].MEMBERS", scripts()["Marketing Clients"])
+
+    def test_l_attribut_est_dans_chaque_cube_qui_a_le_client(self):
+        for c in base().find(q("Cubes")):
+            for d in c.find(q("Dimensions")):
+                if d.findtext(q("DimensionID")) == "Client":
+                    self.assertIn("Identifiant Client", [x.text for x in d.iter(q("AttributeID"))], c.findtext(q("Name")))
+
+
 class Calculs(unittest.TestCase):
     def test_les_fichiers_mdx_sont_ceux_des_cubes(self):
         for nom, texte in scripts().items():

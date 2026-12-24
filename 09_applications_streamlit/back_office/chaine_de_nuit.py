@@ -74,7 +74,7 @@ if dernier:
         lignes = []
         for e in dernier["etapes"]:
             dfn = defs.loc[e["step_id"]] if e["step_id"] in defs.index else None
-            outil = {"CmdExec": "Python (ligne de commande)", "TSQL": "T-SQL", "ANALYSISCOMMAND": "SSAS (XMLA)"}.get(
+            outil = "SSIS (dtexec)" if "SSIS" in e["nom"] else {"CmdExec": "Python (ligne de commande)", "TSQL": "T-SQL", "ANALYSISCOMMAND": "SSAS (XMLA)"}.get(
                 str(dfn.subsystem) if dfn is not None else "", str(dfn.subsystem) if dfn is not None else "–")
             lignes.append({"N°": e["step_id"], "Étape": e["nom"], "Outil": outil, "Statut": e["statut"],
                            "Durée": F.duree(e["duree_s"]),

@@ -20,6 +20,7 @@ TuniShop_DWH  ->  vues olap  ->  TuniShop_OLAP (6 cubes)  ->  Power BI, Excel
 
 - **Une seule source.** `cubes.py` assemble les fichiers du projet Visual Studio et envoie le résultat au serveur.
 - **L'année précédente se compare à période égale.** Une année entamée est comparée aux mêmes jours de l'année d'avant.
+- **Un client compte une fois**, même s'il a plusieurs fiches dans l'historique : `Clients Actifs` et `Clients Fideles`.
 - **Une division par zéro donne une cellule vide**, jamais zéro.
 - **Ventes et Commandes ont une partition par année**, de 2023 à 2027. Une partition de plus garde les autres dates.
 
