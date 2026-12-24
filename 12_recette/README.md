@@ -7,7 +7,7 @@ Le détail de chaque réserve est dans le [classeur de pilotage](../00_cadrage/0
 | Dossier | Étape | État |
 |---|---|---|
 | `00_cadrage_conception` | Cadrage et conception | 26 cas conformes, 1 réserve ouverte sur 5. PV provisoire |
-| `01_boutique` | Dépôt, données de référence et boutique | 29 cas conformes, 1 réserve ouverte sur 2. PV provisoire |
+| `01_boutique` | Dépôt, données de référence et boutique | 30 cas conformes, 1 réserve ouverte sur 2. PV provisoire |
 | `02_simulation` | Activité simulée de 2026 | À venir |
 | `03_staging` | Lecture des changements, nettoyage, intégration | 24 cas conformes, 1 réserve ouverte sur 3. PV provisoire |
 | `04_entrepot_ssis` | Entrepôt et chargement SSIS | 22 cas conformes, 2 réserves ouvertes sur 3. PV provisoire |
