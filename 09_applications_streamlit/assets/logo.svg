@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48">
+  <rect x="0" y="2" width="44" height="44" rx="10" fill="#134E5E"/>
+  <text x="22" y="31" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">TS</text>
+  <text x="56" y="22" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2933">TuniShop</text>
+  <text x="56" y="41" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#52606D">Administration</text>
+</svg>

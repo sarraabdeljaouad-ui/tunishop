@@ -1,0 +1,124 @@
+{
+ "date": "2026-12-24",
+ "rapports": {
+  "direction": {
+   "titre": "TB-1 Direction",
+   "pages": [
+    [
+     "Synthèse",
+     "direction_synthese.png"
+    ],
+    [
+     "Opérations",
+     "direction_operations.png"
+    ]
+   ]
+  },
+  "ventes": {
+   "titre": "TB-2 Ventes",
+   "pages": [
+    [
+     "Chiffre d'affaires",
+     "ventes_chiffre_affaires.png"
+    ],
+    [
+     "Produits et marge",
+     "ventes_produits_marge.png"
+    ],
+    [
+     "Commandes et paiements",
+     "ventes_commandes_paiements.png"
+    ]
+   ]
+  },
+  "stock": {
+   "titre": "TB-3 Stock",
+   "pages": [
+    [
+     "Niveau de stock",
+     "stock_niveau.png"
+    ],
+    [
+     "Ruptures et mouvements",
+     "stock_ruptures.png"
+    ]
+   ]
+  },
+  "achats": {
+   "titre": "TB-4 Achats",
+   "pages": [
+    [
+     "Vue des achats",
+     "achats_vue.png"
+    ],
+    [
+     "Performance fournisseurs",
+     "achats_fournisseurs.png"
+    ]
+   ]
+  },
+  "livraisons": {
+   "titre": "TB-5 Livraisons",
+   "pages": [
+    [
+     "Ponctualité",
+     "livraisons_ponctualite.png"
+    ],
+    [
+     "Retours et satisfaction",
+     "livraisons_retours.png"
+    ],
+    [
+     "Refus et cible de retour",
+     "livraisons_refus_cible.png"
+    ]
+   ]
+  },
+  "marketing": {
+   "titre": "TB-6 Marketing et clients",
+   "pages": [
+    [
+     "Acquisition",
+     "marketing_acquisition.png"
+    ],
+    [
+     "Clients et fidélité",
+     "marketing_clients.png"
+    ]
+   ]
+  },
+  "analyses": {
+   "titre": "TB-7 Analyses",
+   "pages": [
+    [
+     "Qualité et exploration",
+     "analyses_qualite.png"
+    ],
+    [
+     "Clients",
+     "analyses_clients.png"
+    ],
+    [
+     "Ventes et demande",
+     "analyses_ventes_demande.png"
+    ],
+    [
+     "Retards",
+     "analyses_retards.png"
+    ],
+    [
+     "Modèles",
+     "analyses_modeles.png"
+    ],
+    [
+     "Scores et suivi",
+     "analyses_scores.png"
+    ],
+    [
+     "Demande prévue",
+     "analyses_demande_prevue.png"
+    ]
+   ]
+  }
+ }
+}

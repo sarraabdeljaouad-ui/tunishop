@@ -1,0 +1,13 @@
+# Thème de l'application
+[theme]
+primaryColor = "#134E5E"
+backgroundColor = "#F4F6F8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1F2933"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+runOnSave = false
