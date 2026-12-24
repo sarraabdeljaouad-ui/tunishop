@@ -153,7 +153,8 @@ with st.container(border=True):
     st.markdown(f"**Actions du back-office** {C.source('backoffice_journal_action · ' + config.BASE_ACTIONS)}",
                 unsafe_allow_html=True)
     if not actions.disponible():
-        st.caption("Journal des actions illisible : la boutique Django ne répond pas.")
+        st.caption("Les actions ne sont pas disponibles dans la démo." if config.DEMO else
+                   "Journal des actions illisible : la boutique Django ne répond pas.")
     else:
         ja = actions.journal(30)
         if ja.empty:
@@ -180,7 +181,7 @@ with gauche:
             st.dataframe(pd.DataFrame({"Base": bases["base"], "Rôle": bases["base"].map(roles).fillna("–"),
                                        "État": bases["etat"].map(lambda e: "En ligne" if e == "ONLINE" else e)}),
                          hide_index=True, width="stretch")
-        st.caption(f"Serveur {config.SERVEUR} · 6 cubes SSAS dans TuniShop_OLAP, traités après les contrôles de nuit.")
+        st.caption(("État au jour de la copie" if config.DEMO else f"Serveur {config.SERVEUR}") + " · 6 cubes SSAS dans TuniShop_OLAP, traités après les contrôles de nuit.")
         if jobs is not None:
             st.dataframe(pd.DataFrame({
                 "Job": jobs["job"], "Actif": jobs["actif"].map({1: "Oui", 0: "Non"}),
@@ -223,7 +224,8 @@ with st.container(border=True):
               ("Réapprovisionnement", "ventes des 90 derniers jours, délai réel du fournisseur, 30 jours de couverture"),
               ("Fournisseurs", "lignes commandées au moins 60 jours avant la fin de la période"),
               ("Masquage", "e-mails, mots de passe, données bancaires, contact des fournisseurs"),
-              ("Connexion de l'application", "lecture seule (ApplicationIntent=ReadOnly), cache d'une heure")]
+              ("Connexion de l'application", ("copie PostgreSQL, " if config.DEMO else "") + "lecture seule"
+               + ("" if config.DEMO else " (ApplicationIntent=ReadOnly)") + ", cache d'une heure")]
     st.dataframe(pd.DataFrame(lignes, columns=["Paramètre", "Valeur"]), hide_index=True, width="stretch")
     params, _ = lire(S.parametres)
     if params is not None and len(params):

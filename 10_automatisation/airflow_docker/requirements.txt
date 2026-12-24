@@ -1,0 +1,4 @@
+# Lecture de SQL Server, écriture dans PostgreSQL, traduction du SQL
+pymssql==2.4.8
+psycopg[binary]==3.3.11
+sqlglot==30.41.0

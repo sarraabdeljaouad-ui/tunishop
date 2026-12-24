@@ -86,7 +86,7 @@ with gauche:
             if len(r):
                 r = r.assign(valeur=pd.to_numeric(r["valeur"], errors="coerce"))
                 if "date_donnees" in r.columns:
-                    r = r.sort_values("date_donnees").drop_duplicates(["objet", "periode"], keep="last")
+                    r = r.sort_values("date_donnees", kind="stable").drop_duplicates(["objet", "periode"], keep="last")
                 piv = r.pivot_table(index="objet", columns="periode", values="valeur", aggfunc="last")
         if piv is not None and not piv.empty:
             pts = piv.map(lambda v: v * 100 if pd.notna(v) and abs(v) <= 1 else v)

@@ -51,7 +51,7 @@ if err_ref or ref is None:
 
 if not ident:
     C.entete("Fiche transporteur", "Choisis un transporteur.")
-    for r in ref.sort_values("nom_transporteur").itertuples():
+    for r in ref.sort_values("nom_transporteur", kind="stable").itertuples():
         C.lien_fiche(f"{r.nom_transporteur} · {r.transporteur_id}", "fiche_transporteur", r.transporteur_id)
     st.stop()
 
@@ -140,7 +140,7 @@ with onglets[0]:
     with st.container(border=True):
         st.markdown(f"**Comparaison des transporteurs, {p.annee}** {C.source('app.fn_livraisons_transporteurs')}",
                     unsafe_allow_html=True)
-        comp = tous.sort_values("taux_retard")
+        comp = tous.sort_values("taux_retard", kind="stable")
         ids = dict(zip(ref["nom_transporteur"], ref["transporteur_id"]))
         C.tableau_cliquable(pd.DataFrame({
             "Transporteur": [f"{n} ◀" if n == nom else n for n in comp.index],
@@ -162,7 +162,7 @@ with onglets[1]:
         else:
             sien["taux"] = sien["en_retard"] / sien["livrees"].where(sien["livrees"] > 0)
             sien["moyenne"] = (tous_reg["en_retard"] / tous_reg["livrees"].where(tous_reg["livrees"] > 0)).reindex(sien.index)
-            sien = sien.sort_values("taux", ascending=False)
+            sien = sien.sort_values("taux", ascending=False, kind="stable")
             st.dataframe(pd.DataFrame({
                 "Région": sien.index, "Colis livrés": sien["livrees"].map(F.nombre),
                 "Taux de retard": sien["taux"].map(F.pct),

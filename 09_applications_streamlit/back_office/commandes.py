@@ -98,7 +98,7 @@ filtres = dict(
 with boutons:
     b1, b2 = st.columns(2)
     with b2:
-        st.link_button("Nouvelle commande", config.URL_BOUTIQUE, icon=":material/open_in_new:",
+        st.link_button("Nouvelle commande", config.URL_BOUTIQUE, disabled=config.BOUTIQUE_ABSENTE, icon=":material/open_in_new:",
                        help="Ouvre la boutique (python manage.py runserver) : une commande passe par le parcours "
                             "client, avec son stock, son paiement et ses événements.")
 with st.container(border=True):
@@ -146,7 +146,7 @@ with b1:
 gauche, droite = st.columns([1.2, 1])
 with gauche:
     with st.container(border=True):
-        motifs = donnees.fonction_app("fn_commandes_motifs", p.debut, p.fin).sort_values("lignes", ascending=False)
+        motifs = donnees.fonction_app("fn_commandes_motifs", p.debut, p.fin).sort_values("lignes", ascending=False, kind="stable")
         total_m = int(motifs["lignes"].sum()) if len(motifs) else 0
         st.markdown(f"**Motifs de retour {p.annee} · {F.nombre(total_m)} lignes** "
                     f"{C.source('app.fn_commandes_motifs (demandes de remboursement d’articles)')}", unsafe_allow_html=True)
@@ -155,7 +155,8 @@ with gauche:
 with droite:
     with st.container(border=True):
         st.markdown("**Produits les plus retournés**")
-        pr = donnees.fonction_app("fn_commandes_produits_retournes", p.debut, p.fin)
+        pr = donnees.fonction_app("fn_commandes_produits_retournes", p.debut, p.fin).sort_values(
+            "retours", ascending=False, kind="stable")
         st.dataframe(pd.DataFrame({
             "Produit": pr["nom_produit"] + " · " + pr["produit_id"],
             "Retours": pr["retours"],

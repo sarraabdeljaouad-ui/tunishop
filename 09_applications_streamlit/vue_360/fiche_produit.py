@@ -64,7 +64,7 @@ with droite:
     with d2:
         # page publique du produit dans la boutique Django (adresse TUNISHOP_URL_BOUTIQUE du .env)
         st.link_button("Voir sur la boutique", f"{config.URL_BOUTIQUE.rstrip('/')}/produit/{produit_id}/",
-                       icon=":material/open_in_new:", width="stretch",
+                       icon=":material/open_in_new:", width="stretch", disabled=config.BOUTIQUE_ABSENTE,
                        help="Ouvre la fiche du produit dans la boutique. La boutique doit tourner (runserver).")
 
 cartes = st.columns(5)
@@ -181,7 +181,7 @@ with onglets[0]:
                         C.lien_fiche("Voir le fournisseur", "fiche_fournisseur", x.fournisseur_id)
 
     # --- informations
-    vendus = tous[tous["ca_ttc"] > 0].sort_values("ca_ttc", ascending=False).reset_index(drop=True)
+    vendus = tous[tous["ca_ttc"] > 0].sort_values("ca_ttc", ascending=False, kind="stable").reset_index(drop=True)
     rang = vendus.index[vendus["produit_id"] == produit_id]
     cat = vendus[vendus["categorie"] == x.categorie].reset_index(drop=True)
     rang_cat = cat.index[cat["produit_id"] == produit_id]
@@ -254,7 +254,7 @@ with onglets[2]:
             else:
                 motifs = rmb["libelle_motif"].map(texte_lisible).value_counts()
                 C.barres([(m, n / motifs.max(), f"{F.nombre(n)} · {F.pct(n / len(rmb))}") for m, n in motifs.items()])
-                tri = rmb.assign(_d=pd.to_datetime(rmb["date_demande"])).sort_values("_d", ascending=False).head(10)
+                tri = rmb.assign(_d=pd.to_datetime(rmb["date_demande"])).sort_values("_d", ascending=False, kind="stable").head(10)
                 C.tableau_cliquable(pd.DataFrame({
                     "Date": tri["date_demande"].map(F.date_fr), "Commande": tri["commande_id"],
                     "Motif": tri["libelle_motif"].map(texte_lisible),
@@ -266,7 +266,7 @@ with onglets[2]:
         with st.container(border=True):
             st.markdown(f"**Avis · {F.nombre(x.nb_avis)} en {p.annee} · note {F.nombre(x.note_moyenne, 1)}**")
             try:
-                th = donnees.fonction_id("fn_produit_themes", produit_id).sort_values("mentions", ascending=False)
+                th = donnees.fonction_id("fn_produit_themes", produit_id).sort_values("mentions", ascending=False, kind="stable")
             except Exception:
                 th = None
             if th is None:
@@ -329,7 +329,7 @@ with onglets[3]:
             if r.empty:
                 st.caption(f"Aucune règle qui part de la catégorie {x.categorie}.")
             else:
-                r = r.sort_values("lift", ascending=False).head(3)
+                r = r.sort_values("lift", ascending=False, kind="stable").head(3)
                 for l in r.itertuples():
                     st.markdown(f"Règle : **{l.antecedents} → {l.consequents}**, lift {F.nombre(float(l.lift), 2)}, "
                                 f"confiance {F.pct(float(l.confidence))}.")

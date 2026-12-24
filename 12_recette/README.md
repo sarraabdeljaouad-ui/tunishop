@@ -15,5 +15,5 @@ Chaque étape de la chaîne a sa recette : dossier, cahier, rapport avec les cap
 | `08_back_office` | Back-office Streamlit | Conforme, 3 réserves. PV à signer en fin de fusion |
 | `09_vue_360` | Vues 360 client, produit, fournisseur, transporteur | Conforme, 3 réserves. PV à signer en fin de fusion |
 | `10_automatisation` | SQL Server Agent et contrôles de nuit | Conforme, 3 réserves. PV à signer en fin de fusion |
-| `11_demo_airflow` | Démonstration en ligne et Airflow | À venir |
+| `11_demo_airflow` | Copie vers PostgreSQL avec Airflow, application en mode démo | Conforme, 2 réserves. PV à signer en fin de fusion |
 | `12_bout_en_bout` | Une commande suivie de la boutique aux écrans | À venir |

@@ -37,6 +37,9 @@ def reglage(cle: str, defaut: str | None = None) -> str | None:
 
 
 SERVEUR = reglage("TUNISHOP_SERVEUR", "localhost")
+# démo en ligne : adresse de la copie PostgreSQL. Vide : l'application lit SQL Server
+DEMO_URL = reglage("TUNISHOP_DEMO_URL")
+DEMO = bool(DEMO_URL)
 PILOTE_ODBC = reglage("TUNISHOP_PILOTE")          # vide : le plus récent « ODBC Driver xx for SQL Server »
 
 # base où écrivent les actions du back-office (par les modèles Django de la boutique).
@@ -55,6 +58,8 @@ BASES = {
 
 DOSSIER_DJANGO = RACINE / "02_boutique_django"
 URL_BOUTIQUE = reglage("TUNISHOP_URL_BOUTIQUE", "http://127.0.0.1:8000/")   # boutique lancée par runserver
+
+BOUTIQUE_ABSENTE = DEMO and not reglage("TUNISHOP_URL_BOUTIQUE")          # en ligne, sans boutique hébergée
 
 JOB_NUIT = reglage("TUNISHOP_JOB_NUIT", "TuniShop - Nuit")                        # chaîne de nuit, 22 h
 JOB_ANALYSES = reglage("TUNISHOP_JOB_ANALYSES", "TuniShop - Analyses hebdo")      # analyses, le dimanche

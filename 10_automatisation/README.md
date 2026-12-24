@@ -12,9 +12,8 @@ Deux jobs SQL Server Agent. Chaque nuit, les données passent de la boutique aux
 | Élément | Rôle |
 |---|---|
 | `automatiser.py` | Vérifie, installe, essaie, met en service et surveille les jobs |
+| `airflow_docker/` | Airflow : copie contrôlée vers PostgreSQL, pour la démo en ligne |
 | `tests/` | Tests sans SQL Server |
-
-Airflow, pour la copie vers la démo : à venir.
 
 ## Règles principales
 

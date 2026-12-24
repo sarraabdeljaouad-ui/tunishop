@@ -197,7 +197,7 @@ with onglets[2]:
     prod["rang_categorie"] = prod.groupby("categorie")["ca_ttc"].rank(ascending=False, method="min")
     stock = donnees.lire("SELECT * FROM app.fn_stock(?)", (p.fin,))[["produit_id", "etat", "quantite_proposee"]]
     pf = (prod[prod["fournisseur_id"] == fournisseur_id].merge(stock, on="produit_id", how="left")
-          .sort_values("ca_ttc", ascending=False))
+          .sort_values("ca_ttc", ascending=False, kind="stable"))
     a_cmd = int((pd.to_numeric(pf["quantite_proposee"], errors="coerce").fillna(0) > 0).sum())
     with st.container(border=True):
         t1, t2 = st.columns([3, 1.2])

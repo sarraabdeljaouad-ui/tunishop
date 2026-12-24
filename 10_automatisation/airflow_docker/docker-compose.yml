@@ -1,0 +1,73 @@
+# Airflow et la base de démo, sur le poste. Aucun port n'est ouvert au réseau : tout écoute sur 127.0.0.1.
+name: tunishop-demo
+
+services:
+  base_airflow:                          # journal interne d'Airflow
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow          # base sans port ouvert, joignable par Airflow seulement
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow_donnees:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 20
+
+  base_demo:                             # la copie, lue par l'application
+    image: postgres:16
+    environment:
+      POSTGRES_USER: tunishop
+      POSTGRES_PASSWORD: ${DEMO_ADMIN_MDP:?A remplir dans .env}
+      POSTGRES_DB: tunishop_demo
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-15432}:5432"
+    volumes:
+      - demo_donnees:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tunishop", "-d", "tunishop_demo"]
+      interval: 5s
+      retries: 20
+
+  airflow:
+    build: .
+    image: tunishop-airflow-demo:3.3.2
+    command: standalone                  # serveur, planificateur et lecture des DAG dans un seul conteneur
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@base_airflow/airflow
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"   # sans mot de passe : la page n'est joignable que du poste
+      PYTHONPATH: /opt/tunishop/09_applications_streamlit:/opt/tunishop/10_automatisation/airflow_docker
+      TUNISHOP_DEPOT: /opt/tunishop
+      TUNISHOP_BASE_ACTIONS: ${TUNISHOP_BASE_ACTIONS:-TuniShop_OLTP_TEST}
+      SQLSERVER_HOTE: ${SQLSERVER_HOTE:-host.docker.internal}
+      SQLSERVER_PORT: ${SQLSERVER_PORT:-1433}
+      SQLSERVER_UTILISATEUR: ${SQLSERVER_UTILISATEUR:-airflow_tunishop}
+      SQLSERVER_MDP: ${SQLSERVER_MDP:?A remplir dans .env}
+      DEMO_ADMIN_URL: ${DEMO_ADMIN_URL:-}                     # vide : la base de démo locale
+      DEMO_ADMIN_MDP: ${DEMO_ADMIN_MDP}
+      DEMO_LECTURE_MDP: ${DEMO_LECTURE_MDP:?A remplir dans .env}
+    ports:
+      - "127.0.0.1:8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:                             # lecture seule, et seulement les dossiers utiles : jamais le .env du dépôt
+      - ./dags:/opt/airflow/dags:ro
+      - ./demo:/opt/tunishop/10_automatisation/airflow_docker/demo:ro
+      - ../../04_staging/sql:/opt/tunishop/04_staging/sql:ro
+      - ../../05_entrepot_dwh/sql:/opt/tunishop/05_entrepot_dwh/sql:ro
+      - ../../07_analyses_ml/sql:/opt/tunishop/07_analyses_ml/sql:ro
+      - ../../09_applications_streamlit/sql:/opt/tunishop/09_applications_streamlit/sql:ro
+      - ../../09_applications_streamlit/commun:/opt/tunishop/09_applications_streamlit/commun:ro
+    depends_on:
+      base_airflow:
+        condition: service_healthy
+      base_demo:
+        condition: service_healthy
+
+volumes:
+  airflow_donnees:
+  demo_donnees:

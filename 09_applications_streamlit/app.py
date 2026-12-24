@@ -87,6 +87,11 @@ with utilisateur:
     a = actions.agent()
     st.markdown(f"**{a['nom']}**" if a else "**SA**", help="Connecté pour agir" if a else "Lecture seule")
 
+if config.DEMO:                                            # en haut de chaque écran : le visiteur le voit sans défiler
+    copie = donnees.date_publication() if etat else None
+    st.caption(":material/visibility: **Démo en lecture seule** · entreprise fictive, données synthétiques"
+               + (f" · copie du {copie:%d/%m/%Y}" if copie else ""))
+
 # --- se connecter pour agir (lecture libre, écriture par compte Django de la boutique)
 with st.sidebar:
     with st.expander("Agir" + (f" · {actions.agent()['nom']}" if actions.agent() else ""), icon=":material/key:"):
@@ -112,10 +117,11 @@ with st.sidebar:
             st.caption(f"Les actions écrivent dans {config.BASE_ACTIONS}.")
 
 if etat is None:
-    st.warning("Base de données injoignable : les écrans s'ouvrent sans données. "
+    st.warning("La base de la démo ne répond pas. Recharger la page dans une minute." if config.DEMO else
+               "Base de données injoignable : les écrans s'ouvrent sans données. "
                "Vérifier que SQL Server tourne et que les vues sont installées (python installer.py deployer).",
                icon=":material/database_off:")
-    if st.session_state.get("erreur_base"):
+    if st.session_state.get("erreur_base") and not config.DEMO:       # l'erreur peut citer l'adresse de la base
         with st.expander("Détail technique"):
             st.code(st.session_state["erreur_base"])
 

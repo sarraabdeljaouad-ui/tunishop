@@ -54,6 +54,12 @@ La lecture est libre. Pour agir : « Agir », dans la barre latérale, avec un c
 
 Dans le `.env` à la racine : `TUNISHOP_SERVEUR`, `TUNISHOP_PILOTE`, `TUNISHOP_BASE_ACTIONS`, `TUNISHOP_URL_BOUTIQUE`, `TUNISHOP_JOB_NUIT`, `TUNISHOP_JOB_ANALYSES`. Tous ont une valeur par défaut.
 
+## Mode démo
+
+Avec `TUNISHOP_DEMO_URL`, l'application lit la copie PostgreSQL au lieu de SQL Server, et les actions sont désactivées. Ses requêtes sont traduites par `commun/traduction.py`. La copie se fait avec `10_automatisation/airflow_docker`.
+
+`fumee.py --garder` puis `fumee.py --comparer` vérifient que les 21 écrans affichent les mêmes textes sur les deux bases.
+
 ## Tester
 
 ```powershell

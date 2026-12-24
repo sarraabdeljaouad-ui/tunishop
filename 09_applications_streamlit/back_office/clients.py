@@ -144,7 +144,7 @@ with gauche:
     with st.container(border=True):
         seg_df = donnees.lire("SELECT segment_rfm, COUNT(*) AS clients FROM courant.v_dm_clients "
                               "WHERE est_derniere_observation = 1 GROUP BY segment_rfm", base="ANALYTICS")
-        seg_df = seg_df.sort_values("clients", ascending=False)
+        seg_df = seg_df.sort_values("clients", ascending=False, kind="stable")
         tot = int(seg_df["clients"].sum()) if len(seg_df) else 0
         st.markdown(f"**Segments RFM · {F.nombre(tot)} clients** {C.source(f'courant.v_dm_clients · photo RFM du {P.date_rfm_fr()}')}",
                     unsafe_allow_html=True)
@@ -153,7 +153,7 @@ with gauche:
 with droite:
     with st.container(border=True):
         grp = donnees.lire("SELECT cluster, clients, part_clients FROM courant.v_dm02_profil_clusters", base="ANALYTICS")
-        grp = grp.sort_values("clients", ascending=False)
+        grp = grp.sort_values("clients", ascending=False, kind="stable")
         st.markdown(f"**Groupes de clients (K-means)** {C.source('courant.v_dm02_profil_clusters · ' + P.libelle())}",
                     unsafe_allow_html=True)
         C.barres([(str(r.cluster), fraction(r.part_clients) or 0,

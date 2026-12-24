@@ -6,4 +6,7 @@ pandas==3.1.2
 pyodbc==5.5.0
 python-dotenv==1.2.4
 rapidfuzz==3.14.7
+# Démo : lecture de la copie PostgreSQL
+psycopg[binary]==3.3.11
+sqlglot==30.41.0
 pytest==9.2.0

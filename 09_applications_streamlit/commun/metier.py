@@ -80,7 +80,7 @@ def parts(df: pd.DataFrame, valeur: str) -> pd.DataFrame:
     df[valeur] = pd.to_numeric(df[valeur], errors="coerce").astype(float)
     total = df[valeur].sum()
     df["part"] = df[valeur] / total if total else 0.0
-    return df.sort_values(valeur, ascending=False).reset_index(drop=True)
+    return df.sort_values(valeur, ascending=False, kind="stable").reset_index(drop=True)
 
 
 evolution = _evolution
@@ -307,7 +307,7 @@ def passages_job(histo: pd.DataFrame) -> list[dict]:
     du plus récent au plus ancien, chacun avec ses étapes."""
     if histo.empty:
         return []
-    h = histo.sort_values("instance_id")
+    h = histo.sort_values("instance_id", kind="stable")
     passages, etapes = [], []
     for r in h.itertuples():
         if int(r.step_id) == 0:
@@ -372,11 +372,11 @@ def modeles_production(registre: pd.DataFrame, modeles: pd.DataFrame) -> pd.Data
         valides = cand.dropna(subset=["valeur_validation"]) if len(cand) else cand
         if choix.empty and len(valides):
             haut = str(valides["mesure"].iloc[0]).upper() in ("AUC", "F1", "R2")
-            choix = valides.sort_values("valeur_validation", ascending=not haut).head(1)
+            choix = valides.sort_values("valeur_validation", ascending=not haut, kind="stable").head(1)
         ref_v = ref.dropna(subset=["valeur_validation"]) if len(ref) else ref
         if len(ref_v):
             haut = str(ref_v["mesure"].iloc[0]).upper() in ("AUC", "F1", "R2")
-            ref_v = ref_v.sort_values("valeur_validation", ascending=not haut).head(1)
+            ref_v = ref_v.sort_values("valeur_validation", ascending=not haut, kind="stable").head(1)
         c = choix.iloc[0] if len(choix) else None
         lignes.append({
             "nom": getattr(r, "nom", None), "cas": c["cas"] if c is not None else francais(getattr(r, "cas", None)),

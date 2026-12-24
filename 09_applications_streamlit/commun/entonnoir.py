@@ -23,7 +23,7 @@ CODES_PAIEMENT = {"delai_depasse": "Délai dépassé", "fonds_insuffisants": "Fo
 
 
 def afficher(p) -> None:
-    e = numerique(donnees.fonction_app("fn_entonnoir", p.debut, p.fin), ["sessions"]).sort_values("marche")
+    e = numerique(donnees.fonction_app("fn_entonnoir", p.debut, p.fin), ["sessions"]).sort_values("marche", kind="stable")
     if e.empty or not e["sessions"].iloc[0]:
         st.info(f"Aucune session sur la période ({p.libelle}) : les événements de la boutique commencent le "
                 "01/01/2026. L'entonnoir n'a donc pas de comparaison avec 2025.")
@@ -32,7 +32,8 @@ def afficher(p) -> None:
                   ["sessions", "paniers", "debuts_commande", "commandes", "retraits_panier"])
     pay = numerique(donnees.fonction_app("fn_entonnoir_paiements", p.debut, p.fin), ["evenements"])
     rech = numerique(donnees.fonction_app("fn_entonnoir_recherches", p.debut, p.fin),
-                     ["recherches", "sans_resultat", "total", "total_sans_resultat"])
+                     ["recherches", "sans_resultat", "total", "total_sans_resultat"]).sort_values(
+                         "recherches", ascending=False, kind="stable")
 
     n = dict(zip(e["code"], e["sessions"]))
     sessions, paniers, commandes = n.get("session", 0), n.get("ajout_panier", 0), n.get("commande_confirmee", 0)
@@ -93,7 +94,7 @@ def afficher(p) -> None:
     with droite:
         with st.container(border=True):
             st.markdown("**Paiements refusés, par code d'erreur**")
-            r = pay[pay["type_evenement"] == "paiement_refuse"].sort_values("evenements", ascending=False).head(6)
+            r = pay[pay["type_evenement"] == "paiement_refuse"].sort_values("evenements", ascending=False, kind="stable").head(6)
             maxi = r["evenements"].max() if len(r) else 0
             C.barres([(CODES_PAIEMENT.get(str(x.code_erreur), francais(x.code_erreur)), x.evenements / maxi if maxi else 0,
                        f"{F.nombre(x.evenements)} · {F.pct(x.evenements / refuses if refuses else None)}")

@@ -125,7 +125,7 @@ SELECT TOP (5) p.produit_id, p.nom_produit, p.categorie,
   JOIN bi.v_dim_produit AS p ON p.produit_sk = fv.produit_sk
  WHERE d.[date] BETWEEN @debut AND @fin AND fv.est_ca_reconnu = 1
  GROUP BY p.produit_id, p.nom_produit, p.categorie
- ORDER BY SUM(fv.montant_ttc) DESC;
+ ORDER BY SUM(fv.montant_ttc) DESC, p.produit_id;
 GO
 
 /* Chiffre d'affaires par mode de paiement. */
@@ -1034,5 +1034,5 @@ SELECT TOP (10) r.terme, COUNT(*) AS recherches, SUM(CASE WHEN r.nb_resultats = 
        AVG(1.0 * r.nb_resultats) AS resultats_moyens, t.total, t.total_sans_resultat, t.total_corrigees
   FROM r CROSS JOIN t
  GROUP BY r.terme, t.total, t.total_sans_resultat, t.total_corrigees
- ORDER BY COUNT(*) DESC;
+ ORDER BY COUNT(*) DESC, r.terme;
 GO

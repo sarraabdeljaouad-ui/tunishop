@@ -1,6 +1,7 @@
 """
-SEULE porte vers SQL Server. Les écrans n'ouvrent jamais de connexion eux-mêmes.
+SEULE porte vers les données. Les écrans n'ouvrent jamais de connexion eux-mêmes.
 
+- source : SQL Server, ou la copie PostgreSQL de la démo si TUNISHOP_DEMO_URL est renseigné (requêtes traduites) ;
 - lecture seule : seules les requêtes SELECT ou WITH passent (les actions passent par les modèles Django, actions.py) ;
 - les calculs métier sont dans des vues SQL (schéma app), pas dans les écrans ;
 - cache d'une heure : les données ne changent qu'une fois par nuit.
@@ -8,7 +9,9 @@ SEULE porte vers SQL Server. Les écrans n'ouvrent jamais de connexion eux-même
 from __future__ import annotations
 
 import re
+import threading
 from datetime import date, datetime
+from decimal import Decimal
 
 import pandas as pd
 import streamlit as st
@@ -49,13 +52,80 @@ def chaine_connexion(base: str) -> str:
 def lire(requete: str, params: tuple = (), base: str = "DWH") -> pd.DataFrame:
     """Exécute une requête de lecture et rend un DataFrame (colonnes dans l'ordre du SELECT)."""
     verifier_lecture(requete)
+    if config.DEMO:
+        return ordonner(requete, _lire_demo(requete, params))
     import pyodbc
     with pyodbc.connect(chaine_connexion(base), timeout=config.DELAI_CONNEXION_S, readonly=True) as cnx:
         cur = cnx.cursor()
         cur.execute(requete, *params)
         colonnes = [c[0] for c in cur.description]
         lignes = [tuple(l) for l in cur.fetchall()]
+    return ordonner(requete, pd.DataFrame.from_records(lignes, columns=colonnes))
+
+
+def ordonner(requete: str, df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Sans ORDER BY final, une base rend ses lignes dans l'ordre qu'elle veut. Elles sont alors rangées selon leurs colonnes,
+    de gauche à droite : deux lignes ex æquo dans un écran gardent toujours la même place.
+    """
+    texte, avant = re.sub(r"'[^']*'", "", requete), None
+    while texte != avant:                                  # un ORDER BY entre parenthèses ne trie pas le résultat
+        texte, avant = re.sub(r"\([^()]*\)", "", texte), texte
+    if len(df) < 2 or re.search(r"\bORDER\s+BY\b", texte, re.I):
+        return df
+
+    def cle(s: pd.Series) -> pd.Series:
+        valeurs = s.dropna()
+        if len(valeurs) and all(isinstance(v, (int, float, Decimal)) for v in valeurs):
+            return s.astype(float).round(6)
+        return pd.Series(["" if pd.isna(v) else str(v) for v in s], index=s.index, dtype=object)
+
+    cles = pd.DataFrame({i: cle(df.iloc[:, i]) for i in range(df.shape[1])})
+    return df.loc[cles.sort_values(list(cles.columns), kind="stable").index].reset_index(drop=True)
+
+
+# ---------------------------------------------------------------- copie PostgreSQL de la démo
+_VERROU = threading.Lock()
+_DEMO: dict = {}
+
+
+def _connexion_demo():
+    """Une connexion gardée ouverte : la base hébergée s'endort et met du temps à répondre à chaque ouverture."""
+    import psycopg
+    cnx = _DEMO.get("cnx")
+    if cnx is None or cnx.closed:
+        cnx = psycopg.connect(config.DEMO_URL, autocommit=True, connect_timeout=30, cursor_factory=psycopg.ClientCursor,
+                              options="-c default_transaction_read_only=on")
+        _DEMO["cnx"] = cnx
+    return cnx
+
+
+def _lire_demo(requete: str, params: tuple) -> pd.DataFrame:
+    import psycopg
+
+    from commun import traduction
+    sql = traduction.traduire(requete)
+    with _VERROU:
+        for essai in (1, 2):
+            try:
+                cur = _connexion_demo().execute(sql, traduction.parametres(tuple(params)) or None)
+                break
+            except (psycopg.OperationalError, psycopg.InterfaceError):     # base endormie, connexion coupée
+                _DEMO.pop("cnx", None)
+                if essai == 2:
+                    raise
+        colonnes, lignes = [c.name for c in cur.description], cur.fetchall()
+        if "noms" not in _DEMO:
+            _DEMO["noms"] = dict(_DEMO["cnx"].execute(
+                "SELECT objet, array_agg(origine) FROM demo.colonnes GROUP BY objet").fetchall())
+    colonnes = traduction.noms_origine(requete, colonnes, _DEMO["noms"])
     return pd.DataFrame.from_records(lignes, columns=colonnes)
+
+
+def date_publication() -> datetime | None:
+    """Démo : date de la copie lue par l'application."""
+    df = lire("SELECT MAX(publiee_le) AS publiee_le FROM demo.publication")
+    return None if df.empty or pd.isna(df.iloc[0]["publiee_le"]) else df.iloc[0]["publiee_le"]
 
 
 _NOM_FONCTION = re.compile(r"^fn_[a-z0-9_]+$")

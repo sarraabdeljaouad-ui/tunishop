@@ -64,7 +64,7 @@ def colis():
     ref = etat.get("date_derniere_commande") or p.fin
     c["jours_apres_prevue"] = c["date_prevue"].map(
         lambda d: (pd.Timestamp(ref) - pd.Timestamp(d)).days if d is not None and pd.notna(d) else None)
-    return c[c["jours_apres_prevue"] > 0].sort_values("jours_apres_prevue", ascending=False)
+    return c[c["jours_apres_prevue"] > 0].sort_values("jours_apres_prevue", ascending=False, kind="stable")
 
 
 (ch, err_ch), (st_, err_st), (fo, err_fo), (co, err_co) = lire(churn), lire(stock), lire(fournisseurs), lire(colis)
@@ -117,7 +117,7 @@ with gauche:
         elif baisse.empty:
             st.caption("Aucun fournisseur en baisse.")
         else:
-            b = baisse.sort_values("ecart_ponctualite").head(TOP)
+            b = baisse.sort_values("ecart_ponctualite", kind="stable").head(TOP)
             affiche = pd.DataFrame({
                 "Fournisseur": b["nom_fournisseur"] + " · " + b["fournisseur_id"],
                 f"Ponctualité {p.annee}": b["ponctualite"].map(F.pct),

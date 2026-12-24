@@ -488,7 +488,8 @@ def bloc_demandes(cle: str, commande_id: str | None = None, client_id: str | Non
     with st.container(border=True):
         st.markdown("**Demandes au service client**")
         if not actions.disponible():
-            st.caption("Lecture impossible : " + (actions.raison_indisponible() or "actions indisponibles."))
+            st.caption("Les demandes ne sont pas disponibles dans la démo." if config.DEMO else
+                       "Lecture impossible : " + (actions.raison_indisponible() or "actions indisponibles."))
             return
         liste = actions.demandes(commande_id=commande_id, client_id=client_id) or []
         if not liste:

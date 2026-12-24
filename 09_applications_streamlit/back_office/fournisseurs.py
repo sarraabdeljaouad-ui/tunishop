@@ -112,7 +112,7 @@ with st.container(border=True):
 gauche, droite = st.columns(2)
 with gauche:
     with st.container(border=True):
-        baisse = f.dropna(subset=["ecart_ponctualite"]).sort_values("ecart_ponctualite").head(5)
+        baisse = f.dropna(subset=["ecart_ponctualite"]).sort_values("ecart_ponctualite", kind="stable").head(5)
         baisse = baisse[baisse["ecart_ponctualite"] < 0]
         st.markdown(f"**Plus fortes baisses de ponctualité, {p.annee} vs {p.annee_n1}**")
         st.caption(f"{F.nombre(int((f['ecart_ponctualite'] < 0).sum()))} sur {F.nombre(len(mesures))} en baisse · "
@@ -123,7 +123,7 @@ with gauche:
 with droite:
     with st.container(border=True):
         st.markdown(f"**Achats HT {p.annee} par pays**")
-        pays_df = f.groupby("pays")["achats_ht"].sum().sort_values(ascending=False)
+        pays_df = f.groupby("pays")["achats_ht"].sum().sort_values(ascending=False, kind="stable")
         total = pays_df.sum()
         C.barres([(pa, v / pays_df.max() if pays_df.max() else 0, f"{F.montant(v)} · {F.pct(v / total if total else None)}")
                   for pa, v in pays_df.items()])

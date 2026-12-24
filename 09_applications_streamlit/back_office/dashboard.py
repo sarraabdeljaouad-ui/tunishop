@@ -143,7 +143,7 @@ with gauche:
     with st.container(border=True):
         st.markdown(f"**Statut des commandes {p.annee}**")
         s = donnees.fonction_app("fn_dashboard_statuts", p.debut, p.fin)
-        s = s[s["statut_commande"].isin(ORDRE_STATUTS)].sort_values("commandes", ascending=False)
+        s = s[s["statut_commande"].isin(ORDRE_STATUTS)].sort_values("commandes", ascending=False, kind="stable")
         total = s["commandes"].sum()
         C.barres([(r.libelle_statut, r.commandes / total if total else 0,
                    f"{F.nombre(r.commandes)} · {F.pct(r.commandes / total if total else None)}")
@@ -166,7 +166,7 @@ with droite:
             longue["ca"] = pd.to_numeric(longue["ca"], errors="coerce")       # Decimal → float pour Arrow
             longue["ca_m"] = longue["ca"] / 1e6
             longue["ca_texte"] = longue["ca"].map(F.montant)
-            ordre = list(cat.sort_values("ca_reel_ttc", ascending=False)["categorie"])
+            ordre = list(cat.sort_values("ca_reel_ttc", ascending=False, kind="stable")["categorie"])
             graphe = alt.Chart(longue).mark_bar(height=9).encode(
                 y=alt.Y("categorie:N", sort=ordre, title=None, axis=alt.Axis(labelLimit=220)),
                 yOffset=alt.YOffset("serie:N"),
@@ -183,7 +183,8 @@ gauche, droite = st.columns([1.4, 1])
 with gauche:
     with st.container(border=True):
         st.markdown(f"**Top 5 produits par CA {p.annee}**")
-        top = donnees.fonction_app("fn_dashboard_top_produits", p.debut, p.fin)
+        top = donnees.fonction_app("fn_dashboard_top_produits", p.debut, p.fin).sort_values(
+            "ca_ttc", ascending=False, kind="stable")
         tableau = pd.DataFrame({
             "Produit": top["nom_produit"] + " · " + top["produit_id"],
             "Catégorie": top["categorie"],

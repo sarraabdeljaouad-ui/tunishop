@@ -25,6 +25,8 @@ CLE_AGENT = "agent_backoffice"
 def _demarrer() -> tuple[bool, str | None]:
     if os.environ.get("TUNISHOP_SANS_ACTIONS"):                # tests sans boutique
         return False, "désactivé pour les tests"
+    if config.DEMO:
+        return False, "démo en lecture seule"
     try:
         dossier = str(config.DOSSIER_DJANGO)
         if dossier not in sys.path:

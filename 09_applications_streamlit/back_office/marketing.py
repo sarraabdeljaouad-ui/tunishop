@@ -69,7 +69,7 @@ with vue:
 
     with st.container(border=True):
         st.markdown(f"**Canaux de vente {p.annee}** {C.source('app.fn_marketing_canaux')}", unsafe_allow_html=True)
-        can = can.sort_values("ca_reconnu_ttc", ascending=False)
+        can = can.sort_values("ca_reconnu_ttc", ascending=False, kind="stable")
         tableau = pd.DataFrame({
             "Canal": can["canal"], "Commandes": can["commandes"].map(F.nombre),
             "Reconnues": can["reconnues"].map(F.nombre),
@@ -102,7 +102,7 @@ with vue:
                     return f"{F.MOINS}{F.montant(v)}"
                 cou = cou.assign(libelle=[libelle(r) for r in cou.itertuples()])
                 par = cou.groupby("libelle", as_index=False).agg(commandes=("commandes", "sum"))
-                par = par.sort_values("commandes", ascending=False)
+                par = par.sort_values("commandes", ascending=False, kind="stable")
                 tete, reste = par.head(3), par.iloc[3:]
                 if len(reste):
                     tete = pd.concat([tete, pd.DataFrame([{"libelle": "Autres", "commandes": reste["commandes"].sum()}])])
@@ -118,7 +118,7 @@ with vue:
             regles = donnees.lire("SELECT niveau, antecedents, consequents, confidence, lift, stable FROM courant.v_dm_regles",
                                   base="ANALYTICS")
             cat = regles[regles["niveau"].astype(str).str.lower().str.startswith("cat")]
-            regles = (cat if len(cat) else regles).sort_values("lift", ascending=False).head(6)
+            regles = (cat if len(cat) else regles).sort_values("lift", ascending=False, kind="stable").head(6)
             st.markdown(f"**Règles d'association à exploiter (niveau catégorie)** "
                         f"{C.source('courant.v_dm_regles · ' + P.libelle())}", unsafe_allow_html=True)
             st.dataframe(pd.DataFrame({
@@ -128,7 +128,7 @@ with vue:
             }), hide_index=True, width="stretch")
     with droite:
         with st.container(border=True):
-            th = donnees.fonction_app("fn_marketing_themes", p.debut, p.fin).sort_values("mentions", ascending=False)
+            th = donnees.fonction_app("fn_marketing_themes", p.debut, p.fin).sort_values("mentions", ascending=False, kind="stable")
             st.markdown(f"**Voix du client {p.annee}** {C.source('courant.v_tm_avis_themes · text mining · ' + P.libelle())}",
                         unsafe_allow_html=True)
             if th.empty:
@@ -137,5 +137,5 @@ with vue:
             else:
                 maxi = int(th["mentions"].max())
                 C.barres([(str(r.theme), r.mentions / maxi, f"{F.nombre(r.mentions)} mentions") for r in th.itertuples()])
-                neg = th.sort_values("negatives", ascending=False).iloc[0]
+                neg = th.sort_values("negatives", ascending=False, kind="stable").iloc[0]
                 st.caption(f"Thème le plus cité en négatif : {neg.theme} ({F.nombre(neg.negatives)} mentions négatives).")

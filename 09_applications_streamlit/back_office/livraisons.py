@@ -88,7 +88,7 @@ par_tr = tr.groupby("nom_transporteur")[["livrees", "en_retard", "jours_retard",
 par_tr1 = tr1.groupby("nom_transporteur")[["livrees", "en_retard"]].sum()
 par_tr["taux"] = par_tr["en_retard"] / par_tr["livrees"].where(par_tr["livrees"] > 0)
 par_tr["taux_n1"] = par_tr1["en_retard"] / par_tr1["livrees"].where(par_tr1["livrees"] > 0)
-par_tr = par_tr.sort_values("taux", ascending=False)
+par_tr = par_tr.sort_values("taux", ascending=False, kind="stable")
 colonnes = st.columns(max(1, len(par_tr)))
 for col, (nom, r) in zip(colonnes, par_tr.iterrows()):
     couleur = "#B42318" if r.taux > 0.20 else ("#B35C00" if r.taux > 0.10 else "#1E7B45")
@@ -158,7 +158,7 @@ with gauche:
         reg = tr[tr["livrees"] > 0].copy()
         reg["taux"] = reg["en_retard"] / reg["livrees"]
         piv = reg.pivot_table(index="region", columns="nom_transporteur", values="taux")
-        conseil = reg[reg["livrees"] >= 30].sort_values("taux").groupby("region")["nom_transporteur"].first()
+        conseil = reg[reg["livrees"] >= 30].sort_values("taux", kind="stable").groupby("region")["nom_transporteur"].first()
         affiche = piv.map(F.pct)
         affiche["Conseillé"] = conseil.reindex(piv.index).fillna("–")
         affiche = affiche.reset_index().rename(columns={"region": "Région"})
@@ -177,7 +177,7 @@ with droite:
         st.markdown(f"**Taux de retard selon le jour d'expédition, {p.annee}** "
                     f"{C.source('app.fn_livraisons_jour')}", unsafe_allow_html=True)
         j = numerique(donnees.fonction_app("fn_livraisons_jour", p.debut, p.fin), ["livrees", "en_retard"])
-        j = j[j["livrees"] > 0].sort_values("jour_expedition")
+        j = j[j["livrees"] > 0].sort_values("jour_expedition", kind="stable")
         j["taux"] = j["en_retard"] / j["livrees"]
         maxi = j["taux"].max() if len(j) else 0
         C.barres([(JOURS[int(r.jour_expedition) - 1], r.taux / maxi if maxi else 0,

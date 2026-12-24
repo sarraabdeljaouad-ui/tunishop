@@ -24,7 +24,7 @@ Le dépôt suit le chemin de la donnée.
 | [07_analyses_ml](07_analyses_ml) | Exploration, data mining, modèles | Fait |
 | [08_tableaux_de_bord](08_tableaux_de_bord) | 7 rapports Power BI | Fait |
 | [09_applications_streamlit](09_applications_streamlit) | Back-office et vue 360 | Fait |
-| [10_automatisation](10_automatisation) | SQL Server Agent, Airflow | En cours |
+| [10_automatisation](10_automatisation) | SQL Server Agent, Airflow | Fait |
 | [11_qualite_derive](11_qualite_derive) | Contrôles de nuit, suivi de la dérive | En cours |
 | [12_recette](12_recette) | Une recette par étape, puis de bout en bout | En cours |
 | [docs](docs) | Architecture, dictionnaire, indicateurs, règles, lignage | Fait |

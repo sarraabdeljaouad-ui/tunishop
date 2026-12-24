@@ -126,7 +126,7 @@ with gauche:
         st.markdown("**Historique**")
         etapes = []
         if len(evenements):
-            for e in evenements.sort_values("horodatage").itertuples():
+            for e in evenements.sort_values("horodatage", kind="stable").itertuples():
                 detail = f" · {e.code_erreur}" if isinstance(e.code_erreur, str) and e.code_erreur else ""
                 etapes.append((F.date_heure_fr(e.horodatage), f"{e.libelle_type_evenement}{detail}", "#1E7B45"))
             source = "événements de la boutique (fact_evenements)"
@@ -207,7 +207,7 @@ with cote:
         if livraisons.empty:
             st.caption("Pas de livraison pour cette commande.")
         else:
-            l = livraisons.sort_values("date_expedition").iloc[-1]
+            l = livraisons.sort_values("date_expedition", kind="stable").iloc[-1]
             infos = [("Transporteur", l.nom_transporteur), ("N° de livraison", l.livraison_id),
                      ("Région", l.region or "–"), ("Statut", francais(l.statut_livraison)),
                      ("Expédiée le", F.date_fr(l.date_expedition) if pd.notna(l.date_expedition) else "non expédié"), ("Prévue le", F.date_fr(l.date_prevue)),
@@ -225,7 +225,7 @@ with cote:
                     # comparaison seulement avec un transporteur qui a assez de livraisons dans la région
                     fiables = tr[tr["livrees"].fillna(0) >= MIN_LIVRAISONS_COMPARAISON]
                     meilleur = (fiables if len(fiables) else tr.loc[tr["nom_transporteur"] == l.nom_transporteur]) \
-                        .sort_values("taux_retard").iloc[0]
+                        .sort_values("taux_retard", kind="stable").iloc[0]
                     texte = (f"{l.nom_transporteur} : {F.pct(le_sien.taux_retard)} de retards en "
                              f"{int(l.annee_expedition)} dans la région {l.region} "
                              f"({F.nombre(le_sien.livrees)} colis livrés).")
@@ -240,7 +240,7 @@ with cote:
 with cote:
     with st.container(border=True):
         st.markdown("**Paiement**")
-        pay = donnees.fonction_id("fn_commande_paiements", commande_id).sort_values("num_tentative")
+        pay = donnees.fonction_id("fn_commande_paiements", commande_id).sort_values("num_tentative", kind="stable")
         dernier = pay.iloc[-1] if len(pay) else None
         statut = (dernier.statut_paiement if dernier is not None else
                   {"annulee": "rien à encaisser (annulée)", "livraison_echouee": "non encaissé (livraison échouée)"}

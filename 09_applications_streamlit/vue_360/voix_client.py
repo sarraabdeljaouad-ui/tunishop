@@ -84,7 +84,7 @@ def avis_par_annee() -> None:
             st.caption(f"Lecture impossible ({err_reels}).")
             return
         t = reels.merge(analyses if analyses is not None else pd.DataFrame(columns=["annee"]), on="annee",
-                        how="left").sort_values("annee")
+                        how="left").sort_values("annee", kind="stable")
         st.dataframe(pd.DataFrame({
             "Année": t["annee"].astype(int).astype(str),
             "Avis (réels)": t["nb_avis"].map(F.nombre),
@@ -133,7 +133,7 @@ if an and an > DERNIERE_ANNEE:
             elif notes.empty:
                 st.caption("Aucun avis.")
             else:
-                notes = numerique(notes, ["note", "nb"]).sort_values("note", ascending=False)
+                notes = numerique(notes, ["note", "nb"]).sort_values("note", ascending=False, kind="stable")
                 tot = notes["nb"].sum()
                 C.barres([(f"{int(n.note)} / 5", n.nb / notes["nb"].max(), f"{F.nombre(n.nb)} · {F.pct(n.nb / tot)}")
                           for n in notes.itertuples()])

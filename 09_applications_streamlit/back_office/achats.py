@@ -126,7 +126,7 @@ with gauche:
 with droite:
     with st.container(border=True):
         st.markdown(f"**Top fournisseurs par achats {p.annee}**")
-        top = f.sort_values("achats_ht", ascending=False).head(6)
+        top = f.sort_values("achats_ht", ascending=False, kind="stable").head(6)
         maxi = top["achats_ht"].max() if len(top) else 0
         C.barres([(r.nom_fournisseur, r.achats_ht / maxi if maxi else 0, F.montant(r.achats_ht))
                   for r in top.itertuples()])

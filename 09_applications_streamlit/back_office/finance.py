@@ -117,7 +117,7 @@ with gauche:
         st.markdown(f"**Marge brute par catégorie, {p.annee}** {C.source('app.fn_finance_categories')}",
                     unsafe_allow_html=True)
         cat = numerique(donnees.fonction_app("fn_finance_categories", p.debut, p.fin), ["ca_ttc", "ca_ht", "marge_ht"])
-        cat = cat.sort_values("ca_ttc", ascending=False)
+        cat = cat.sort_values("ca_ttc", ascending=False, kind="stable")
         total = pd.DataFrame([{"categorie": "Total", "ca_ttc": cat["ca_ttc"].sum(), "ca_ht": cat["ca_ht"].sum(),
                                "marge_ht": cat["marge_ht"].sum()}])
         tout = pd.concat([cat, total], ignore_index=True)
@@ -135,7 +135,7 @@ with droite:
         st.markdown(C.pastille(f"{F.nombre(dash.paiements_echoues)} commandes en paiement échoué", "baisse"),
                     unsafe_allow_html=True)
         pay = numerique(donnees.fonction_app("fn_finance_paiements", p.debut, p.fin), ["commandes", "ca_ttc"])
-        pay = pay.sort_values("ca_ttc", ascending=False)
+        pay = pay.sort_values("ca_ttc", ascending=False, kind="stable")
         st.dataframe(pd.DataFrame({
             "Mode": pay["mode_paiement"], "Commandes": pay["commandes"].map(F.nombre),
             "CA TTC": pay["ca_ttc"].map(F.montant),
@@ -149,7 +149,8 @@ with st.container(border=True):
                 unsafe_allow_html=True)
     etat = actions.etat_clotures() if actions.disponible() else None
     if etat is None:
-        st.caption("Clôtures illisibles : la boutique Django ne répond pas.")
+        st.caption("Les clôtures ne sont pas disponibles dans la démo." if config.DEMO else
+                   "Clôtures illisibles : la boutique Django ne répond pas.")
     else:
         clos = [m for m in etat["mois"] if m["statut"] == "clos"]
         st.caption(f"{len(clos)} mois clos sur {len(etat['mois'])} terminés en 2026 · prochain à clôturer : "

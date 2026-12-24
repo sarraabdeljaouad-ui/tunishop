@@ -55,12 +55,12 @@ def lignes_infos(infos: list[tuple[str, str]]) -> None:
                         f'{html.escape(str(b))}</span></div>' for a, b in infos), unsafe_allow_html=True)
 
 
-commandes = donnees.fonction_id("fn_client_commandes", client_id).sort_values("date_commande", ascending=False)
-produits = donnees.fonction_id("fn_client_produits", client_id).sort_values("dernier_achat", ascending=False)
+commandes = donnees.fonction_id("fn_client_commandes", client_id).sort_values("date_commande", ascending=False, kind="stable")
+produits = donnees.fonction_id("fn_client_produits", client_id).sort_values("dernier_achat", ascending=False, kind="stable")
 exp = donnees.fonction_id("fn_client_experience", client_id).iloc[0]
-avis = donnees.fonction_id("fn_client_avis", client_id).sort_values("date_avis", ascending=False)
-versions = donnees.fonction_id("fn_client_versions", client_id).sort_values("date_debut_validite")
-parcours = donnees.fonction_id("fn_client_parcours_rfm", client_id).sort_values("date_observation")
+avis = donnees.fonction_id("fn_client_avis", client_id).sort_values("date_avis", ascending=False, kind="stable")
+versions = donnees.fonction_id("fn_client_versions", client_id).sort_values("date_debut_validite", kind="stable")
+parcours = donnees.fonction_id("fn_client_parcours_rfm", client_id).sort_values("date_observation", kind="stable")
 score, err_score = lire(churn360.client, client_id)
 revenu = churn360.revenu_depuis(x.derniere_commande)
 
@@ -200,7 +200,7 @@ with onglets[1]:
     with droite:
         with st.container(border=True):
             st.markdown("**Dépenses par catégorie (lignes produits)**")
-            cat = hab[hab["dimension"] == "catégorie"].sort_values("montant_ttc", ascending=False) if hab is not None else None
+            cat = hab[hab["dimension"] == "catégorie"].sort_values("montant_ttc", ascending=False, kind="stable") if hab is not None else None
             if cat is None or cat.empty:
                 st.caption("Aucune dépense reconnue." if err_hab is None else f"Lecture impossible ({err_hab}).")
             else:
@@ -295,7 +295,7 @@ with onglets[2]:
             if rmb is None or rmb.empty:
                 st.caption("Aucun retour." if err_rmb is None else f"Lecture impossible ({err_rmb}).")
             else:
-                tri = rmb.assign(_d=pd.to_datetime(rmb["date_demande"])).sort_values("_d", ascending=False)
+                tri = rmb.assign(_d=pd.to_datetime(rmb["date_demande"])).sort_values("_d", ascending=False, kind="stable")
                 st.dataframe(pd.DataFrame({
                     "Date": tri["date_demande"].map(F.date_fr), "Produit": tri["nom_produit"],
                     "Motif": tri["libelle_motif"].map(texte_lisible),
@@ -356,7 +356,7 @@ with onglets[3]:
                 st.caption("Aucune habitude." if err2 is None else f"Lecture impossible ({err2}).")
             else:
                 for dim in ("appareil", "canal", "mode de paiement", "transporteur"):
-                    sous = hab2[hab2["dimension"] == dim].sort_values("nb_commandes", ascending=False)
+                    sous = hab2[hab2["dimension"] == dim].sort_values("nb_commandes", ascending=False, kind="stable")
                     if sous.empty:
                         continue
                     tot = float(sous["nb_commandes"].sum()) or 1.0
@@ -368,7 +368,7 @@ with onglets[3]:
                     C.barres([(lib, n / tot, f"{F.pct(n / tot)} · {F.nombre(n)}") for lib, n in lignes])
         with st.container(border=True):
             st.markdown("**Rythme d'achat (réel, commandes reconnues)**")
-            dates = pd.to_datetime(reconnues["date_commande"]).sort_values()
+            dates = pd.to_datetime(reconnues["date_commande"]).sort_values(kind="stable")
             if len(dates) < 2:
                 st.caption("Moins de deux commandes reconnues : pas de rythme.")
             else:
@@ -426,7 +426,7 @@ with onglets[4]:
             hab3, _ = lire(analytics, "SELECT dimension, valeur, montant_ttc FROM app.v_client_habitudes "
                                       "WHERE client_id = ?")
             if hab3 is not None:
-                cats = list(hab3[hab3["dimension"] == "catégorie"].sort_values("montant_ttc", ascending=False)["valeur"][:2])
+                cats = list(hab3[hab3["dimension"] == "catégorie"].sort_values("montant_ttc", ascending=False, kind="stable")["valeur"][:2])
             regles, err_r = lire(donnees.lire, "SELECT niveau, antecedents, consequents, confidence, lift, stable "
                                                "FROM courant.v_dm_regles", base="ANALYTICS")
             if regles is None or not cats:
@@ -437,7 +437,7 @@ with onglets[4]:
                            & ~regles["consequents"].astype(str).isin(cats)]
                 if r.empty:
                     st.caption(f"Aucune règle qui part de {', '.join(cats)}.")
-                for l in r.sort_values("lift", ascending=False).head(3).itertuples():
+                for l in r.sort_values("lift", ascending=False, kind="stable").head(3).itertuples():
                     st.markdown(f"Achète **{l.antecedents}** → propose **{l.consequents}** "
                                 f"(lift {F.nombre(float(l.lift), 2)}, confiance {F.pct(float(l.confidence))}).")
             C.bandeau_photo()
