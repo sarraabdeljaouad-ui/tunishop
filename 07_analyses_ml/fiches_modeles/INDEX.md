@@ -1,6 +1,6 @@
 # Fiches des modèles
 
-Générées le 24/12/2026 à 00:42 depuis `exports/modeles/fiches`.
+Générées le 24/12/2026 à 13:47 depuis `exports/modeles/fiches`.
 Une fiche appris_le antérieur à la dernière exécution du ML est une fiche ancienne : à vérifier.
 
 | Modèle | Cas | Rôle | Version | Appris le |

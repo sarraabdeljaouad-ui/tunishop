@@ -58,13 +58,34 @@ def case(v) -> str:
     return "" if v is None or v is pd.NaT or (isinstance(v, float) and v != v) else str(v)
 
 
+# onglets calculés seulement à leur ouverture : (clé du composant, onglet)
+ONGLETS = {"back_office/marketing.py": ("mkt_onglet", "Entonnoir")}
+
+
 def ouvrir(chemin: str, identifiant: str | None) -> dict:
+    """Un écran. S'il a un onglet calculé à part, il est ouvert aussi : la durée retenue est la plus longue des deux."""
+    r = _ouvrir(chemin, identifiant)
+    if chemin in ONGLETS:
+        o = _ouvrir(chemin, identifiant, ONGLETS[chemin])
+        r["textes"] += o["textes"]
+        r["duree_s"] = max(r["duree_s"], o["duree_s"])
+        r["erreur"] = "; ".join(x for x in (r["erreur"], o["erreur"]) if x)
+        for c in ("zones", "clair", "avertissements"):
+            r[c] = r[c] + o[c]
+    return r
+
+
+def _ouvrir(chemin: str, identifiant: str | None, onglet: tuple[str, str] | None = None) -> dict:
     at = AppTest.from_file(APP, default_timeout=120)
     debut = time.perf_counter()
-    at.run()
+    at.run()                                               # l'application s'ouvre toujours sur le Dashboard
+    if chemin != navigation.ECRANS[0].chemin:              # son temps n'est compté que pour lui
+        debut = time.perf_counter()
     at.switch_page(chemin)
     if identifiant:
         at.query_params["id"] = identifiant
+    if onglet:
+        at.session_state[onglet[0]] = onglet[1]
     at.run()
     duree = time.perf_counter() - debut
     textes = [m.value for m in at.markdown] + [c.value for c in at.caption] + [i.value for i in at.info] \
@@ -122,6 +143,13 @@ def main() -> int:
     for chemin, ident in a_ouvrir:
         r = ouvrir(chemin, ident)
         resultats.append(r)
+        if len(resultats) == 1 and any("n'est pas joignable" in z for z in r["zones"]):
+            print("La base ne répond pas : test arrêté au premier écran.")
+            if config.DEMO:
+                print("L'application vise la copie de démo, car TUNISHOP_DEMO_URL est définie.\n"
+                      "  Pour tester la vraie base : Remove-Item Env:TUNISHOP_DEMO_URL (ou la retirer de .env)\n"
+                      "  Pour tester la copie      : démarrer Docker, puis docker compose up -d")
+            return 1
         etat = "ERREUR" if r["erreur"] else ("ZONE ILLISIBLE" if r["zones"] else ("EN CLAIR" if r["clair"] else "OK"))
         print(f"{etat:<15} {r['duree_s']:6.1f} s  {r['ecran']}")
         if r["erreur"]:

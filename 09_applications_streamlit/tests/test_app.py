@@ -197,6 +197,10 @@ def test_onglet_entonnoir(monkeypatch):
         at.selectbox[0].select(periode).run()
         at.switch_page("back_office/marketing.py").run()
         assert not at.exception, (periode, at.exception)
+        assert not any("Entonnoir de conversion" in m.value for m in at.markdown)      # calculé à l'ouverture seulement
+        at.session_state["mkt_onglet"] = "Entonnoir"
+        at.run()
+        assert not at.exception, (periode, at.exception)
         textes = [m.value for m in at.markdown] + [i.value for i in at.info]
         if periode.startswith("2026"):
             assert any("Entonnoir de conversion" in t for t in textes)

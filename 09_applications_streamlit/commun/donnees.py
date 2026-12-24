@@ -138,6 +138,28 @@ def fonction_app(nom: str, debut, fin) -> pd.DataFrame:
     return lire(f"SELECT * FROM app.{nom}(?, ?)", (debut, fin))
 
 
+def precharger(fonctions: list[str], debut, fin) -> None:
+    """
+    Lit plusieurs fonctions en même temps, pour remplir le cache avant l'affichage d'un écran lent.
+    Une erreur est ignorée ici : l'écran relit la fonction et affiche son message habituel.
+    """
+    if config.DEMO:                                        # la copie n'a qu'une connexion : rien à gagner
+        return
+    from streamlit.runtime.scriptrunner import add_script_run_ctx
+
+    def lire_une(nom: str) -> None:
+        try:
+            fonction_app(nom, debut, fin)
+        except Exception:  # noqa: BLE001
+            pass
+
+    fils = [add_script_run_ctx(threading.Thread(target=lire_une, args=(nom,), daemon=True)) for nom in fonctions]
+    for f in fils:
+        f.start()
+    for f in fils:
+        f.join()
+
+
 _IDENT = re.compile(r"^[a-z][a-z0-9_]*$")
 
 

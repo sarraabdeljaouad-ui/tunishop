@@ -367,6 +367,7 @@ def suspendre(a) -> int:
 def etat(a) -> int:
     sql = agent()
     log.info("  %-34s %-9s %-14s %s", "job", "actif", "planification", "dernier passage")
+    prochains = []
     for nom, actif, planif, heure in sql.exec(
             "SELECT j.name, CAST(j.enabled AS INT), CAST(s.enabled AS INT), s.active_start_time FROM dbo.sysjobs j "
             "LEFT JOIN dbo.sysjobschedules js ON js.job_id = j.job_id LEFT JOIN dbo.sysschedules s ON s.schedule_id = js.schedule_id "
@@ -378,6 +379,12 @@ def etat(a) -> int:
             quand = f"{d[6:]}/{d[4:6]}/{d[:4]} {h[:2]}:{h[2:4]}, {'réussi' if p[-1][2] == 1 else 'en échec'}"
         log.info("  %-34s %-9s %-14s %s", nom, "oui" if actif else "non",
                  "-" if heure is None else f"{heure // 10000:02d}:{heure // 100 % 100:02d} {'active' if planif else 'inactive'}", quand)
+        if actif and planif:
+            suivant = sql.scalaire("SELECT TOP (1) CONVERT(VARCHAR(16), a.next_scheduled_run_date, 120) FROM dbo.sysjobactivity a "
+                                   "JOIN dbo.sysjobs j ON j.job_id = a.job_id WHERE j.name = ? ORDER BY a.session_id DESC", nom)
+            prochains.append((nom, suivant))
+    for nom, suivant in prochains:
+        log.info("  %-34s prochain passage prévu par SQL Server Agent : %s", nom, suivant or "aucun")
     return 0
 
 

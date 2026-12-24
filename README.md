@@ -14,7 +14,7 @@ Le dépôt suit le chemin de la donnée.
 
 | Dossier | Contenu | État |
 |---|---|---|
-| [00_cadrage](00_cadrage) | Note de cadrage, besoins, business case, registre des décisions | Fait |
+| [00_cadrage](00_cadrage) | Note de cadrage, besoins, business case, registre des décisions, classeur de pilotage | Fait |
 | [01_donnees_reference](01_donnees_reference) | Données 2023 à 2025, extrait sale, générateur, contrôle | Fait |
 | [02_boutique_django](02_boutique_django) | Boutique en ligne et base vivante | Fait |
 | [03_simulation](03_simulation) | Activité simulée de 2026 | À venir |
@@ -25,10 +25,10 @@ Le dépôt suit le chemin de la donnée.
 | [08_tableaux_de_bord](08_tableaux_de_bord) | 7 rapports Power BI | Fait |
 | [09_applications_streamlit](09_applications_streamlit) | Back-office et vue 360 | Fait |
 | [10_automatisation](10_automatisation) | SQL Server Agent, Airflow | Fait |
-| [11_qualite_derive](11_qualite_derive) | Contrôles de nuit, suivi de la dérive | En cours |
+| [11_qualite_derive](11_qualite_derive) | Contrôles de nuit, suivi de la dérive | Fait |
 | [12_recette](12_recette) | Une recette par étape, puis de bout en bout | En cours |
 | [docs](docs) | Architecture, dictionnaire, indicateurs, règles, lignage | Fait |
-| [installation](installation) | Création des bases et des droits | En cours |
+| [installation](installation) | Création des bases et des droits | Fait |
 
 ## Vérifier les données
 

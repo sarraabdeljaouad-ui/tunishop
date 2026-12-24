@@ -29,12 +29,17 @@ with boutons:
     with b2:
         C.bouton_action("Nouvelle campagne", "mkt_nouvelle", fenetre=W.fenetre_campagne, droit="agir_marketing")
 
-vue, entonnoir = st.tabs(["Vue d'ensemble", "Entonnoir"])
+# seul l'onglet ouvert est calculé : l'entonnoir lit tous les événements de la période
+vue, entonnoir = st.tabs(["Vue d'ensemble", "Entonnoir"], key="mkt_onglet", on_change="rerun")
 
-with entonnoir:
-    entonnoir_5_5.afficher(p)
+if entonnoir.open:
+    with entonnoir:
+        entonnoir_5_5.afficher(p)
+    st.stop()
 
 with vue:
+    donnees.precharger(["fn_marketing_canaux", "fn_marketing_coupons", "fn_marketing_themes", "fn_dashboard_kpi"],
+                       p.debut, p.fin)
     can = donnees.fonction_app("fn_marketing_canaux", p.debut, p.fin)
     can["ca_reconnu_ttc"] = pd.to_numeric(can["ca_reconnu_ttc"]).astype(float)
     total_ca = can["ca_reconnu_ttc"].sum()
