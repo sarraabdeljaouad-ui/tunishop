@@ -26,7 +26,7 @@ os.environ.setdefault("STREAMLIT_LOGGER_LEVEL", "error")      # sans les avertis
 import pandas as pd  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-from commun import config, navigation
+from commun import config, donnees, navigation
 
 ICI = Path(__file__).resolve().parent
 APP = str(ICI / "app.py")
@@ -60,6 +60,24 @@ def case(v) -> str:
 
 # onglets calculés seulement à leur ouverture : (clé du composant, onglet)
 ONGLETS = {"back_office/marketing.py": ("mkt_onglet", "Entonnoir")}
+
+
+LIMITE_S = 5.0                 # exigence ENF-02 : un écran en moins de 5 secondes
+LECTURES: list[tuple[float, str]] = []
+
+
+def chronometrer() -> None:
+    """Note la durée de chaque lecture, pour expliquer un écran trop lent."""
+    lire = donnees.lire
+
+    def mesurer(requete: str, *args, **kwargs):
+        debut = time.perf_counter()
+        try:
+            return lire(requete, *args, **kwargs)
+        finally:
+            LECTURES.append((time.perf_counter() - debut, " ".join(requete.split())[:90]))
+
+    donnees.lire = mesurer
 
 
 def ouvrir(chemin: str, identifiant: str | None) -> dict:
@@ -140,7 +158,9 @@ def main() -> int:
     a_ouvrir = [(e.chemin, FICHES.get(e.cle)) for e in navigation.ECRANS]
     print(f"Test de fumée sur {'la copie de démo' if config.DEMO else 'la vraie base'} : {len(a_ouvrir)} écrans, lecture seule.\n")
     resultats = []
+    chronometrer()
     for chemin, ident in a_ouvrir:
+        LECTURES.clear()
         r = ouvrir(chemin, ident)
         resultats.append(r)
         if len(resultats) == 1 and any("n'est pas joignable" in z for z in r["zones"]):
@@ -152,6 +172,9 @@ def main() -> int:
             return 1
         etat = "ERREUR" if r["erreur"] else ("ZONE ILLISIBLE" if r["zones"] else ("EN CLAIR" if r["clair"] else "OK"))
         print(f"{etat:<15} {r['duree_s']:6.1f} s  {r['ecran']}")
+        if r["duree_s"] > LIMITE_S:
+            for duree, requete in sorted(LECTURES, reverse=True)[:4]:
+                print(f"{'':24}{duree:.1f} s de lecture : {requete}")
         if r["erreur"]:
             print(f"{'':24}{r['erreur']}")
         for z in r["zones"] + r["clair"]:

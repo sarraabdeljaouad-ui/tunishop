@@ -23,8 +23,6 @@ CODES_PAIEMENT = {"delai_depasse": "Délai dépassé", "fonds_insuffisants": "Fo
 
 
 def afficher(p) -> None:
-    donnees.precharger(["fn_entonnoir", "fn_entonnoir_detail", "fn_entonnoir_paiements", "fn_entonnoir_recherches"],
-                       p.debut, p.fin)
     e = numerique(donnees.fonction_app("fn_entonnoir", p.debut, p.fin), ["sessions"]).sort_values("marche", kind="stable")
     if e.empty or not e["sessions"].iloc[0]:
         st.info(f"Aucune session sur la période ({p.libelle}) : les événements de la boutique commencent le "

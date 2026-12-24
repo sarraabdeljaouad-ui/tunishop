@@ -975,12 +975,13 @@ SELECT e.session_cle,
  GROUP BY e.session_cle;
 GO
 
-/* Les marches de l'entonnoir sur une période. */
+/* Les marches de l'entonnoir sur une période. Les sessions sont comptées par marche avant d'être croisées avec les 6 marches :
+   sinon, elles seraient relues pour chaque marche. */
 CREATE OR ALTER FUNCTION app.fn_entonnoir (@debut DATE, @fin DATE)
 RETURNS TABLE
 AS RETURN
-WITH s AS (SELECT marche_max FROM app.v_session WHERE date_session BETWEEN @debut AND @fin)
-SELECT m.marche, m.code, m.libelle, SUM(CASE WHEN s.marche_max >= m.marche THEN 1 ELSE 0 END) AS sessions
+WITH s AS (SELECT marche_max, COUNT(*) AS n FROM app.v_session WHERE date_session BETWEEN @debut AND @fin GROUP BY marche_max)
+SELECT m.marche, m.code, m.libelle, SUM(CASE WHEN s.marche_max >= m.marche THEN s.n ELSE 0 END) AS sessions
   FROM (VALUES (1, 'session', 'Session'), (2, 'vue_produit', 'Vue d''une fiche produit'),
                (3, 'ajout_panier', 'Ajout au panier'), (4, 'debut_commande', 'Début de commande'),
                (5, 'choix_livraison', 'Choix de la livraison'),
@@ -1012,7 +1013,7 @@ SELECT te.type_evenement, ISNULL(NULLIF(e.code_erreur, ''), '–') AS code_erreu
   FROM bi.v_fact_evenements AS e
   JOIN bi.v_dim_type_evenement AS te ON te.type_evenement_sk = e.type_evenement_sk
  WHERE te.type_evenement IN ('paiement_tente', 'paiement_refuse')
-   AND CAST(e.horodatage AS DATE) BETWEEN @debut AND @fin
+   AND e.horodatage >= @debut AND e.horodatage < DATEADD(DAY, 1, @fin)
  GROUP BY te.type_evenement, ISNULL(NULLIF(e.code_erreur, ''), '–');
 GO
 
@@ -1024,7 +1025,7 @@ WITH r AS (
     SELECT LOWER(LTRIM(RTRIM(e.texte_recherche))) AS terme, e.nb_resultats, e.texte_corrige
       FROM bi.v_fact_evenements AS e
       JOIN bi.v_dim_type_evenement AS te ON te.type_evenement_sk = e.type_evenement_sk
-     WHERE te.type_evenement = 'recherche' AND CAST(e.horodatage AS DATE) BETWEEN @debut AND @fin
+     WHERE te.type_evenement = 'recherche' AND e.horodatage >= @debut AND e.horodatage < DATEADD(DAY, 1, @fin)
 ), t AS (
     SELECT COUNT(*) AS total, SUM(CASE WHEN nb_resultats = 0 THEN 1 ELSE 0 END) AS total_sans_resultat,
            SUM(CASE WHEN NULLIF(texte_corrige, '') IS NOT NULL THEN 1 ELSE 0 END) AS total_corrigees

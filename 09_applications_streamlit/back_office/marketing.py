@@ -38,8 +38,6 @@ if entonnoir.open:
     st.stop()
 
 with vue:
-    donnees.precharger(["fn_marketing_canaux", "fn_marketing_coupons", "fn_marketing_themes", "fn_dashboard_kpi"],
-                       p.debut, p.fin)
     can = donnees.fonction_app("fn_marketing_canaux", p.debut, p.fin)
     can["ca_reconnu_ttc"] = pd.to_numeric(can["ca_reconnu_ttc"]).astype(float)
     total_ca = can["ca_reconnu_ttc"].sum()
