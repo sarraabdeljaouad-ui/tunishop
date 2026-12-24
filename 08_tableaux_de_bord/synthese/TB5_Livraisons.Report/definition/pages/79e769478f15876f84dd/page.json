@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "79e769478f15876f84dd",
+  "displayName": "Refus et cible de retour",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

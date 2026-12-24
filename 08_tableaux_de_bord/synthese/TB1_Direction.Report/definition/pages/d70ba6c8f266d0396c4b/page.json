@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "d70ba6c8f266d0396c4b",
+  "displayName": "Opérations",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "c94ab1d3844edc240f72",
+      "target": "da29ca1bcae3bc118375",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c94ab1d3844edc240f72",
+      "target": "39a0059e793e463feecd",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c94ab1d3844edc240f72",
+      "target": "63d1f575559f6127c76f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c94ab1d3844edc240f72",
+      "target": "7bec1ea1723163b40d32",
+      "type": "NoFilter"
+    },
+    {
+      "source": "c94ab1d3844edc240f72",
+      "target": "57122371b416282e25f5",
+      "type": "NoFilter"
+    }
+  ]
+}

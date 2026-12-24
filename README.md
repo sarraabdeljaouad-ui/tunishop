@@ -22,7 +22,7 @@ Le dépôt suit le chemin de la donnée.
 | [05_entrepot_dwh](05_entrepot_dwh) | Entrepôt en étoile, chargement SSIS | Fait |
 | [06_cubes_ssas](06_cubes_ssas) | 6 cubes multidimensionnels | Fait |
 | [07_analyses_ml](07_analyses_ml) | Exploration, data mining, modèles | Fait |
-| [08_tableaux_de_bord](08_tableaux_de_bord) | 7 rapports Power BI | À venir |
+| [08_tableaux_de_bord](08_tableaux_de_bord) | 7 rapports Power BI | Fait |
 | [09_applications_streamlit](09_applications_streamlit) | Back-office et vue 360 | À venir |
 | [10_automatisation](10_automatisation) | SQL Server Agent, Airflow | À venir |
 | [11_qualite_derive](11_qualite_derive) | Contrôles de nuit, suivi de la dérive | En cours |

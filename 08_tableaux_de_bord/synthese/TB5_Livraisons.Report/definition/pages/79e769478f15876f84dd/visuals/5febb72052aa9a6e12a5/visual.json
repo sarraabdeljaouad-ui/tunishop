@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "5febb72052aa9a6e12a5",
+  "position": {
+    "x": 220,
+    "y": 236,
+    "z": 4000,
+    "height": 232,
+    "width": 519,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Profil commande"
+                    }
+                  },
+                  "Property": "Tranche de panier"
+                }
+              },
+              "queryRef": "Profil commande.Tranche de panier",
+              "active": true
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Profil commande"
+                    }
+                  },
+                  "Property": "Première commande"
+                }
+              },
+              "queryRef": "Profil commande.Première commande",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Taux Refus A La Livraison"
+                }
+              },
+              "queryRef": "Measures.Taux Refus A La Livraison",
+              "nativeQueryRef": "Taux Refus A La Livraison",
+              "displayName": "Refus à la livraison"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Refus des colis payables à la livraison : tranche de panier et première commande'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

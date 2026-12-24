@@ -335,7 +335,7 @@ SELECT d.table_sql,
             THEN N'Data mining' ELSE N'Machine learning' END AS phase,
        d.source_fichier AS notebook, d.partage, d.lignes, d.mode_source, d.publie_le, d.publie_par,
        d.date_photo, N'photo du ' + CONVERT(NCHAR(10), d.date_photo, 103) AS source
-FROM d WHERE d.rang = 1;
+FROM d WHERE d.rang = 1 AND OBJECT_ID(d.table_sql) IS NOT NULL;   -- une table renommée ou supprimée reste au journal, pas à l'écran
 GO
 -- Une ligne : date et libellé de la photo des modèles (lus par les écrans), dernière photo RFM et dernière année
 -- du text mining

@@ -22,7 +22,7 @@ SELECT date_sk, [date], annee, trimestre, libelle_trimestre, mois, nom_mois, ann
 FROM bi.v_dim_date;
 GO
 CREATE OR ALTER VIEW olap.v_dim_client AS
-SELECT client_sk, client_id, type_client, nom_complet, genre, tranche_age, gouvernorat, region, ville,
+SELECT client_sk, client_id, type_client, nom_complet, genre, COALESCE(NULLIF(tranche_age, ''), 'Inconnu') AS tranche_age, gouvernorat, region, ville,
        canal_inscription, cohorte_inscription, segment_fidelite, est_courant
 FROM bi.v_dim_client;
 GO

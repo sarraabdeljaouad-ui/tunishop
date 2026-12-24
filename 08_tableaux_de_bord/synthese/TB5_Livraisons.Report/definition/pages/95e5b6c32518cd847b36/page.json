@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "95e5b6c32518cd847b36",
+  "displayName": "Ponctualité",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "51bbcc1f4bbe0a2f4257",
+      "target": "eda47932c1ca6f88db6a",
+      "type": "NoFilter"
+    }
+  ]
+}

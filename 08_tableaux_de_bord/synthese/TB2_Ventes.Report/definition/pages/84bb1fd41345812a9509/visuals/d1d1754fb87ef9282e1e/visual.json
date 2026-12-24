@@ -1,0 +1,152 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "d1d1754fb87ef9282e1e",
+  "position": {
+    "x": 220,
+    "y": 236,
+    "z": 4000,
+    "height": 474,
+    "width": 590,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Produit"
+                        }
+                      },
+                      "Hierarchy": "Catégories"
+                    }
+                  },
+                  "Level": "Catégorie"
+                }
+              },
+              "queryRef": "Produit.Catégories.Catégorie",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Produit"
+                        }
+                      },
+                      "Hierarchy": "Catégories"
+                    }
+                  },
+                  "Level": "Sous-catégorie"
+                }
+              },
+              "queryRef": "Produit.Catégories.Sous-catégorie",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Produit"
+                        }
+                      },
+                      "Hierarchy": "Catégories"
+                    }
+                  },
+                  "Level": "Produit"
+                }
+              },
+              "queryRef": "Produit.Catégories.Produit",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "CA HT Reconnu"
+                }
+              },
+              "queryRef": "Measures.CA HT Reconnu",
+              "nativeQueryRef": "CA HT Reconnu",
+              "displayName": "CA HT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Marge Brute Reconnue HT"
+                }
+              },
+              "queryRef": "Measures.Marge Brute Reconnue HT",
+              "nativeQueryRef": "Marge Brute Reconnue HT",
+              "displayName": "Marge HT"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures"
+                    }
+                  },
+                  "Property": "Taux Marge Brute"
+                }
+              },
+              "queryRef": "Measures.Taux Marge Brute",
+              "nativeQueryRef": "Taux Marge Brute",
+              "displayName": "Taux"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Catégorie → sous-catégorie → produit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

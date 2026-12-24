@@ -11,7 +11,7 @@ Chaque étape de la chaîne a sa recette : dossier, cahier, rapport avec les cap
 | `04_entrepot_ssis` | Entrepôt et chargement SSIS | Conforme, 3 réserves. PV à signer en fin de fusion |
 | `05_cubes` | 6 cubes SSAS | Conforme, 2 réserves. PV à signer en fin de fusion |
 | `06_analyses_ml` | Exploration, data mining, modèles | Conforme, 4 réserves. PV à signer en fin de fusion |
-| `07_tableaux_de_bord` | 7 rapports Power BI | À venir |
+| `07_tableaux_de_bord` | 7 rapports Power BI | Conforme, 3 réserves. PV à signer en fin de fusion |
 | `08_back_office` | Back-office Streamlit | À venir |
 | `09_vue_360` | Vues 360 client, produit, fournisseur, transporteur | À venir |
 | `10_automatisation` | SQL Server Agent et contrôles de nuit | À venir |
