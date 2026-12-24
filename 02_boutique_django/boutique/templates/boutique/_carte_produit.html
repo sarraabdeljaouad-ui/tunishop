@@ -1,4 +1,4 @@
-{% load boutique_extras %}<article class="carte">
+{% load boutique_extras %}<article class="carte geste">
   <a href="{% url 'boutique:produit' c.id %}" class="carte__visuel" style="background:{{ c.fond }};color:{{ c.encre }}">
     {% if c.badge %}<span class="badge">{{ c.badge }}</span>{% endif %}
     {% if c.en_promo %}<span class="badge badge--promo">-{{ c.remise_pct }} %</span>{% endif %}

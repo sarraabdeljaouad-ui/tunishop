@@ -10,7 +10,7 @@ La boutique en ligne de TuniShop et sa base vivante, `TuniShop_OLTP`. Une comman
 | `referentiel/` | Gouvernorats, entrepôts, transporteurs, fournisseurs, calendrier commercial |
 | `catalogue/`, `clients/`, `commandes/`, `logistique/`, `sav/`, `stocks/`, `achats/`, `marketing/` | Un domaine métier par application : tables, import et opérations |
 | `evenements/` | Journal du parcours : pages vues, recherches, paniers, commandes |
-| `boutique/` | Pages du site : catalogue, recherche, panier, paiement simulé, espace client |
+| `boutique/` | Pages du site : catalogue, recherche, panier, paiement simulé, espace client. Les animations sont à part, dans `animations.css` |
 | `backoffice/` | Journal des actions, 7 rôles, opérations appelées par le back-office Streamlit |
 | `simulation/` | Moteur de l'activité 2026 (voir [03_simulation](../03_simulation)) |
 | `controles/` | Contrôles SQL de l'import et du parcours d'achat |
@@ -71,4 +71,4 @@ Les recommandations et le niveau de fidélité viennent de [07_analyses_ml](../0
 python manage.py test --settings=tunishop.settings_test
 ```
 
-235 tests, sur SQLite en mémoire : ni SQL Server ni `.env` ne sont nécessaires.
+239 tests, sur SQLite en mémoire : ni SQL Server ni `.env` ne sont nécessaires.

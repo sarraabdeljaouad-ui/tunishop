@@ -48,7 +48,7 @@
     <div class="encadre suivi__colis">
       <h2>Contenu du colis</h2>
       {% for x in lignes %}{% with l=x.l %}
-        <div class="suivi__ligne">
+        <div class="suivi__ligne geste">
           <a class="suivi__visuel" href="{% url 'boutique:produit' l.produit_id %}" style="background:{{ x.c.fond }};color:{{ x.c.encre }}">{% picto x.c.picto %}</a>
           <div><a href="{% url 'boutique:produit' l.produit_id %}">{{ l.produit.nom_produit }}</a>{% if l.taille %} · {{ l.taille }}{% endif %}<br><small class="muet">Qté {{ l.quantite }}</small>
             {% for r in x.retours %}<br><small class="retour retour--{{ r.statut }}">Retour de {{ r.quantite }} · {{ r.get_motif_display|lower }} ·

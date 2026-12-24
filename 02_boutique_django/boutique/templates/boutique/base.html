@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titre %}TuniShop{% endblock %} · TuniShop</title>
   <link rel="stylesheet" href="{% static_versionne 'boutique/css/tunishop.css' %}">
+  <link rel="stylesheet" href="{% static_versionne 'boutique/css/animations.css' %}">
 </head>
 <body>
   <div class="bandeau">
@@ -35,8 +36,8 @@
     </nav>
   </header>
 
-  <main class="conteneur contenu">
-    {% for m in messages %}<p class="message message--{{ m.tags }}">{{ m }}</p>{% endfor %}
+  <main class="conteneur contenu{% block page %}{% endblock %}">
+    {% for m in messages %}<p class="message message--{{ m.tags }}{% if "ajouté au panier" in m.message or "remis dans ton panier" in m.message %} message--panier{% elif "Ajouté à tes favoris" in m.message %} message--favori{% endif %}">{{ m }}</p>{% endfor %}
     {% block contenu %}{% endblock %}
   </main>
 

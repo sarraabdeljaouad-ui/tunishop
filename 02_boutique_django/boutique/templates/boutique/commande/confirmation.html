@@ -4,7 +4,7 @@
 {% block contenu %}
 {% include "boutique/commande/_etapes.html" with etape=4 %}
 <section class="confirmation">
-  <div class="confirmation__coche">✓</div>
+  <div class="confirmation__coche"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M7 17l6 6 12-14" pathLength="1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
   <h1>Merci {{ commande.client.prenom }}, ta commande est confirmée.</h1>
   <p class="muet">Commande <strong>{{ commande.commande_id }}</strong> du {{ commande.date_commande|date:"d/m/Y à H:i" }}.</p>
 

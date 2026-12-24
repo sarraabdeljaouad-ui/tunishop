@@ -1,6 +1,7 @@
 {% extends "boutique/base.html" %}
 {% load boutique_extras %}
 {% block titre %}Accueil{% endblock %}
+{% block page %} accueil{% endblock %}
 {% block contenu %}
 <section class="une">
   <div class="vitrine">
@@ -13,7 +14,7 @@
     </div>
   </div>
   {% if vedette %}
-  <a class="une__vedette" href="{% url 'boutique:produit' vedette.id %}">
+  <a class="une__vedette geste" href="{% url 'boutique:produit' vedette.id %}">
     <span class="une__visuel" style="background:{{ vedette.fond }};color:{{ vedette.encre }}">{% picto vedette.picto %}</span>
     <span class="une__legende">{{ vedette.nom }} · {{ vedette.prix|dt }}</span>
   </a>
@@ -31,7 +32,7 @@
   <h2>Explorer par catégorie</h2>
   <div class="grille-rayons">
     {% for r in rayons %}
-      <a class="tuile-rayon" href="{% url 'boutique:rayon' r.slug %}">
+      <a class="tuile-rayon geste" href="{% url 'boutique:rayon' r.slug %}">
         <span class="tuile-rayon__visuel" style="background:{{ r.fond }};color:{{ r.encre }}">{% picto r.picto %}</span>
         <span class="tuile-rayon__nom">{{ r.libelle }}</span>
         <span class="tuile-rayon__nb">{{ r.nb_produits }} produits</span>

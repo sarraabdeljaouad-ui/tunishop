@@ -1,0 +1,113 @@
+/* TuniShop · animations de la boutique
+   Style discret : mouvements courts, joués une fois, sans boucle.
+   - rien ne se décale dans la page : seuls la position visuelle, l'opacité et des tracés sont animés ;
+   - rien ne bouge si l'appareil demande de réduire les animations ;
+   - sans cette feuille, ou dans un navigateur ancien, la boutique reste complète et lisible. */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* ---------- Accueil : la une ---------- */
+  .vitrine > * { animation: monter .5s cubic-bezier(.2, .7, .3, 1) backwards; }
+  .vitrine > :nth-child(2) { animation-delay: .07s; }
+  .vitrine > :nth-child(3) { animation-delay: .14s; }
+  .vitrine > :nth-child(4) { animation-delay: .21s; }
+  .une__visuel .picto, .fiche__visuel .picto { animation: poser .6s .15s cubic-bezier(.2, .8, .3, 1) backwards; }
+
+  /* ---------- Blocs qui apparaissent en descendant ---------- */
+  @supports (animation-timeline: view()) {
+    .tuile-rayon, .accueil .carte, .atouts > div {
+      animation: monter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+
+  /* ---------- Panier et favoris ---------- */
+  .message { animation: descendre .3s ease-out backwards; }
+  body:has(.message--panier) .pastille { animation: sauter .5s .15s ease-out; }
+  body:has(.message--favori) .coeur--actif svg { animation: sauter .5s .15s ease-out; }
+  .jauge__barre span, .progression span { transform-origin: 0 50%; animation: remplir .5s ease-out backwards; }
+
+  /* ---------- Étapes de la commande : la coche, puis l'étape en cours ---------- */
+  .etapes li.fait:has(+ .actif)::before { animation: apparaitre .3s ease-out backwards; }
+  .etapes li.actif::before { animation: apparaitre .3s .15s ease-out backwards; }
+  #alerte-retard:not([hidden]) { animation: descendre .25s ease-out; }
+
+  /* ---------- Confirmation : le rond, la coche tracée, puis le texte ---------- */
+  .confirmation__coche { animation: apparaitre .35s ease-out backwards; }
+  .confirmation__coche path { stroke-dasharray: 1; animation: tracer .35s .3s ease-out backwards; }
+  .confirmation > :not(.confirmation__coche) { animation: monter .45s .2s cubic-bezier(.2, .7, .3, 1) backwards; }
+  .confirmation > .confirmation__bloc { animation-delay: .3s; }
+
+  /* ---------- Suivi du colis : le trajet avance d'étape en étape ---------- */
+  .suivi__etape:nth-child(1) { --t: 0s; }
+  .suivi__etape:nth-child(2) { --t: .2s; }
+  .suivi__etape:nth-child(3) { --t: .4s; }
+  .suivi__etape:nth-child(4) { --t: .6s; }
+  .suivi__etape:nth-child(5) { --t: .8s; }
+  .suivi__etape--fait::before { background: linear-gradient(var(--vert), var(--vert)) 0 0 / 100% 100% no-repeat var(--trait);
+    animation: avancer .2s var(--t) linear backwards; }
+  .suivi__etape--fait .suivi__point, .suivi__etape--actuel .suivi__point { animation: apparaitre .3s var(--t) ease-out backwards; }
+
+  /* ---------- Boutons ---------- */
+  .bouton { transition: transform .15s ease-out, box-shadow .15s ease-out; }
+  .bouton:not([disabled]):active { transform: scale(.97); }
+
+  /* ---------- Survol à la souris, ou focus au clavier ---------- */
+  .carte__visuel, .une__visuel, .tuile-rayon__visuel { transition: transform .2s ease-out, box-shadow .2s ease-out; }
+  .carte:focus-within .carte__visuel:focus-visible, .une__vedette:focus-visible .une__visuel, .tuile-rayon:focus-visible .tuile-rayon__visuel {
+    transform: translateY(-3px); box-shadow: 0 8px 20px rgba(20, 33, 61, .12); }
+
+  @media (hover: hover) {
+    .bouton:not([disabled]):hover { box-shadow: 0 4px 12px rgba(20, 33, 61, .18); }
+    .carte:hover .carte__visuel, .une__vedette:hover .une__visuel, .tuile-rayon:hover .tuile-rayon__visuel {
+      transform: translateY(-3px); box-shadow: 0 8px 20px rgba(20, 33, 61, .12); }
+
+    /* Chaque pictogramme a son geste, joué une fois. « .geste » regroupe les zones qui le déclenchent. */
+    .geste:hover .picto .p-corps { animation-duration: .6s; animation-timing-function: ease-in-out; }
+    .geste:hover .picto [class^="p-"] { transform-box: fill-box; transform-origin: center; }
+
+    .geste:hover .picto--ballon .p-corps { animation-name: rebondir; }
+    .geste:hover .picto--ballon .p-ombre { animation: retrecir .6s ease-in-out; }
+    .geste:hover .picto--chaussure .p-corps { animation-name: marcher; }
+    .geste:hover .picto--jouet .p-corps { animation-name: rouler; }
+    .geste:hover .picto--coussin .p-corps { animation-name: presser; }
+    .geste:hover .picto--vetement .p-corps { animation-name: balancer; transform-origin: 50% 0; }
+    .geste:hover .picto--bouteille .p-corps, .geste:hover .picto--livre .p-corps { animation-name: balancer; transform-origin: 50% 100%; }
+    .geste:hover .picto--smartphone .p-corps, .geste:hover .picto--blender .p-corps { animation-name: vibrer; animation-duration: .45s; }
+    .geste:hover .picto--chargeur .p-corps { animation-name: brancher; }
+    .geste:hover .picto--flacon .p-a { animation: appuyer .5s ease-in-out; }
+    .geste:hover .picto--enceinte .p-a { animation: battre .6s ease-in-out; }
+    .geste:hover .picto--refrigerateur .p-a { animation: tirer .5s ease-in-out; }
+    .geste:hover .picto--ordinateur .p-a, .geste:hover .picto--television .p-a { animation: allumer .6s ease-out; }
+    .geste:hover .picto--tasse .p-a { animation: vapeur .9s ease-in-out; }
+    .geste:hover .picto--blender .p-a, .geste:hover .picto--blender .p-b,
+    .geste:hover .picto--radiateur [class^="p-"]:where(:not(.p-corps, .p-ombre)), .geste:hover .picto--livre [class^="p-"]:where(:not(.p-corps, .p-ombre)) {
+      animation: allumer .45s ease-out backwards; }
+    .geste:hover .picto .p-b { animation-delay: .08s; }
+    .geste:hover .picto .p-c { animation-delay: .16s; }
+    .geste:hover .picto .p-d { animation-delay: .24s; }
+  }
+}
+
+@keyframes monter { from { opacity: 0; transform: translateY(14px); } }
+@keyframes descendre { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes apparaitre { from { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.08); } }
+@keyframes sauter { 0%, 100% { transform: none; } 35% { transform: scale(1.35); } 70% { transform: scale(.93); } }
+@keyframes remplir { from { transform: scaleX(0); } }
+@keyframes tracer { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes avancer { from { background-size: 0 100%; } }
+@keyframes poser { from { opacity: 0; transform: translateY(-9px); } }
+@keyframes rebondir { 0%, 100% { transform: none; } 35% { transform: translateY(-6px) rotate(14deg); } 70% { transform: none; } 85% { transform: translateY(-1.5px); } }
+@keyframes retrecir { 0%, 70%, 100% { transform: none; } 35% { transform: scaleX(.7); } }
+@keyframes marcher { 0%, 100% { transform: none; } 30% { transform: translate(2px, -4px) rotate(-7deg); } 65% { transform: translateX(2px); } }
+@keyframes rouler { 0%, 100% { transform: none; } 30% { transform: translateX(-3px); } 70% { transform: translateX(4px); } }
+@keyframes presser { 0%, 100% { transform: none; } 40% { transform: scale(1.06, .9); } 70% { transform: scale(.98, 1.03); } }
+@keyframes balancer { 0%, 100% { transform: none; } 30% { transform: rotate(-5deg); } 65% { transform: rotate(4deg); } }
+@keyframes vibrer { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-1.2px) rotate(-1.5deg); } 40%, 80% { transform: translateX(1.2px) rotate(1.5deg); } }
+@keyframes brancher { 0%, 100% { transform: none; } 45%, 60% { transform: translateY(-3px); } }
+@keyframes appuyer { 0%, 100% { transform: none; } 45% { transform: translateY(2px); } }
+@keyframes battre { 0%, 50%, 100% { transform: none; } 25%, 75% { transform: scale(1.12); } }
+@keyframes tirer { 0%, 100% { transform: none; } 45% { transform: translateX(1.5px); } }
+@keyframes allumer { from { opacity: .25; } }
+@keyframes vapeur { 0% { opacity: 0; transform: translateY(4px); } 50% { opacity: .7; } 100% { opacity: .45; transform: none; } }

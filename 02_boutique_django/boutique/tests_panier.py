@@ -66,6 +66,16 @@ class PanierTests(TestCase):
         self.assertContains(r, "La livraison t'est offerte")
         self.assertEqual(Evenement.objects.filter(type_evenement="ajout_panier").count(), 2)
 
+    def test_messages_reperes_par_les_animations(self):
+        r = self.client.post(reverse("boutique:panier_ajouter", args=["PRD0001"]), {"quantite": 1}, follow=True)
+        self.assertContains(r, "message--success message--panier")              # le compteur du panier rebondit
+        self.client.force_login(self.cliente.compte)
+        r = self.client.post(reverse("boutique:favori_basculer", args=["PRD0002"]), follow=True)
+        self.assertContains(r, "message--success message--favori")
+        r = self.client.post(reverse("boutique:favori_basculer", args=["PRD0002"]), follow=True)
+        self.assertNotContains(r, "message--favori")                            # rien au retrait
+        self.assertNotContains(r, "message--panier")
+
     def test_frais_de_livraison_sous_150(self):
         self.ajouter("PRD0002")
         d = self.client.get(reverse("boutique:panier")).context["d"]

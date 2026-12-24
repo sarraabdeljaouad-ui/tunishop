@@ -30,7 +30,7 @@
     </div>
 
     {% for x in d.lignes %}
-      <article class="ligne-panier">
+      <article class="ligne-panier geste">
         <a href="{% url 'boutique:produit' x.c.id %}" class="ligne-panier__visuel" style="background:{{ x.c.fond }};color:{{ x.c.encre }}">{% picto x.c.picto %}</a>
         <div class="ligne-panier__infos">
           <p class="carte__meta">{{ x.c.marque }} · {{ x.c.sous_categorie }}</p>
