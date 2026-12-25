@@ -71,4 +71,4 @@ Les recommandations et le niveau de fidélité viennent de [07_analyses_ml](../0
 python manage.py test --settings=tunishop.settings_test
 ```
 
-239 tests, sur SQLite en mémoire : ni SQL Server ni `.env` ne sont nécessaires.
+248 tests, sur SQLite en mémoire : ni SQL Server ni `.env` ne sont nécessaires.

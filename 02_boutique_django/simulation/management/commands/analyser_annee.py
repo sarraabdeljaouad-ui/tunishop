@@ -2,19 +2,19 @@
 L'analyse de l'année simulée, en deux parties.
 
 Partie 1, le contrôle de passage : chaque répartition de 2026
-à moins de 3 points de 2025, et le volume entre 38 000 et 42 000 commandes.
+à moins de 3 points de 2025, et le volume à 5 % près de la cible de l'année.
 Partie 2, l'analyse descriptive : ce que les données racontent, mois par mois et jour par jour.
 
-Les deux années sont comparées sur la même fenêtre : du 1er janvier au 10 décembre.
+Les deux années sont comparées sur la même fenêtre : du 1er janvier au 31 décembre.
 Les statuts finaux, les retours et les avis ne sont comparés que sur les commandes passées
-avant le 10 novembre : une commande du 5 décembre n'a pas encore eu le temps d'être livrée,
+jusqu'au 30 novembre : une commande de fin décembre n'a pas encore eu le temps d'être livrée,
 retournée ou notée.
 
 Lecture seule. Écrit des fichiers CSV (séparateur « ; », virgule décimale, pour Excel)
 et un résumé texte dans le dossier choisi.
 
     python manage.py analyser_annee
-    python manage.py analyser_annee --dossier ..\\sorties\\analyse_2026
+    python manage.py analyser_annee --dossier ..\\03_simulation\\analyse_2026
 """
 import csv
 from collections import Counter, defaultdict
@@ -31,14 +31,15 @@ from commandes.models import Commande, LigneCommande, Paiement
 from logistique.models import Livraison
 from marketing.models import DepenseMarketing
 from sav.models import Avis, Remboursement
+from simulation import calendrier as K
 from simulation.models import Jour
 from stocks.models import InventaireMensuel
 
 ANNEES = (2025, 2026)
-JOUR_FIN, MOIS_FIN = 10, 12                 # fenêtre du 01/01 au 10/12
-MATURITE = (11, 10)                          # statuts, retours, avis : commandes jusqu'au 10/11
+JOUR_FIN, MOIS_FIN = K.FIN.day, K.FIN.month # fenêtre du 01/01 au 31/12
+MATURITE = (11, 30)                          # statuts, retours, avis : commandes jusqu'au 30/11
 SEUIL_POINTS = 3.0
-CIBLE_VOLUME, TOLERANCE_VOLUME = 40_000, 0.05
+CIBLE_VOLUME, TOLERANCE_VOLUME = K.TOTAL_CIBLE, 0.05
 MODES_EN_LIGNE = {"carte_bancaire", "carte_prepayee", "portefeuille_mobile"}
 JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
@@ -64,7 +65,7 @@ class Command(BaseCommand):
     help = "Analyse de l'année simulée : contrôle de passage et analyse descriptive, 2026 contre 2025."
 
     def add_arguments(self, parser):
-        parser.add_argument("--dossier", default=str(Path("..") / "09_Recette" / "3-Simulation" / "Analyse_2026"))
+        parser.add_argument("--dossier", default=str(Path("..") / "03_simulation" / "analyse_2026"))
 
     # ------------------------------------------------------------------ lecture
     def charger(self, annee):
@@ -105,7 +106,7 @@ class Command(BaseCommand):
         for nom, cle in [("Mode de paiement", "mode"), ("Canal", "canal"), ("Appareil", "appareil"),
                          ("Type de client", "type_client"), ("Gouvernorat de livraison", "gouvernorat")]:
             self.repartition(nom, {a: Counter(c[cle] for c in cmd[a]) for a in ANNEES}, sortie, verdicts)
-        self.repartition("Statut final (commandes jusqu'au 10/11)",
+        self.repartition("Statut final (commandes jusqu'au 30/11)",
                          {a: Counter(c["statut"] for c in mature[a]) for a in ANNEES}, sortie, verdicts)
         self.repartition("Heure de commande", {a: Counter(f"{c['date'].hour:02d} h" for c in cmd[a]) for a in ANNEES},
                          sortie, verdicts)
@@ -280,7 +281,7 @@ class Command(BaseCommand):
                                nombre(s / nn if nn else None, 2)])
         self.ecrire(dossier / "2_rayons.csv",
                     ["annee", "rayon", "ca_ttc", "articles", "pct_lignes_en_promo",
-                     "pct_lignes_retournees_jusqu_au_10_11", "note_moyenne"], rayons)
+                     "pct_lignes_retournees_jusqu_au_30_11", "note_moyenne"], rayons)
 
         # marketing : par canal
         canaux = []
@@ -315,7 +316,7 @@ class Command(BaseCommand):
         self.partie2(cmd, dossier)
 
         resume = [f"Analyse de l'année simulée · {datetime.now():%d/%m/%Y %H:%M}",
-                  f"Fenêtre : 01/01 au {JOUR_FIN:02d}/{MOIS_FIN:02d} ; statuts, retours et avis : commandes jusqu'au 10/11.",
+                  f"Fenêtre : 01/01 au {JOUR_FIN:02d}/{MOIS_FIN:02d} ; statuts, retours et avis : commandes jusqu'au 30/11.",
                   "",
                   f"Volume 2026 : {n26} commandes (cible {CIBLE_VOLUME}, ± 5 %) : {'OK' if volume_ok else 'ÉCART'}",
                   f"2025 sur la même fenêtre : {len(cmd[2025])} commandes",

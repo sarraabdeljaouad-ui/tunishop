@@ -59,12 +59,20 @@ def verifier_periode(du, au, aujourd_hui=None):
         raise SimulationRefusee("Le premier jour doit précéder le dernier.")
     if au > aujourd_hui:
         raise SimulationRefusee("Aucune date simulée ne peut dépasser aujourd'hui.")
+    if au > K.FIN_PREMIERE_PARTIE and aujourd_hui < K.OUVERTURE:
+        raise SimulationRefusee(f"Les jours après le {K.FIN_PREMIERE_PARTIE:%d/%m/%Y} se simulent à partir du "
+                                f"{K.OUVERTURE:%d/%m/%Y}, une fois l'année terminée.")
 
 
 def dernier_jour_simule():
     """Le dernier jour écrit par une exécution non annulée (terminée, ou interrompue en cours de route)."""
     return (Jour.objects.exclude(execution__statut="annulee")
             .order_by("-jour").values_list("jour", flat=True).first())
+
+
+def premier_jour_a_simuler():
+    dernier = dernier_jour_simule()
+    return dernier + timedelta(days=1) if dernier else K.DEBUT
 
 
 def verifier_suite(du):
@@ -74,7 +82,9 @@ def verifier_suite(du):
     garde ses journées terminées : on relance au jour suivant.
     """
     dernier = dernier_jour_simule()
-    attendu = dernier + timedelta(days=1) if dernier else K.DEBUT
+    attendu = premier_jour_a_simuler()
+    if attendu > K.FIN:
+        raise SimulationRefusee(f"L'année est déjà simulée jusqu'au {dernier:%d/%m/%Y}.")
     if du != attendu:
         deja = f"La simulation va déjà jusqu'au {dernier:%d/%m/%Y}. " if dernier else "Rien n'est encore simulé. "
         raise SimulationRefusee(deja + f"Reprends au {attendu:%d/%m/%Y} : --du {attendu.isoformat()}")

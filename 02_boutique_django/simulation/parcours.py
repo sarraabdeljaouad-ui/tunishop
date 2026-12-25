@@ -58,7 +58,7 @@ ABANDON_ETAPES = [("panier", 0.60), ("debut_commande", 0.25), ("paiement", 0.15)
 CODES_ERREUR = [c for c, _ in Paiement.CODES_ERREUR]
 
 ANNEE_REFERENCE = 2025
-FIN_REFERENCE = date(2025, 12, 11)          # même période que 2026 : du 01/01 au 10/12
+FIN_REFERENCE = date(2025, 12, 11)          # les tirages gardent la référence de la première partie de l'année
 
 
 def _trie(compteur):

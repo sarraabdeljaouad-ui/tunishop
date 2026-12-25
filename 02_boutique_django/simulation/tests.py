@@ -39,12 +39,24 @@ AUJOURDHUI = date(2026, 12, 10)
 
 class CalendrierTests(TestCase):
     def test_total_exact(self):
-        self.assertEqual(sum(K.cibles().values()), 40_000)
+        self.assertEqual(sum(K.cibles().values()), 42_989)
+
+    def test_la_premiere_partie_de_l_annee_garde_ses_cibles(self):
+        # empreinte des 344 cibles simulées avec l'ancienne fin d'année (10/12) et 40 000 commandes
+        import hashlib
+        debut = {d: n for d, n in K.cibles().items() if d <= K.FIN_PREMIERE_PARTIE}
+        self.assertEqual((len(debut), sum(debut.values())), (344, 40_000))
+        empreinte = hashlib.sha256(",".join(str(debut[d]) for d in sorted(debut)).encode()).hexdigest()
+        self.assertEqual(empreinte[:16], "e516e9114b6218cc")
+
+    def test_inscriptions_au_meme_rythme(self):
+        c = K.cibles(K.TOTAL_INSCRIPTIONS)
+        self.assertAlmostEqual(sum(n for d, n in c.items() if d <= K.FIN_PREMIERE_PARTIE), 7_275, delta=1)
 
     def test_periode_de_2026(self):
         c = K.cibles()
         self.assertEqual(min(c), date(2026, 1, 1))
-        self.assertEqual(max(c), date(2026, 12, 10))
+        self.assertEqual(max(c), date(2026, 12, 31))
 
     def test_facteurs_de_l_historique(self):
         j = K.jour_calendrier
@@ -98,6 +110,16 @@ class GardeFousTests(TestCase):
     def test_pas_de_date_apres_aujourd_hui(self):
         with self.assertRaises(SimulationRefusee):
             verifier_periode(date(2026, 12, 1), date(2026, 12, 10), aujourd_hui=date(2026, 12, 5))
+
+    def test_la_fin_de_l_annee_attend_le_1er_janvier(self):
+        fin = date(2026, 12, 11), date(2026, 12, 31)
+        for jour in (date(2026, 12, 24), date(2026, 12, 31)):
+            with self.assertRaises(SimulationRefusee):
+                verifier_periode(*fin, aujourd_hui=jour)
+            with self.assertRaises(SimulationRefusee):                       # ni en partie
+                verifier_periode(date(2026, 12, 11), date(2026, 12, 20), aujourd_hui=jour)
+        verifier_periode(*fin, aujourd_hui=date(2027, 1, 1))
+        verifier_periode(date(2026, 12, 1), date(2026, 12, 10), aujourd_hui=AUJOURDHUI)
 
     def test_pas_hors_de_2026(self):
         with self.assertRaises(SimulationRefusee):
