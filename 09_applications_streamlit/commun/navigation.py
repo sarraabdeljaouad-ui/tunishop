@@ -24,6 +24,7 @@ class Ecran:
 
 BACK_OFFICE: list[Ecran] = [
     Ecran("dashboard", "Dashboard", "Pilotage", ":material/dashboard:"),
+    Ecran("requeteur", "Requêteur", "Pilotage", ":material/filter_alt:", periode=False),
     Ecran("commandes", "Commandes", "Ventes", ":material/shopping_bag:"),
     Ecran("clients", "Clients", "Ventes", ":material/group:"),
     Ecran("marketing", "Marketing", "Ventes", ":material/campaign:"),

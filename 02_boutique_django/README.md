@@ -11,7 +11,7 @@ La boutique en ligne de TuniShop et sa base vivante, `TuniShop_OLTP`. Une comman
 | `catalogue/`, `clients/`, `commandes/`, `logistique/`, `sav/`, `stocks/`, `achats/`, `marketing/` | Un domaine métier par application : tables, import et opérations |
 | `evenements/` | Journal du parcours : pages vues, recherches, paniers, commandes |
 | `boutique/` | Pages du site : catalogue, recherche, panier, paiement simulé, espace client. Les animations sont à part, dans `animations.css` |
-| `backoffice/` | Journal des actions, 7 rôles, opérations appelées par le back-office Streamlit |
+| `backoffice/` | Journal des actions, 8 rôles, opérations appelées par le back-office Streamlit |
 | `simulation/` | Moteur de l'activité 2026 (voir [03_simulation](../03_simulation)) |
 | `controles/` | Contrôles SQL de l'import et du parcours d'achat |
 

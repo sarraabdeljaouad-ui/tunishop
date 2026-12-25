@@ -22,6 +22,7 @@ import time
 from pathlib import Path
 
 os.environ.setdefault("STREAMLIT_LOGGER_LEVEL", "error")      # sans les avertissements du mode sans navigateur
+os.environ["TUNISHOP_SANS_JOURNAL"] = "1"                     # le requêteur n'écrit pas dans son journal
 
 import pandas as pd  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402

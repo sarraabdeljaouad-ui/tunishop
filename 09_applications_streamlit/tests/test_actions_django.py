@@ -72,7 +72,7 @@ def test_lot2_refus_propre_sur_base_vide(django_sqlite):
     statut, message = a.expedier("CMD9999999")                 # droit logistique absent : refus avant tout
     assert statut == "refusee" and "agir_logistique" in message
     ref = a.referentiel()
-    assert {"transporteurs", "entrepots", "motifs", "roles"} <= set(ref) and len(ref["roles"]) == 7
+    assert {"transporteurs", "entrepots", "motifs", "roles"} <= set(ref) and len(ref["roles"]) == 8
 
 
 def test_lot2_note_et_invitation(django_sqlite):

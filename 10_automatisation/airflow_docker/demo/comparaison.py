@@ -119,5 +119,34 @@ def comparer(source: SourceSqlServer, cnx, application: dict) -> dict:
     return {"objets": len(application), "cas": nb_cas, "valeurs": valeurs, "ecarts": ecarts, "vides": vides}
 
 
+def requetes_requeteur() -> list[tuple[str, str]]:
+    """Chaque indicateur du requêteur, seul puis par axe, sur les deux premières périodes : (nom, requête T-SQL)."""
+    from commun import requeteur as Q
+    r = []
+    for s in Q.SUJETS.values():
+        for axe in (None, *Q.axes_permis(s.cle, [])):
+            codes = [i.code for i in s.indicateurs if axe is None or axe in Q.axes_permis(s.cle, [i.code])]
+            for n in range(0, len(codes), Q.INDICATEURS_MAX):
+                choix = Q.Choix(s.cle, codes[n:n + Q.INDICATEURS_MAX], [axe] if axe else [])
+                for debut, fin in PERIODES[:2]:
+                    r.append((f"{s.cle}, {axe or 'total'}, {debut.year}", Q.litterale(*Q.construire(choix, debut, fin))))
+    return r
+
+
+def comparer_requeteur(source: SourceSqlServer, cnx) -> list[str]:
+    """Le requêteur doit donner la même réponse sur les deux bases."""
+    from commun import traduction
+    ecarts, valeurs, requetes = [], 0, requetes_requeteur()
+    for nom, requete in requetes:
+        colonnes, lignes = source.resultat(requete.replace("FROM requeteur.", "FROM TuniShop_DWH.requeteur."))
+        cur = cnx.execute(traduction.traduire(requete))
+        valeurs += len(lignes) * len(colonnes)
+        if e := ecart(colonnes, lignes, [c.name for c in cur.description], cur.fetchall()):
+            ecarts.append(f"requêteur, {nom} : {e}")
+            log.error("ÉCART  %s", ecarts[-1])
+    log.info("Requêteur : %d requêtes, %d valeurs comparées, %d écart(s).", len(requetes), valeurs, len(ecarts))
+    return ecarts
+
+
 OBJETS_360 = ("v_index_recherche", "v_client_kpi", "v_client_annee", "v_client_habitudes", "v_client_remboursements",
               "v_fournisseur_annee")

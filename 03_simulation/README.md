@@ -43,6 +43,7 @@ Depuis `02_boutique_django`. La variable `TUNISHOP_BASE` choisit la base, et son
 4. Simuler sur `TuniShop_OLTP`, en dehors du passage de nuit.
 5. Comparer les deux : `03_simulation/comparer_essai.sql`. Puis supprimer la copie avec `@supprimer_essai = 1` dans le script 91.
 6. Lancer la chaîne de nuit, puis recalculer les analyses.
+7. Remettre la base des actions à niveau, sinon le back-office agit sur une boutique arrêtée au 10/12 alors que ses écrans montrent décembre complet : sauvegarder `TuniShop_OLTP_TEST` à la main (`BACKUP DATABASE`, le script 90 ne la prend pas), rejouer le script 90 pour avoir la boutique complète, puis script 91 avec `@base_test = 1`. Cela efface les actions, le journal et les comptes de recette de `TuniShop_OLTP_TEST` : garder les captures avant. Ensuite, `manage.py creer_roles`, les comptes de recette, et `01_droits_airflow.sql`.
 
 ## Critères de réussite
 

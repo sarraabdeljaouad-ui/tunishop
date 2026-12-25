@@ -26,14 +26,15 @@ log = logging.getLogger("copie_demo")
 DEPOT = Path(os.environ.get("TUNISHOP_DEPOT", Path(__file__).resolve().parents[3]))
 GROUPES = ("entrepot", "analyses", "suivi")
 SCHEMAS = ("dw", "resultats", "audit", "dbo", "sys")                    # tables copiées
-SCHEMAS_VUES = ("bi", "courant", "app")
+SCHEMAS_VUES = ("bi", "courant", "app", "requeteur")
 TRI = '"fr-x-icu"'                                                       # ordre alphabétique français, comme la source
 CHEMIN = re.compile(r"[A-Za-z]:\\(?:[^\"'\n]*\\)?")
 VUES = (("bi", "05_entrepot_dwh/sql/01_creer_entrepot.sql", None),
         ("audit", "04_staging/sql/02_creer_audit.sql", ("v_supervision_lots",)),
         ("courant", "07_analyses_ml/sql/02_vues_courant.sql", None),
         ("app", "09_applications_streamlit/sql/01_vues_entrepot.sql", None),
-        ("app", "09_applications_streamlit/sql/02_vues_360.sql", None))
+        ("app", "09_applications_streamlit/sql/02_vues_360.sql", None),
+        ("requeteur", "09_applications_streamlit/sql/03_vues_requeteur.sql", None))
 INDEX = ("client_sk", "produit_sk", "commande_id", "client_id", "date_commande_sk", "date_sk", "livraison_id")
 
 
@@ -267,6 +268,7 @@ def publier(source: SourceSqlServer, cnx: psycopg.Connection) -> dict:
         cnx.execute("ANALYZE")
         application = _installer_objets(cnx)
         bilan = comparaison.comparer(source, cnx, application)
+        bilan["ecarts"] += comparaison.comparer_requeteur(source, cnx)
         if bilan["ecarts"]:
             raise CopieRefusee(f"{len(bilan['ecarts'])} objet(s) différent(s) de SQL Server. La démo garde sa version d'avant.")
         cnx.execute("CREATE SCHEMA IF NOT EXISTS demo")

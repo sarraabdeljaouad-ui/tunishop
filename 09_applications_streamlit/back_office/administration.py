@@ -35,7 +35,7 @@ LIBELLES_ACTIONS = {
 ROLES = [("Direction", "Tous les écrans, en lecture"), ("Ventes et marketing", "Commandes, Clients, Marketing"),
          ("Catalogue et stocks", "Produits, Stocks"), ("Achats", "Fournisseurs, Achats"),
          ("Logistique", "Livraisons, Commandes"), ("Finance", "Finance, Commandes (lecture)"),
-         ("Administrateur", "Administration")]
+         ("Analyste", "Requêteur, tous les écrans en lecture"), ("Administrateur", "Administration")]
 
 
 def lire(fonction, *args):

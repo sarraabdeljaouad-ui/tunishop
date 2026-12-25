@@ -27,6 +27,7 @@ IF USER_ID(N'airflow_tunishop') IS NULL CREATE USER airflow_tunishop FOR LOGIN a
 GRANT SELECT ON SCHEMA::dw  TO airflow_tunishop;
 GRANT SELECT ON SCHEMA::bi  TO airflow_tunishop;
 GRANT SELECT ON SCHEMA::app TO airflow_tunishop;
+GRANT SELECT ON SCHEMA::requeteur TO airflow_tunishop;
 GO
 USE TuniShop_ANALYTICS;
 IF USER_ID(N'airflow_tunishop') IS NULL CREATE USER airflow_tunishop FOR LOGIN airflow_tunishop;

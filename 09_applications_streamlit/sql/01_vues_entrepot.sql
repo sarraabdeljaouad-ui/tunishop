@@ -894,17 +894,23 @@ SELECT l.livraison_id, l.commande_id, cl.client_id, cl.nom_complet AS nom_client
  WHERE l.statut_livraison IN ('en_transit', 'en_preparation');
 GO
 
-/* Passage du CA reconnu au CA net, par date de commande. */
+/* Passage du CA reconnu au CA net, par date de commande. Les gestes commerciaux ne sont pas déduits (DEC-02). */
 CREATE OR ALTER FUNCTION app.fn_finance_kpi (@debut DATE, @fin DATE)
 RETURNS TABLE
 AS RETURN
 SELECT c.commandes_reconnues, c.ca_reconnu_ttc, c.rembourse_ttc, c.sous_total_ttc, c.remise_coupon_ttc,
        c.frais_livraison_ttc, v.lignes_ttc, v.ca_ht, v.marge_ht, h.achats_ht
   FROM (SELECT COUNT(*) AS commandes_reconnues, SUM(f.montant_total_ttc) AS ca_reconnu_ttc,
-               SUM(f.montant_rembourse_ttc) AS rembourse_ttc, SUM(f.sous_total_ttc) AS sous_total_ttc,
+               SUM(f.montant_rembourse_ttc - COALESCE(gc.gestes_ttc, 0)) AS rembourse_ttc, SUM(f.sous_total_ttc) AS sous_total_ttc,
                SUM(f.remise_coupon_ttc) AS remise_coupon_ttc, SUM(f.frais_livraison_ttc) AS frais_livraison_ttc
           FROM bi.v_fact_commandes AS f
           JOIN bi.v_dim_date AS d ON d.date_sk = f.date_commande_sk
+          LEFT JOIN (SELECT x.commande_id, SUM(x.montant_rembourse_ttc) AS gestes_ttc
+               FROM bi.v_fact_remboursements AS x
+               JOIN bi.v_dim_motif_retour AS t ON t.motif_retour_sk = x.motif_retour_sk
+              WHERE x.statut = 'rembourse' AND t.type_remboursement = 'geste_commercial'
+              GROUP BY x.commande_id) AS gc
+                 ON gc.commande_id = f.commande_id
          WHERE d.[date] BETWEEN @debut AND @fin AND f.est_ca_reconnu = 1) AS c
  CROSS JOIN (SELECT SUM(fv.montant_ttc) AS lignes_ttc, SUM(fv.montant_ht) AS ca_ht, SUM(fv.marge_brute_ht) AS marge_ht
                FROM bi.v_fact_ventes AS fv
@@ -916,13 +922,19 @@ SELECT c.commandes_reconnues, c.ca_reconnu_ttc, c.rembourse_ttc, c.sous_total_tt
               WHERE d.[date] BETWEEN @debut AND @fin) AS h;
 GO
 
-/* CA reconnu et remboursements par mois. */
+/* CA reconnu et retours remboursés par mois, sans les gestes commerciaux. */
 CREATE OR ALTER FUNCTION app.fn_finance_mensuel (@debut DATE, @fin DATE)
 RETURNS TABLE
 AS RETURN
-SELECT d.annee, d.mois, SUM(f.montant_total_ttc) AS ca_reconnu_ttc, SUM(f.montant_rembourse_ttc) AS rembourse_ttc
+SELECT d.annee, d.mois, SUM(f.montant_total_ttc) AS ca_reconnu_ttc, SUM(f.montant_rembourse_ttc - COALESCE(gc.gestes_ttc, 0)) AS rembourse_ttc
   FROM bi.v_fact_commandes AS f
   JOIN bi.v_dim_date AS d ON d.date_sk = f.date_commande_sk
+  LEFT JOIN (SELECT x.commande_id, SUM(x.montant_rembourse_ttc) AS gestes_ttc
+               FROM bi.v_fact_remboursements AS x
+               JOIN bi.v_dim_motif_retour AS t ON t.motif_retour_sk = x.motif_retour_sk
+              WHERE x.statut = 'rembourse' AND t.type_remboursement = 'geste_commercial'
+              GROUP BY x.commande_id) AS gc
+         ON gc.commande_id = f.commande_id
  WHERE d.[date] BETWEEN @debut AND @fin AND f.est_ca_reconnu = 1
  GROUP BY d.annee, d.mois;
 GO

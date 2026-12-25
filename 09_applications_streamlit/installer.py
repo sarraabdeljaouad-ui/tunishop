@@ -1,4 +1,4 @@
-"""Installe les vues lues par l'application, les compare et retire les anciennes.
+"""Installe les vues lues par l'application et par le requêteur, les compare et retire les anciennes.
 
     python installer.py deployer   [--suffixe _TEST]    crée les vues et fonctions du schéma app
     python installer.py controler  [--suffixe _TEST]    lit chaque objet, et rapproche les totaux de l'entrepôt
@@ -6,9 +6,10 @@
     python installer.py supprimer   --suffixe _TEST     supprime le schéma d'essai
     python installer.py nettoyer   [--reel]             retire les anciens schémas et objets que rien ne lit plus
 
---suffixe _TEST installe tout dans un schéma app_TEST, à côté du schéma app, dans les mêmes bases.
+--suffixe _TEST installe tout dans des schémas app_TEST, requeteur_TEST et suivi_requeteur_TEST, à côté des vrais.
 « nettoyer » montre ce qu'il retirerait. Avec --reel, il exige une sauvegarde de moins de 24 heures.
-Aucune donnée métier n'est modifiée : ce sont des vues et des fonctions de lecture.
+Aucune donnée métier n'est modifiée : ce sont des vues et des fonctions de lecture, et deux tables pour le requêteur
+(requêtes enregistrées et journal, dans TuniShop_ADMIN), créées si elles manquent et jamais vidées.
 """
 from __future__ import annotations
 
@@ -29,6 +30,8 @@ import pipeline_staging as ps  # noqa: E402
 
 log = logging.getLogger("application")
 SCRIPTS = {"TuniShop_DWH": "01_vues_entrepot.sql", "TuniShop_ANALYTICS": "02_vues_360.sql"}
+# requêteur : (base, script, schéma), dans l'ordre. Ses vues lisent app.v_canal : elles viennent après.
+REQUETEUR = (("TuniShop_DWH", "03_vues_requeteur.sql", "requeteur"), ("TuniShop_ADMIN", "04_suivi_requeteur.sql", "suivi_requeteur"))
 ANCIENS_SCHEMAS = ("ana", "pbi", "ctl")                       # résultats d'avant la reprise dans analyse et courant
 # deux vues de TuniShop_ADMIN sur l'ancien journal des analyses, que rien ne lit ; le journal actuel est analyse.journal_*
 VUES_ADMIN = {"TuniShop_ADMIN": {("audit", "v_publication_analytics"), ("audit", "v_execution_analytics")}}
@@ -64,6 +67,25 @@ def adapter(texte: str, suffixe: str) -> str:
     return texte.replace("SCHEMA_ID(N'app')", f"SCHEMA_ID(N'{s}')").replace("CREATE SCHEMA app ", f"CREATE SCHEMA {s} ")
 
 
+def adapter_requeteur(texte: str, suffixe: str) -> str:
+    """Les scripts du requêteur dans leurs schémas d'essai. Ils continuent de lire les vues bi et app."""
+    return re.sub(r"\b(suivi_requeteur|requeteur)\b(?=\.|'\)| AUTHORIZATION)", lambda m: m[1] + suffixe, texte)
+
+
+def vues_requeteur() -> list[str]:
+    return re.findall(r"CREATE OR ALTER VIEW requeteur\.(\w+)", (ICI / "sql" / REQUETEUR[0][1]).read_text(encoding="utf-8-sig"))
+
+
+def jouer(nom: str, texte: str) -> None:
+    sql = ouvrir("master")
+    blocs = [b for b in re.split(r"^\s*GO\s*$", texte, flags=re.M) if b.strip()]
+    for i, bloc in enumerate(blocs, 1):
+        try:
+            sql.cnx.cursor().execute(bloc)
+        except Exception as e:
+            raise SystemExit(f"{nom}, bloc {i} sur {len(blocs)} :\n{bloc.strip()[:300]}\n--> {e}")
+
+
 def ouvrir(base: str):
     return ps.Sql(base=base, autocommit=True)
 
@@ -94,15 +116,22 @@ def requete(sch: str, nom: str, params: list[str]) -> str:
 # --------------------------------------------------------------------------- commandes
 def deployer(a) -> int:
     for base in SCRIPTS:
-        t0, sql = time.time(), ouvrir("master")
-        blocs = [b for b in re.split(r"^\s*GO\s*$", adapter(script(base), a.suffixe), flags=re.M) if b.strip()]
-        for i, bloc in enumerate(blocs, 1):
-            try:
-                sql.cnx.cursor().execute(bloc)
-            except Exception as e:
-                raise SystemExit(f"{SCRIPTS[base]}, bloc {i} sur {len(blocs)} :\n{bloc.strip()[:300]}\n--> {e}")
+        t0 = time.time()
+        jouer(SCRIPTS[base], adapter(script(base), a.suffixe))
         log.info("  %-20s schéma %-9s %2d objets  %.1f s", base, schema(a.suffixe), len(objets(base)), time.time() - t0)
+    for base, fichier, sch in REQUETEUR:
+        t0, texte = time.time(), (ICI / "sql" / fichier).read_text(encoding="utf-8-sig")
+        jouer(fichier, adapter_requeteur(texte, a.suffixe))
+        n = len(re.findall(r"^\s*CREATE (?:OR ALTER VIEW|TABLE)\b", texte, flags=re.M))
+        log.info("  %-20s schéma %-9s %2d objets  %.1f s", base, sch + a.suffixe, n, time.time() - t0)
     return 0
+
+
+# chaque vue du requêteur garde toutes les lignes de son fait
+FAITS_REQUETEUR = {"v_commandes": "v_fact_commandes", "v_ventes": "v_fact_ventes",
+                   "v_livraisons": "v_fact_livraisons WHERE date_expedition_sk > 0", "v_stock": "v_fact_stock_mensuel",
+                   "v_marketing": "v_fact_marketing_quotidien", "v_paiements": "v_fact_paiements WHERE date_paiement_sk > 0",
+                   "v_avis": "v_fact_avis", "v_remboursements": "v_fact_remboursements", "v_achats": "v_fact_achats_fournisseur"}
 
 
 CLIENTS_ANNEE = (" FROM bi.v_fact_commandes f JOIN bi.v_dim_date d ON d.date_sk = f.date_commande_sk "
@@ -148,6 +177,12 @@ def controler(a) -> int:
         ("CA reconnu 2025, Dashboard", dwh, f"SELECT ca_reconnu_ttc FROM {sch}.fn_dashboard_kpi('20250101', '20251231')",
          "SELECT SUM(f.montant_total_ttc) FROM bi.v_fact_commandes f JOIN bi.v_dim_date d ON d.date_sk = f.date_commande_sk "
          "WHERE f.est_ca_reconnu = 1 AND d.annee = 2025"),
+        ("CA net 2025, Finance", dwh, f"SELECT ca_reconnu_ttc - rembourse_ttc FROM {sch}.fn_finance_kpi('20250101', '20251231')",
+         "SELECT SUM(f.montant_total_ttc) - (SELECT SUM(r.montant_rembourse_ttc) FROM bi.v_fact_remboursements r "
+         "JOIN bi.v_dim_motif_retour m ON m.motif_retour_sk = r.motif_retour_sk JOIN bi.v_fact_commandes c ON c.commande_id = r.commande_id "
+         "JOIN bi.v_dim_date x ON x.date_sk = c.date_commande_sk WHERE r.statut = 'rembourse' AND m.type_remboursement = 'retour' "
+         "AND c.est_ca_reconnu = 1 AND x.annee = 2025) FROM bi.v_fact_commandes f JOIN bi.v_dim_date d ON d.date_sk = f.date_commande_sk "
+         "WHERE f.est_ca_reconnu = 1 AND d.annee = 2025"),
         ("Clients actifs 2025, Dashboard", dwh, f"SELECT clients_actifs FROM {sch}.fn_dashboard_kpi('20250101', '20251231')",
          "SELECT COUNT(DISTINCT c.client_id) FROM bi.v_fact_commandes f JOIN bi.v_dim_date d ON d.date_sk = f.date_commande_sk "
          "JOIN bi.v_dim_statut_commande s ON s.statut_commande_sk = f.statut_commande_sk "
@@ -159,6 +194,8 @@ def controler(a) -> int:
         ("Remboursements des fiches", ana, f"SELECT COUNT(*) FROM {sch}.v_client_remboursements",
          "SELECT COUNT(*) FROM bi.v_fact_remboursements"),
     ]
+    paires += [(f"Requêteur, lignes de {v}", dwh, f"SELECT COUNT(*) FROM requeteur{a.suffixe}.{v}", f"SELECT COUNT(*) FROM bi.{f}")
+               for v, f in FAITS_REQUETEUR.items()]
     for libelle, sql, q, attendu in paires:
         x, y = float(sql.scalaire(q) or 0), float(dwh.scalaire(attendu) or 0)
         egal = abs(x - y) < 0.01
@@ -238,7 +275,8 @@ def a_retirer(sql, base: str, suffixe: str = "") -> list[tuple[str, str, str]]:
     lignes = sql.exec("SELECT s.name, o.name, RTRIM(o.type) FROM sys.objects o JOIN sys.schemas s ON s.schema_id = o.schema_id "
                       "WHERE o.type IN ('V', 'U', 'P', 'IF', 'TF', 'FN') ORDER BY s.name, o.name")
     if suffixe:
-        return [(s, n, t) for s, n, t in lignes if s.lower() == schema(suffixe).lower()]
+        essais = {(schema(suffixe)).lower(), *((x + suffixe).lower() for *_, x in REQUETEUR)}
+        return [(s, n, t) for s, n, t in lignes if s.lower() in essais]
     if base in VUES_ADMIN:
         return [(s, n, t) for s, n, t in lignes if (s, n) in VUES_ADMIN[base]]
     gardes = set(objets(base))
@@ -269,11 +307,11 @@ def retirer(sql, liste, schemas):
 def supprimer(a) -> int:
     if not a.suffixe:
         raise SystemExit("supprimer : ajouter --suffixe _TEST. Le schéma app ne se supprime pas ici.")
-    for base in SCRIPTS:
+    for base in (*SCRIPTS, "TuniShop_ADMIN"):
         sql = ouvrir(base)
         liste = a_retirer(sql, base, a.suffixe)
-        retirer(sql, liste, [schema(a.suffixe)])
-        log.info("  %-20s schéma %s supprimé, %d objets", base, schema(a.suffixe), len(liste))
+        retirer(sql, liste, [schema(a.suffixe), *(x + a.suffixe for b, _, x in REQUETEUR if b == base)])
+        log.info("  %-20s schémas %s supprimés, %d objets", base, a.suffixe, len(liste))
     return 0
 
 

@@ -1,5 +1,5 @@
 """
-Crée (ou met à jour) les 7 groupes du back-office et leurs droits. Rejouable.
+Crée (ou met à jour) les 8 groupes du back-office et leurs droits. Rejouable.
 
     python manage.py creer_roles
     python manage.py creer_roles --ajouter <nom_utilisateur> "Administrateur"
@@ -14,7 +14,7 @@ from backoffice.roles import DROIT_LECTURE, ROLES
 
 
 class Command(BaseCommand):
-    help = "Crée les 7 rôles du back-office (groupes Django) et leurs droits."
+    help = "Crée les 8 rôles du back-office (groupes Django) et leurs droits."
 
     def add_arguments(self, parser):
         parser.add_argument("--ajouter", nargs=2, metavar=("UTILISATEUR", "ROLE"),

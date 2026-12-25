@@ -4,6 +4,8 @@
 
    Par défaut, c'est un ESSAI : la dernière sauvegarde est restaurée à côté, dans TuniShop_OLTP_ESSAI, puis vérifiée.
    @supprimer_essai = 1 : supprime la base d'essai, et rien d'autre.
+   @base_test = 1 : REMPLACE TuniShop_OLTP_TEST, la base des actions du back-office, par la sauvegarde. Ses actions, son journal
+   et ses comptes de recette sont perdus. Après : creer_roles, comptes de recette, puis 01_droits_airflow.sql.
 
    Pour une vraie restauration : @reel = 1. TuniShop_OLTP est alors REMPLACÉE par la sauvegarde, et ce qui a été
    saisi depuis est perdu. Avant : arrêter la boutique et « automatiser.py suspendre ». Après, dans cet ordre :
@@ -16,10 +18,10 @@
 USE master;
 GO
 SET NOCOUNT ON;
-DECLARE @reel BIT = 0, @supprimer_essai BIT = 0;
+DECLARE @reel BIT = 0, @supprimer_essai BIT = 0, @base_test BIT = 0;
 
 DECLARE @source SYSNAME = N'TuniShop_OLTP', @essai SYSNAME = N'TuniShop_OLTP_ESSAI';
-DECLARE @cible SYSNAME = CASE WHEN @reel = 1 THEN @source ELSE @essai END;
+DECLARE @cible SYSNAME = CASE WHEN @reel = 1 THEN @source WHEN @base_test = 1 THEN N'TuniShop_OLTP_TEST' ELSE @essai END;
 DECLARE @sql NVARCHAR(MAX);
 
 IF @supprimer_essai = 1
@@ -34,6 +36,9 @@ BEGIN
     END;
     RETURN;
 END;
+
+IF @reel = 1 AND @base_test = 1
+    THROW 50032, N'Choisir @reel ou @base_test, pas les deux.', 1;
 
 -- La dernière sauvegarde complète, telle que SQL Server l'a enregistrée
 DECLARE @id INT, @fichier NVARCHAR(600), @fin DATETIME, @place INT;
@@ -50,7 +55,7 @@ IF @reel = 0
     SELECT @deplacer += N', MOVE N''' + REPLACE(logical_name, N'''', N'''''') + N''' TO N'''
            + CASE WHEN file_type = 'L' THEN CAST(SERVERPROPERTY('InstanceDefaultLogPath') AS NVARCHAR(400))
                   ELSE CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS NVARCHAR(400)) END
-           + @essai + N'_' + CAST(file_number AS NVARCHAR(10)) + CASE WHEN file_type = 'L' THEN N'.ldf''' ELSE N'.mdf''' END
+           + @cible + N'_' + CAST(file_number AS NVARCHAR(10)) + CASE WHEN file_type = 'L' THEN N'.ldf''' ELSE N'.mdf''' END
     FROM msdb.dbo.backupfile WHERE backup_set_id = @id AND is_present = 1;
 
 IF DB_ID(@cible) IS NOT NULL

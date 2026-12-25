@@ -53,6 +53,7 @@ BASES = {
     "ADMIN": "TuniShop_ADMIN",
     "ANALYTICS": "TuniShop_ANALYTICS",
     "MSDB": "msdb",                                        # historique de SQL Server Agent
+    "REQUETEUR": "TuniShop_DWH",                           # vues du requêteur, avec un délai maximum
     "ACTIONS": BASE_ACTIONS,                               # rôles et journal du back-office
 }
 
@@ -67,3 +68,4 @@ JOBS_ATTENDUS = (JOB_NUIT, JOB_ANALYSES)                  # tout autre job TuniS
 
 DUREE_CACHE_S = 3600          # les données changent une fois par nuit
 DELAI_CONNEXION_S = 5
+DELAIS_LECTURE_S = {"REQUETEUR": 30}      # au-delà, SQL Server arrête la requête. Autres bases : sans limite

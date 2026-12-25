@@ -52,6 +52,16 @@ class Controle(unittest.TestCase):
         self.assertFalse(copie._egal(Decimal("10.001"), Decimal("10.002")))
 
 
+class Requeteur(unittest.TestCase):
+    def test_chaque_indicateur_est_compare(self):
+        requetes = K.requetes_requeteur()
+        texte = " ".join(q for _, q in requetes)
+        self.assertEqual(len(set(re.findall(r"AS (kpi_\d+)", texte))), 51)
+        self.assertNotIn("?", texte)
+        self.assertTrue(all("FROM requeteur." in q for _, q in requetes))
+        self.assertIn("requeteur", copie.SCHEMAS_VUES)
+
+
 class Comparaison(unittest.TestCase):
     def test_ordre_des_lignes_sans_effet(self):
         self.assertIsNone(K.ecart(["id", "v"], [("a", Decimal("1.1")), ("b", 2)], ["id", "v"], [("b", 2.0), ("a", 1.1)]))

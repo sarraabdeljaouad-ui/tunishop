@@ -117,3 +117,18 @@ def test_commandes_dangereuses_exigent_un_suffixe():
     for c in ("comparer", "supprimer"):
         with pytest.raises(SystemExit):
             I.main([c])
+
+
+def test_schemas_d_essai_du_requeteur():
+    for base, fichier, sch in I.REQUETEUR:
+        t = I.adapter_requeteur((APP / "sql" / fichier).read_text(encoding="utf-8-sig"), "_TEST")
+        sans_commentaires = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+        assert f"CREATE SCHEMA {sch}_TEST " in t and not re.search(rf"\b{sch}\.", sans_commentaires), fichier
+    assert set(I.vues_requeteur()) == set(I.FAITS_REQUETEUR)
+
+
+def test_supprimer_l_essai_ne_touche_pas_au_vrai_requeteur():
+    sql = FauxSql([("requeteur", "v_ventes", "V"), ("requeteur_TEST", "v_ventes", "V"), ("suivi_requeteur", "requete", "U"),
+                   ("suivi_requeteur_TEST", "requete", "U"), ("app_TEST", "v_canal", "V")])
+    assert {s for s, _, _ in I.a_retirer(sql, "TuniShop_DWH", "_TEST")} == {"app_TEST", "requeteur_TEST", "suivi_requeteur_TEST"}
+    assert I.a_retirer(sql, "TuniShop_ADMIN") == []                 # « nettoyer » ne voit pas le requêteur

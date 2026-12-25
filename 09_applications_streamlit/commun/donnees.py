@@ -56,6 +56,7 @@ def lire(requete: str, params: tuple = (), base: str = "DWH") -> pd.DataFrame:
         return ordonner(requete, _lire_demo(requete, params))
     import pyodbc
     with pyodbc.connect(chaine_connexion(base), timeout=config.DELAI_CONNEXION_S, readonly=True) as cnx:
+        cnx.timeout = config.DELAIS_LECTURE_S.get(base, 0)
         cur = cnx.cursor()
         cur.execute(requete, *params)
         colonnes = [c[0] for c in cur.description]

@@ -63,7 +63,7 @@ def kpi_lignes(k: pd.Series, k1: pd.Series, annee_n1: int) -> list[dict]:
     ajoute("Marge brute HT", k.marge_brute_ht, k1.marge_brute_ht, F.montant(k.marge_brute_ht), None, "neutre",
            f"{F.pct(_div(k.marge_brute_ht, k.ca_ht_reconnu))} du CA HT")
     ajoute("Remboursements", k.rembourse_ttc, k1.rembourse_ttc, F.montant(k.rembourse_ttc), None, "neutre",
-           f"{F.pct(_div(k.rembourse_ttc, k.ca_reconnu_ttc))} du CA reconnu")
+           f"{F.pct(_div(k.rembourse_ttc, k.ca_reconnu_ttc))} du CA reconnu, gestes compris")
     e = _evolution(k.achats_ht, k1.achats_ht)
     ajoute("Achats fournisseurs HT", k.achats_ht, k1.achats_ht, F.montant(k.achats_ht),
            F.variation(e) if e is not None else None, "neutre", f"{F.nombre(k.commandes_fournisseur)} commandes")

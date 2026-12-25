@@ -5,7 +5,7 @@ Chaque bouton du back-office passe par backoffice.journal.executer : contrôle d
 métier (logistique, achats, stocks, marketing...) dans une transaction, puis une ligne dans ce journal, que
 l'action réussisse, soit refusée ou échoue. Le journal n'est jamais modifié après coup.
 
-Les droits sont des permissions de ce modèle, données aux 7 groupes (rôles) par la commande creer_roles.
+Les droits sont des permissions de ce modèle, données aux 8 groupes (rôles) par la commande creer_roles.
 """
 from django.conf import settings
 from django.db import models

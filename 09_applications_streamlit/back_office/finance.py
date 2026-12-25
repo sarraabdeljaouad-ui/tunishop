@@ -60,9 +60,9 @@ def carte(col, label, valeur, n, n1, complement, bon_si_hausse=True):
 cartes = st.columns(6)
 carte(cartes[0], "CA reconnu TTC", F.montant(k.ca_reconnu_ttc), k.ca_reconnu_ttc, k1.ca_reconnu_ttc,
       f"{F.nombre(k.commandes_reconnues)} commandes")
-carte(cartes[1], "Remboursements", F.montant(k.rembourse_ttc), k.rembourse_ttc, k1.rembourse_ttc,
+carte(cartes[1], "Retours remboursés", F.montant(k.rembourse_ttc), k.rembourse_ttc, k1.rembourse_ttc,
       f"{F.pct(k.rembourse_ttc / k.ca_reconnu_ttc if k.ca_reconnu_ttc else None)} du CA", bon_si_hausse=False)
-carte(cartes[2], "CA net TTC", F.montant(net), net, net1, "après remboursements")
+carte(cartes[2], "CA net TTC", F.montant(net), net, net1, "après retours remboursés")
 carte(cartes[3], "Marge brute HT", F.montant(k.marge_ht), k.marge_ht, k1.marge_ht,
       f"{F.pct(k.marge_ht / k.ca_ht if k.ca_ht else None)} du CA HT")
 with cartes[4]:
@@ -76,20 +76,20 @@ st.write("")
 gauche, droite = st.columns([1.7, 1])
 with gauche:
     with st.container(border=True):
-        st.markdown(f"**CA reconnu et CA net de remboursements, {p.annee}** {C.source('app.fn_finance_mensuel')}",
+        st.markdown(f"**CA reconnu et CA net de retours, {p.annee}** {C.source('app.fn_finance_mensuel')}",
                     unsafe_allow_html=True)
         g = mois.groupby("mois")[["ca_reconnu_ttc", "rembourse_ttc"]].sum().reset_index()
         g["CA reconnu TTC"] = g["ca_reconnu_ttc"]
-        g["Net de remboursements"] = g["ca_reconnu_ttc"] - g["rembourse_ttc"]
-        g = g.melt("mois", ["CA reconnu TTC", "Net de remboursements"], var_name="serie", value_name="montant")
+        g["Net de retours"] = g["ca_reconnu_ttc"] - g["rembourse_ttc"]
+        g = g.melt("mois", ["CA reconnu TTC", "Net de retours"], var_name="serie", value_name="montant")
         g["lettre"] = g["mois"].map(lambda m: f"{int(m):02d} {MOIS_LETTRES[int(m) - 1]}")
-        ordre = ["CA reconnu TTC", "Net de remboursements"]
+        ordre = ["CA reconnu TTC", "Net de retours"]
         st.altair_chart(alt.Chart(g).mark_line(point=True).encode(
             x=alt.X("lettre:N", title=None, axis=alt.Axis(labelExpr="slice(datum.value, 3)", labelAngle=0)),
             y=alt.Y("montant:Q", title=None, axis=alt.Axis(labelExpr=AXE_ENTIER)),
             color=alt.Color("serie:N", sort=ordre, title=None, legend=alt.Legend(orient="top"),
                             scale=alt.Scale(domain=ordre, range=[COULEUR_N, COULEUR_NET])),
-            strokeDash=alt.condition(alt.datum.serie == "Net de remboursements", alt.value([5, 4]), alt.value([1, 0])),
+            strokeDash=alt.condition(alt.datum.serie == "Net de retours", alt.value([5, 4]), alt.value([1, 0])),
             tooltip=[alt.Tooltip("serie:N", title=""), alt.Tooltip("montant:Q", format=",.0f", title="DT")],
         ).properties(height=260), width="stretch")
         if p.a_date:
@@ -99,7 +99,7 @@ with droite:
     with st.container(border=True):
         st.markdown(f"**Du CA reconnu au CA net, {p.annee}**")
         lignes = [("CA reconnu TTC", F.montant(k.ca_reconnu_ttc), "#134E5E"),
-                  ("Remboursements", F.montant(-k.rembourse_ttc), "#B42318"),
+                  ("Retours remboursés", F.montant(-k.rembourse_ttc), "#B42318"),
                   ("CA net TTC", F.montant(net), "#134E5E"),
                   ("dont frais de livraison", F.montant(k.frais_livraison_ttc), "#8D99A6"),
                   ("Remises coupons accordées", F.montant(k.remise_coupon_ttc), "#D97A1E"),

@@ -26,6 +26,8 @@ def kpi(echelle: float) -> pd.DataFrame:
 def reponse(requete: str, params=(), base: str = "DWH") -> pd.DataFrame:
     if "v_etat_donnees" in requete:
         return ETAT.copy()
+    if "requeteur.v_" in requete:
+        return requeteur(requete)
     r = fiches_6_5(requete, params)
     if r is not None:
         return r
@@ -569,3 +571,21 @@ CONTROLES = pd.DataFrame([
         ("D-01", "FRAICHEUR", "Jours depuis la dernière commande", "6", "2", "AVERTISSEMENT", 0),
         ("D-02", "VOLUMETRIE", "Commandes actives (pas moins qu'au lot précédent)", "94780", "94780", "OK", 1),
         ("D-05", "QUALITE", "Montants négatifs ou quantités <= 0", "0", "0", "OK", 1))])
+
+
+def requeteur(requete: str) -> pd.DataFrame:
+    """Réponse à une requête du requêteur : trois valeurs par axe, et un nombre par indicateur."""
+    import re
+    valeurs = {"annee": [2024, 2025, 2026], "trimestre": ["2026-T1", "2026-T2", "2026-T3"], "mois": ["2026-01", "2026-02", "2026-03"],
+               "canal": ["Application mobile", "Réseaux sociaux", "Site web mobile"]}
+    if "SELECT DISTINCT" in requete:
+        return pd.DataFrame({"valeur": valeurs["canal"]})
+    axes = re.search(r"GROUP BY ([^\n]*)", requete)
+    axes = axes[1].split(", ") if axes else []
+    df = pd.DataFrame({"x": range(3 if axes else 1)})
+    for n, a in enumerate(axes):
+        v = valeurs.get(a, ["A", "B", "C"])
+        df[a] = v if n == 0 else v[0]
+    for n, k in enumerate(re.findall(r"AS (kpi_\d+)", requete)):
+        df[k] = [Decimal(100 * (n + 1) + 10 * i) for i in df["x"]]
+    return df.drop(columns="x")

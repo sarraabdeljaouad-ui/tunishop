@@ -25,7 +25,7 @@ class SocleActions(TestCase):
         self.direction = U.objects.create_user("direction", password="x")
         self.direction.groups.add(Group.objects.get(name="Direction"))
 
-    def test_les_sept_roles(self):
+    def test_les_huit_roles(self):
         self.assertEqual(set(Group.objects.values_list("name", flat=True)), set(ROLES))
         self.assertTrue(self.logisticien.has_perm("backoffice.agir_logistique"))
         self.assertFalse(self.direction.has_perm("backoffice.agir_logistique"))
@@ -33,7 +33,7 @@ class SocleActions(TestCase):
 
     def test_creer_roles_est_rejouable(self):
         call_command("creer_roles", verbosity=0)
-        self.assertEqual(Group.objects.count(), 7)
+        self.assertEqual(Group.objects.count(), 8)
 
     def test_action_reussie_journalisee(self):
         statut, _, res = executer(self.logisticien, "agir_logistique", "test", "commande", "CMD1", "Essai",
