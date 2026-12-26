@@ -45,6 +45,10 @@ CREATE TABLE suivi_requeteur.journal_execution (
     CONSTRAINT CK_journal_execution_statut CHECK (statut IN ('reussie', 'refusee', 'erreur'))
 );
 GO
+-- questions posées en français : ce qui a été écrit, et les mots que le requêteur n'a pas compris
+IF COL_LENGTH(N'suivi_requeteur.journal_execution', N'question') IS NULL
+    ALTER TABLE suivi_requeteur.journal_execution ADD question NVARCHAR(300) NULL, mots_inconnus NVARCHAR(200) NULL;
+GO
 CREATE OR ALTER TRIGGER suivi_requeteur.trg_journal_execution_ajout_seul ON suivi_requeteur.journal_execution
 INSTEAD OF UPDATE, DELETE
 AS

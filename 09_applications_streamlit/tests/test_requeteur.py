@@ -143,7 +143,7 @@ def test_periodes():
     assert Q.titre(c, date(2026, 12, 31)).endswith("· 2026") and Q.titre(c) == "CA reconnu TTC"
     assert Q.annee_precedente(date(2025, 2, 1), date(2025, 2, 28)) == (date(2024, 2, 1), date(2024, 2, 29))
     assert Q.annee_suivante("mois", "2025-03") == "2026-03" and Q.annee_suivante("annee", 2025) == 2026
-    assert list(Q.periodes(jour)) == ["a-date", "2025", "2024", "2023", "perso"]
+    assert list(Q.periodes(jour)) == ["a-date", "2025", "2024", "2023", "annees", "perso"]
 
 
 def test_au_dela_de_six_parts_autres():
@@ -186,7 +186,7 @@ class Base:
             return 1
         if ordre.startswith("INSERT"):
             t = datetime(2026, 12, 25, 15)
-            self.lignes.append(dict(zip(S.COLONNES.split(", "), (len(self.lignes) + 1, p[0], p[1], "guide", p[2], p[3], p[4], 0, t, t))))
+            self.lignes.append(dict(zip(S.COLONNES.split(", "), (len(self.lignes) + 1, p[0], p[1], p[2], p[3], p[4], p[5], 0, t, t))))
             return 1
         colonne, (v, k, qui) = re.search(r"SET (\w+)", ordre)[1], p
         trouvees = [x for x in self.lignes if x["requete_id"] == k and x["proprietaire"] == qui]
@@ -362,3 +362,43 @@ def test_une_vue_absente_est_expliquee(monkeypatch, ecran):
     monkeypatch.setattr(donnees, "lire", lire)
     ecran.run()
     assert not ecran.exception and any("installer.py deployer" in w.value for w in ecran.warning)
+
+
+# ---------------------------------------------------------------- plusieurs années
+def test_plusieurs_annees_sql_et_titre():
+    jour = date(2026, 12, 24)
+    c = Q.Choix("commandes", ["KPI-04"], ["annee", "mois"], periode="annees", annees=["2026", "2024", "2024"], visuel="courbe")
+    assert c.axes == ["mois"] and c.annees == ["2024", "2026"] and c.axes_lus == ["mois", "annee"]
+    sql, params = Q.construire(c, *Q.bornes(c, jour))
+    assert params == (date(2024, 1, 1), date(2024, 12, 24), date(2026, 1, 1), jour)          # arrêt au même jour
+    assert "(date_commande BETWEEN ? AND ? OR date_commande BETWEEN ? AND ?)" in sql and "GROUP BY mois, annee" in sql
+    assert Q.titre(c, jour) == "CA reconnu TTC par mois · 2024 et 2026, du 01/01 au 24/12 de chaque année"
+    assert Q.titre(Q.Choix("commandes", ["KPI-04"], periode="annees", annees=["2024", "2025"], visuel="barres"), jour) == "CA reconnu TTC par année · 2024 et 2025"
+    assert Q.Choix.depuis_json(c.en_json()) == c
+
+
+def test_plusieurs_annees_regles():
+    une = Q.Choix("commandes", ["KPI-04"], ["canal"], periode="annees", annees=["2025"], visuel="barres")
+    assert une.periode == "2025" and une.annees == []                                        # une seule année cochée
+    c = Q.Choix("commandes", ["KPI-04"], [], periode="annees", annees=["2024", "2025"], visuel="barres")
+    r = Q.raisons(c)
+    assert r["barres"] is None and r["courbe"] is None and r["carte"] and r["anneau"]
+    with pytest.raises(Q.ChoixRefuse):
+        Q.valider(Q.Choix("commandes", ["KPI-04"], periode="annees", annees=[], visuel="tableau"))
+    bissextile = Q.Choix("commandes", ["KPI-04"], periode="annees", annees=["2027", "2028"], visuel="barres")
+    assert Q.plages(bissextile, *Q.bornes(bissextile, date(2028, 2, 29)))[0][1] == date(2027, 2, 28)
+
+
+def test_ecran_plusieurs_annees(ecran, base):
+    at = ecran.run()
+    n = at.session_state["rq_version"]
+    at.selectbox(key=f"rq_p_{n}").set_value("annees").run()
+    assert not at.exception, at.exception
+    assert titre(at).startswith("#### CA reconnu TTC par canal · 2025 et 2026, du 01/01 au ")
+    at.checkbox(key=f"rq_an_{n}_2024").check().run()
+    assert not at.exception and "2024, 2025 et 2026" in titre(at)
+    bouton(at, "Tableau").click().run()
+    assert not at.exception and "2024" in at.dataframe[0].value.columns
+    for a in ("2024", "2025", "2026"):
+        at.checkbox(key=f"rq_an_{n}_{a}").uncheck().run()
+    assert not at.exception and any("Aucune année cochée" in c.value for c in at.caption)

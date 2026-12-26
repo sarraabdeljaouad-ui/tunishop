@@ -69,13 +69,13 @@ def _moi() -> str:
 COLONNES = "requete_id, proprietaire, nom, mode, configuration, est_epinglee, est_partagee, est_archivee, cree_le, modifiee_le"
 
 
-def enregistrer(nom: str, choix: Choix, epingler: bool = False, partager: bool = False) -> None:
+def enregistrer(nom: str, choix: Choix, epingler: bool = False, partager: bool = False, mode: str = "guide") -> None:
     valider(choix)
     nom = " ".join(nom.split())[:120]
     if not nom:
         raise ValueError("Donner un nom à la requête.")
     _ecrire("INSERT INTO suivi_requeteur.requete (proprietaire, nom, mode, configuration, est_epinglee, est_partagee) "
-            "VALUES (?, ?, 'guide', ?, ?, ?)", _moi(), nom, choix.en_json(), int(epingler), int(partager))
+            "VALUES (?, ?, ?, ?, ?, ?)", _moi(), nom, mode, choix.en_json(), int(epingler), int(partager))
 
 
 def miennes(archivees: bool = False) -> pd.DataFrame:
@@ -116,8 +116,8 @@ def archiver(requete_id: int, oui: bool) -> None:
 
 
 # ---------------------------------------------------------------- journal
-def journaliser(choix: Choix, statut: str, lignes: int | None, duree_ms: int, message: str | None = None,
-                requete_id: int | None = None) -> bool:
+def journaliser(choix: Choix | None, statut: str, lignes: int | None, duree_ms: int, message: str | None = None,
+                requete_id: int | None = None, question: str | None = None, inconnus: list[str] | None = None) -> bool:
     """Une ligne par exécution. Un journal en panne ne bloque pas la lecture : la fonction rend alors False."""
     if os.environ.get("TUNISHOP_SANS_JOURNAL"):                 # test de fumée : rien n'est écrit
         return True
@@ -126,8 +126,10 @@ def journaliser(choix: Choix, statut: str, lignes: int | None, duree_ms: int, me
     a = actions.agent()
     try:
         _ecrire("INSERT INTO suivi_requeteur.journal_execution (utilisateur, mode, requete_id, configuration, statut, nb_lignes, "
-                "duree_ms, message) VALUES (?, 'guide', ?, ?, ?, ?, ?, ?)", a["nom"] if a else None, requete_id,
-                choix.en_json(), statut, lignes, duree_ms, (message or None) and message[:400])
+                "duree_ms, message, question, mots_inconnus) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", a["nom"] if a else None,
+                "question" if question else "guide", requete_id, choix.en_json() if choix else "{}", statut, lignes, duree_ms,
+                (message or None) and message[:400], (question or None) and question[:300],
+                (" ".join(inconnus or []) or None) and " ".join(inconnus)[:200])
         return True
     except Exception:
         return False

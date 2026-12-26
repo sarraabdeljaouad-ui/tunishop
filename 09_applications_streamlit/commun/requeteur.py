@@ -8,6 +8,7 @@ Moteur du requêteur : des choix de l'écran à une requête SQL, sans Streamlit
 """
 from __future__ import annotations
 
+import calendar
 import json
 import re
 from dataclasses import asdict, dataclass, field
@@ -21,6 +22,7 @@ LIGNES_MAX = 10_000
 PARTS_MAX = 6                          # anneau et secteurs : au-delà, « Autres »
 BARRES_MAX = 20
 INDICATEURS_MAX = 6
+ANNEES_MAX = 5                         # années comparées sur un même visuel
 CATALOGUE = config.DOSSIER_APP / "assets" / "requeteur" / "catalogue.json"
 
 
@@ -244,6 +246,26 @@ class Choix:
     taille: str = "moyen"
     valeurs: bool = True               # afficher les valeurs sur le graphique
     comparer: bool = False             # comparer à l'année précédente
+    annees: list[str] = field(default_factory=list)    # période « annees » : une couleur par année
+
+    def __post_init__(self) -> None:
+        if self.periode != "annees":
+            self.annees = []
+        elif isinstance(self.annees, list) and all(isinstance(a, str) for a in self.annees):
+            self.annees = sorted(set(self.annees))
+            self.axes = [a for a in self.axes if a != "annee"]         # l'année est déjà la série
+            if len(self.annees) == 1:                          # une seule année cochée : une année, tout simplement
+                self.periode, self.annees = self.annees[0], []
+
+    @property
+    def axes_lus(self) -> list[str]:
+        """Axes de la requête : ceux qui sont choisis, et l'année quand plusieurs années sont comparées."""
+        return [*self.axes, "annee"] if self.periode == "annees" else self.axes
+
+    @property
+    def par_annee(self) -> bool:
+        """Une série par année, sur un autre axe. Sans autre axe, l'année est l'axe du graphique."""
+        return self.periode == "annees" and bool(self.axes)
 
     def en_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False, sort_keys=True)
@@ -295,6 +317,11 @@ def valider(c: Choix) -> None:
                 raise ChoixRefuse("La date de début est après la date de fin.")
         except TypeError as exc:
             raise ChoixRefuse("Dates de la période manquantes.") from exc
+    elif c.periode == "annees":
+        if not isinstance(c.annees, list) or not 2 <= len(c.annees) <= ANNEES_MAX or not all(re.fullmatch(r"20\d\d", str(a)) for a in c.annees):
+            raise ChoixRefuse(f"Cocher de 2 à {ANNEES_MAX} années.")
+        if c.comparer:
+            raise ChoixRefuse("Les années sont déjà côte à côte : pas de comparaison en plus.")
     elif c.periode != "a-date" and not re.fullmatch(r"20\d\d", c.periode):
         raise ChoixRefuse("Période inconnue.")
 
@@ -302,12 +329,13 @@ def valider(c: Choix) -> None:
 def raisons(c: Choix) -> dict[str, str | None]:
     """Pour chaque visuel : None s'il est permis, sinon la raison."""
     s = SUJETS[c.sujet]
-    un, n_axes = len(c.indicateurs) == 1, len(c.axes)
-    temps = n_axes == 1 and AXES[c.axes[0]].temps
+    axes = c.axes or c.axes_lus                                # plusieurs années sans autre axe : l'année est l'axe
+    un, n_axes = len(c.indicateurs) == 1, len(axes)
+    temps = n_axes == 1 and AXES[axes[0]].temps
     plusieurs = "un graphique porte un seul indicateur"
     deux = "deux axes ne se lisent que dans un tableau"
     r: dict[str, str | None] = dict.fromkeys(VISUELS)
-    r["carte"] = plusieurs if not un else ("une carte n'a pas d'axe : décocher les axes" if n_axes else None)
+    r["carte"] = plusieurs if not un else ("une carte montre une seule période" if c.periode == "annees" else "une carte n'a pas d'axe : décocher les axes" if n_axes else None)
     r["barres"] = plusieurs if not un else (deux if n_axes == 2 else ("choisir un axe" if not n_axes else None))
     r["courbe"] = plusieurs if not un else (deux if n_axes == 2 else (None if temps else "il faut un axe de temps (année, trimestre ou mois)"))
     if not un:
@@ -316,6 +344,8 @@ def raisons(c: Choix) -> dict[str, str | None]:
         rond = "cet indicateur ne s'additionne pas"
     elif n_axes == 2:
         rond = deux
+    elif c.periode == "annees":
+        rond = "un anneau montre une seule période"
     elif not n_axes:
         rond = "choisir un axe"
     else:
@@ -328,9 +358,19 @@ def raisons(c: Choix) -> dict[str, str | None]:
 def bornes(c: Choix, date_donnees: date) -> tuple[date, date]:
     if c.periode == "perso":
         return date.fromisoformat(c.debut), date.fromisoformat(c.fin)
+    if c.periode == "annees":                                  # la dernière année donne le jour d'arrêt de toutes
+        derniere = int(c.annees[-1])
+        return date(int(c.annees[0]), 1, 1), date_donnees if derniere == date_donnees.year else date(derniere, 12, 31)
     if c.periode == "a-date":
         return date(date_donnees.year, 1, 1), date_donnees
     return date(int(c.periode), 1, 1), date(int(c.periode), 12, 31)
+
+
+def plages(c: Choix, debut: date, fin: date) -> list[tuple[date, date]]:
+    """Une plage, ou une par année comparée. Toutes s'arrêtent au même jour : une année en cours ne se compare pas à des années entières."""
+    if c.periode != "annees":
+        return [(debut, fin)]
+    return [(date(a, 1, 1), date(a, fin.month, min(fin.day, calendar.monthrange(a, fin.month)[1]))) for a in map(int, c.annees)]
 
 
 def annee_precedente(debut: date, fin: date) -> tuple[date, date]:
@@ -348,6 +388,10 @@ def a_date(date_donnees: date) -> str:
 def libelle_periode(c: Choix, date_donnees: date) -> str:
     if c.periode == "a-date":
         return a_date(date_donnees)
+    if c.periode == "annees":
+        fin = bornes(c, date_donnees)[1]
+        entieres = (fin.month, fin.day) == (12, 31)
+        return ", ".join(c.annees[:-1]) + f" et {c.annees[-1]}" + ("" if entieres else f", du 01/01 au {fin:%d/%m} de chaque année")
     if c.periode == "perso":
         return "du {:%d/%m/%Y} au {:%d/%m/%Y}".format(*bornes(c, date_donnees))
     return c.periode
@@ -356,7 +400,7 @@ def libelle_periode(c: Choix, date_donnees: date) -> str:
 def periodes(date_donnees: date) -> dict[str, str]:
     p = {"a-date": f"Année {a_date(date_donnees)}"}
     p |= {str(a): f"Année {a}" for a in range(date_donnees.year - 1, PREMIERE_ANNEE - 1, -1)}
-    return p | {"perso": "Autres dates"}
+    return p | {"annees": "Comparer plusieurs années", "perso": "Autres dates"}
 
 
 def titre(c: Choix, date_donnees: date | None = None) -> str:
@@ -364,8 +408,8 @@ def titre(c: Choix, date_donnees: date | None = None) -> str:
     s = SUJETS[c.sujet]
     noms = [s.indicateur(i).nom for i in c.indicateurs]
     t = noms[0] if len(noms) == 1 else f"{len(noms)} indicateurs"
-    if c.axes:
-        t += " par " + " et ".join(AXES[a].libelle.lower() for a in c.axes)
+    if axes := c.axes or c.axes_lus:
+        t += " par " + " et ".join(AXES[a].libelle.lower() for a in axes)
     return f"{t} · {libelle_periode(c, date_donnees)}" if date_donnees else t
 
 
@@ -375,7 +419,10 @@ def construire(c: Choix, debut: date, fin: date, schema: str = "requeteur") -> t
     valider(c)
     s = SUJETS[c.sujet]
     indicateurs = [s.indicateur(i) for i in c.indicateurs]
-    ou, params = [f"{s.date} BETWEEN ? AND ?"], [debut, fin]
+    axes, dates = c.axes_lus, plages(c, debut, fin)
+    ou, params = [" OR ".join([f"{s.date} BETWEEN ? AND ?"] * len(dates))], [d for p in dates for d in p]
+    if len(dates) > 1:
+        ou = [f"({ou[0]})"]
     for axe, valeurs in c.filtres.items():
         if valeurs:
             ou.append(f"{axe} IN ({', '.join('?' * len(valeurs))})")
@@ -384,18 +431,18 @@ def construire(c: Choix, debut: date, fin: date, schema: str = "requeteur") -> t
     source = f"{schema}.{s.vue}"
     calculs = {n: x for n, x in s.calculs.items() if any(n in i.expression for i in indicateurs)}
     if calculs:
-        temps = ", ".join(a for a in c.axes if AXES[a].temps)
-        mots = {"axes": "".join(a + ", " for a in c.axes), "temps": f"PARTITION BY {temps}" if temps else ""}
+        temps = ", ".join(a for a in axes if AXES[a].temps)
+        mots = {"axes": "".join(a + ", " for a in axes), "temps": f"PARTITION BY {temps}" if temps else ""}
         fenetres = "".join(f",\n               {x.format(**mots)} AS {n}" for n, x in calculs.items())
         dedans = condition.replace("\n   AND", "\n           AND")
         source = f"(SELECT v.*{fenetres}\n          FROM {source} AS v\n         WHERE {dedans}) AS x"
         condition = ""
-    colonnes = [*c.axes, *(f"{i.expression} AS {i.colonne}" for i in indicateurs)]
+    colonnes = [*axes, *(f"{i.expression} AS {i.colonne}" for i in indicateurs)]
     requete = f"SELECT TOP ({LIGNES_MAX + 1})\n       " + ",\n       ".join(colonnes) + f"\n  FROM {source}"
     if condition:
         requete += f"\n WHERE {condition}"
-    if c.axes:
-        requete += f"\n GROUP BY {', '.join(c.axes)}\n ORDER BY {', '.join(c.axes)}"
+    if axes:
+        requete += f"\n GROUP BY {', '.join(axes)}\n ORDER BY {', '.join(axes)}"
     return requete, tuple(params)
 
 
@@ -438,5 +485,5 @@ def en_tete_csv(c: Choix, date_donnees: date, nuit: datetime | None, auteur: str
     s = SUJETS[c.sujet]
     filtres = " ; ".join(f"{AXES[a].libelle} = {', '.join(v)}" for a, v in c.filtres.items() if v)
     return [("Titre", titre(c, date_donnees)), ("Source", f"requeteur.{s.vue} ({s.grain})"),
-            ("Période", f"{debut:%d/%m/%Y} au {fin:%d/%m/%Y}"), ("Filtres", filtres or "aucun"),
+            ("Période", " ; ".join(f"{d:%d/%m/%Y} au {f:%d/%m/%Y}" for d, f in plages(c, debut, fin))), ("Filtres", filtres or "aucun"),
             ("Données au", f"{nuit:%d/%m/%Y %H:%M}" if nuit else f"{date_donnees:%d/%m/%Y}"), ("Auteur", auteur or "lecture sans compte")]

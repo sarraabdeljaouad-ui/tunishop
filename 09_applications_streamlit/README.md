@@ -34,15 +34,17 @@ TuniShop_DWH, TuniShop_ANALYTICS  ->  vues app et courant  ->  écrans, en lectu
 
 ## Requêteur
 
-Une personne choisit un sujet, des indicateurs, deux axes au plus et un visuel. La requête est écrite pour elle.
+Une personne choisit un sujet, des indicateurs, deux axes au plus et un visuel. Ou elle pose sa question en français, même avec des fautes. La requête est écrite pour elle.
 
 - **51 des 57 indicateurs du catalogue**, avec leur définition. Les 6 autres sont listés avec la raison.
 - **Une vue par sujet, un seul grain par vue.** Un montant de commande n'est jamais additionné par article.
 - **Les visuels suivent des règles.** Un taux ne se dessine pas en anneau. Un visuel grisé dit pourquoi.
+- **Pas d'intelligence artificielle.** Un vocabulaire et des règles : la même question donne toujours la même réponse. L'écran montre ce qu'il a compris, et refuse ce qu'il traduirait de travers (« hors », « plus de »). Mesure du 25/12/2026, à la première lecture : 19 questions sur 20 écrites avec les mots du catalogue, 14 sur 25 écrites comme on parle. Sur les 11 autres : 8 refusées, 1 fausse avec un avertissement, 2 fausses sans avertissement. Ces phrases ont ensuite servi à compléter les tournures (`tests/questions_*.json`).
+- **Plusieurs années** sur un même visuel, une couleur par année. Si l'année en cours est cochée, toutes s'arrêtent au même jour.
 - **Aucune donnée personnelle** dans les vues. Les valeurs choisies passent en paramètres, 10 000 lignes et 30 secondes au plus.
 - **Lire est libre, enregistrer demande un compte.** Une requête s'archive, elle ne s'efface pas. Chaque exécution laisse une ligne au journal.
 
-Règles et SQL dans `commun/requeteur.py`, affichage dans `commun/visuels.py`, enregistrement dans `commun/suivi_requeteur.py`.
+Règles et SQL dans `commun/requeteur.py`, lecture des questions dans `commun/question.py`, affichage dans `commun/visuels.py`, enregistrement dans `commun/suivi_requeteur.py`.
 
 ## Installer
 

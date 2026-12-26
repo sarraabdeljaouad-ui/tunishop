@@ -1,0 +1,1016 @@
+[
+ {
+  "question": "Combien TuniShop a vendu l'an dernier",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "2025",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "Quel canal rapporte le plus",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [
+   "canal"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "Combien un client dépense en moyenne à chaque commande, mois après mois",
+  "indicateurs": [
+   "KPI-10"
+  ],
+  "axes": [
+   "mois"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "Quel transporteur pose des problèmes de délai",
+  "indicateurs": [
+   "KPI-42"
+  ],
+  "axes": [
+   "transporteur"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "Quelle famille de produits revient le plus souvent",
+  "indicateurs": [
+   "KPI-18"
+  ],
+  "axes": [
+   "univers"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "Comment se porte Sfax ou Sousse cette année",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [],
+  "filtres": {
+   "gouvernorat": [
+    "Sfax",
+    "Sousse"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "Une période précise, comparée à l'année d'avant",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "Les ventes de tout le pays, sauf Tunis",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "Les ventes de la semaine dernière",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "combien on a vendu en mars 2026",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": [
+   "2026-03-01",
+   "2026-03-31"
+  ],
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "quelle ville achète le plus",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "quel gouvernorat achète le plus",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [
+   "gouvernorat"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "combien gagne-t-on sur l'électroménager",
+  "indicateurs": [
+   "KPI-08"
+  ],
+  "axes": [],
+  "filtres": {
+   "univers": [
+    "Électroménager"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "qu'est-ce qui se vend le mieux",
+  "indicateurs": [
+   "KPI-07"
+  ],
+  "axes": [
+   "produit"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "quels produits se vendent le mieux en 2025",
+  "indicateurs": [
+   "KPI-07"
+  ],
+  "axes": [
+   "produit"
+  ],
+  "filtres": {},
+  "periode": "2025",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "est-ce que les clients sont contents de la livraison",
+  "indicateurs": [
+   "KPI-20"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "quel transporteur est le plus lent",
+  "indicateurs": [
+   "KPI-15"
+  ],
+  "axes": [
+   "transporteur"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "quel transporteur coûte le plus cher",
+  "indicateurs": [
+   "KPI-17"
+  ],
+  "axes": [
+   "transporteur"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "combien nous coûte la livraison d'un colis",
+  "indicateurs": [
+   "KPI-17"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "quels produits les clients renvoient le plus",
+  "indicateurs": [
+   "KPI-18"
+  ],
+  "axes": [
+   "produit"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "combien a-t-on dépensé en publicité sur facebook",
+  "indicateurs": [
+   "KPI-26"
+  ],
+  "axes": [],
+  "filtres": {
+   "canal_media": [
+    "Facebook"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "combien d'argent a été rendu aux clients en 2025",
+  "indicateurs": [
+   "KPI-56"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "2025",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "quelle pub marche le mieux",
+  "indicateurs": [
+   "KPI-27"
+  ],
+  "axes": [
+   "canal_media"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "est-ce que nos clients reviennent",
+  "indicateurs": [
+   "KPI-31"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "combien de personnes ont acheté en 2025",
+  "indicateurs": [
+   "KPI-30"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "2025",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "quel fournisseur livre en retard",
+  "indicateurs": [
+   "KPI-25"
+  ],
+  "axes": [
+   "fournisseur"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "combien de temps faut-il pour livrer à Sfax",
+  "indicateurs": [
+   "KPI-41"
+  ],
+  "axes": [],
+  "filtres": {
+   "gouvernorat": [
+    "Sfax"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "quels produits manquent en stock",
+  "indicateurs": [
+   "KPI-48"
+  ],
+  "axes": [
+   "produit"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "combien vaut notre stock",
+  "indicateurs": [
+   "KPI-22"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "quelle est la dépense moyenne d'un client par commande",
+  "indicateurs": [
+   "KPI-10"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "comment vont les ventes à Sousse",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [],
+  "filtres": {
+   "gouvernorat": [
+    "Sousse"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "quel est notre bénéfice cette année",
+  "indicateurs": [
+   "KPI-08"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "les gens utilisent-ils l'application mobile",
+  "indicateurs": [
+   "KPI-11"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "combien de paiements ont échoué en 2025",
+  "indicateurs": [
+   "KPI-13"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "2025",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "combien coûte un nouveau client",
+  "indicateurs": [
+   "KPI-29"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "nos ventes montent-elles ou baissent-elles",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [
+   "mois"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "quel mois a été le plus fort en 2025",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "est-ce que Rapid Colis livre à l'heure",
+  "indicateurs": [
+   "KPI-14"
+  ],
+  "axes": [],
+  "filtres": {
+   "transporteur": [
+    "Rapid Colis"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "pourquoi les clients retournent les articles",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "on a fait combien de chiffre en 2024",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "2024",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "quel est le canal qui marche le mieux",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [
+   "canal"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "qui sont nos meilleurs fournisseurs",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "les clients de Sfax commandent-ils beaucoup",
+  "indicateurs": [
+   "KPI-01"
+  ],
+  "axes": [],
+  "filtres": {
+   "gouvernorat": [
+    "Sfax"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "quel transporteur est le moins cher",
+  "indicateurs": [
+   "KPI-17"
+  ],
+  "axes": [
+   "transporteur"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "combien de commandes on a eu en novembre",
+  "indicateurs": [
+   "KPI-01"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": [
+   "2026-11-01",
+   "2026-11-30"
+  ],
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "est-ce que les colis arrivent à temps",
+  "indicateurs": [
+   "KPI-14"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "quel univers a la marge la plus élevée",
+  "indicateurs": [
+   "KPI-08"
+  ],
+  "axes": [
+   "univers"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "combien on a perdu en remboursements l'an dernier",
+  "indicateurs": [
+   "KPI-56"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "2025",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "quels produits sont en rupture",
+  "indicateurs": [
+   "KPI-48"
+  ],
+  "axes": [
+   "produit"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "est-ce qu'on gagne plus qu'en 2025",
+  "indicateurs": [
+   "KPI-08"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "annees",
+  "visuel": null,
+  "comparer": false,
+  "annees": [
+   "2025",
+   "2026"
+  ]
+ },
+ {
+  "question": "quel fournisseur est le plus fiable",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "combien de clients ont commandé pour la première fois en 2025",
+  "indicateurs": [
+   "KPI-51"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "2025",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "quelle campagne a coûté le plus",
+  "indicateurs": [
+   "KPI-26"
+  ],
+  "axes": [
+   "campagne"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "les ventes de smartphones ont-elles augmenté",
+  "indicateurs": [
+   "KPI-07"
+  ],
+  "axes": [
+   "mois"
+  ],
+  "filtres": {
+   "sous_categorie": [
+    "Smartphones"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "combien rapporte un client en moyenne",
+  "indicateurs": [
+   "KPI-52"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "quel mode de paiement échoue le plus",
+  "indicateurs": [
+   "KPI-13"
+  ],
+  "axes": [
+   "mode_paiement"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "combien d'articles par commande en 2025",
+  "indicateurs": [
+   "KPI-49"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "2025",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "pour quelles raisons on rembourse les clients",
+  "indicateurs": [
+   "KPI-56"
+  ],
+  "axes": [
+   "motif"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "le stock de quel entrepôt est le plus gros",
+  "indicateurs": [
+   "KPI-22"
+  ],
+  "axes": [
+   "entrepot"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "compare les ventes de Tunis et Sousse par mois",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [
+   "mois",
+   "gouvernorat"
+  ],
+  "filtres": {
+   "gouvernorat": [
+    "Tunis",
+    "Sousse"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "compare les années par mois pour la marge",
+  "indicateurs": [
+   "KPI-08"
+  ],
+  "axes": [
+   "mois"
+  ],
+  "filtres": {},
+  "periode": "annees",
+  "visuel": null,
+  "comparer": false,
+  "annees": [
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ]
+ },
+ {
+  "question": "comment évolue la satisfaction des clients",
+  "indicateurs": [
+   "KPI-20"
+  ],
+  "axes": [
+   "mois"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "quel jour vend-on le plus",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "les clients sont-ils fidèles",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "comparé moi les ventes de 2024 et 2025 par mois",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [
+   "mois"
+  ],
+  "filtres": {},
+  "periode": "annees",
+  "visuel": null,
+  "comparer": false,
+  "annees": [
+   "2024",
+   "2025"
+  ]
+ },
+ {
+  "question": "je veux voir le chiffres d'affaires de cette annee",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "c'est quoi le produit qui se vend le plus a Tunis",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "combien de comande on a recu le mois dernier",
+  "indicateurs": [
+   "KPI-01"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": [
+   "2026-11-01",
+   "2026-11-30"
+  ],
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "est ce que la marge a baisser par rapport a l'annee derniere",
+  "indicateurs": [
+   "KPI-08"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": true,
+  "annees": []
+ },
+ {
+  "question": "donne moi le top des fournisseurs en retard",
+  "indicateurs": [
+   "KPI-25"
+  ],
+  "axes": [
+   "fournisseur"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "combien de clients on a perdu",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "le panier moyen des clients or",
+  "indicateurs": [
+   "KPI-10"
+  ],
+  "axes": [],
+  "filtres": {
+   "segment": [
+    "or"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "quel est le meilleur mois de 2025",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [
+   "mois"
+  ],
+  "filtres": {},
+  "periode": "2025",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "les colis livrer en retard par TunExpress",
+  "indicateurs": [
+   "KPI-42"
+  ],
+  "axes": [],
+  "filtres": {
+   "transporteur": [
+    "TunExpress"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "On dépense combien en pub chaque mois ?",
+  "indicateurs": [
+   "KPI-26"
+  ],
+  "axes": [
+   "mois"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "Nos livraisons sont plus lentes qu'avant ?",
+  "indicateurs": [
+   "KPI-15"
+  ],
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": true,
+  "annees": []
+ },
+ {
+  "question": "Montre-moi où on vend le plus",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [
+   "gouvernorat"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "Il reste combien de stock à Sfax ?",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": null,
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ },
+ {
+  "question": "Quel type de produit nous fait gagner le plus d'argent ?",
+  "indicateurs": [
+   "KPI-08"
+  ],
+  "axes": [
+   "univers"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false,
+  "annees": []
+ }
+]

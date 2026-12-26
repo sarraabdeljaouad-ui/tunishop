@@ -1,0 +1,42 @@
+# Mots français courants, à une ou deux lettres d'un mot du vocabulaire : ils ne sont jamais « corrigés » (« revient » n'est pas « revenu »).
+# Choisis parmi les 12 000 mots les plus fréquents du français (liste wordfreq, Robyn Speer, CC BY-SA 4.0). Pluriel et accents retirés.
+abou about abouti aboutir aboutit affirme afro agent agne agneau aille aine ajout alimentation alla alliance allon annale annexe annie antille
+apparait appri arbre argentin argument arte artisan artiste atout audi audit ayon back bacterie bagarre baie bail baise baisser balcon banal banc bang
+barbara barbare barbarie barbe barrage barreau barry basque basse beneficie beneficier benefique berceau bete bible bite bizarre blesser bordeau
+bouche bouge bout branche brin bruce bruge bruit brule brun brune brutale cage caisse camille capable cape capture carotte carre carter cartier case
+casier casse cave centre certe chacune chaine chaleur champagne changeant changent changer chantal chanteur chargement charger charite charte chasseur
+chat chauffe chausse chemine chene cheque chic chien chienne chier chinoise choque ciel cine cite claque clarte clavier clement clin clip cloture code
+coiffure cola cole colin coll collection come comique comme commence commise commune compagne compagnie company comporte comporter composer compter
+conception concernent concert concession concoit concret concurrence confere confession conflit conforme congre conte contrat contrer controle
+convention conversation conviction correction correspondre cote couche country coup coupe coupure cour courage courent couronne course court courte
+couru cousin cousine coute coutume couvent couverte couvrant couvrent cran craquer crayon cree crete creve crime croient croissant cuisiner cuisinier
+culture cure dame dante data dave dean debat debit debout debute deception declaration decue defense deja dela demanda demandai demandent demander
+demandeur demandez demandon demarre depassent depasser depeche dependre depit derange deranger derriere detente detour dette deux devai devenu devenue
+devine deviner devise devoile digne dire dite dixieme dome dont dore dote douce doue doyen duche durer ecarte ecarter ecoutent ecouter ecoutez
+election electrique elite email emettre emotion emploie employer employeur emporte enfance entente entrant entrent entrepri epargne epidemie espagnole
+essentielle evacuer evaluation evoluent evoquer exclut execute expert exploit explose faille faison fake familiale familier farce fasse fausse faux
+faveur femelle ferai ferme fermier feter feuille fiance fier file fille finance fini finie fire fixe flemme flic fond foot force ford forme forte
+fouet fouille four fournissent fout fraiche franc francaise franche franchi franchir franci franck franco francoi gage gagnent gagner gain game gand
+gare gene genere generer genie gere geste gille golf good gorge gout grande grandi grandir grandit grant hate have here heureux hiver hommage homo
+hote importe impot industriel influencer ingenieur interieur interieure irai iranien italienne ivre jete joan joli jone joue jouent jouer jouez jouir
+juan juge juif jule juppe jure kate laisse lake lame large laser last lecteur legion lente leon leve lever liaison libre liege lier life liga ligue
+like lille linda line lion lire lisa lise lisse litre live livret lorient louche loupe love machin made magazine main mali mange mare mari mariage
+marie marne marre marseillai martine masque massage masse mauvaise maux medecin medecine medical merveille mettant midi mien milan mile mille mine
+mobilier mobilite model modem moderne moise monastere monde montage montagne montent montrait montrant montrent moque more mouche mousse muni nain
+nante negocier nier nina noce noir nombreux nomme noter nouveaute nouvelle objection obtient oliver olivier ombre oriental oriente orienter ouverture
+paille pain pair paix panneau papier parc pare pareille parie parier park parlement partage parte parti particule party paru passa passager passait
+passant passent passer passera passez passion passon pate patte pause pave paysage pente peste pete petite picasso piege pince pisse piste placement
+plan planter plate play pleine poeme poete poil poker polaire pole poli pomme pompe port portail porte pose poser post postale poster posture potable
+pote pouce poule pousse poussent precede preciser precision preface prefere preference preferent prepare preparer preparez preside president
+presidente pression pretendent prevenu price prie principe prit probable production profession projection propagation proportion province puni pure
+purement qualifie race raid rail raisin ramasser rampe rapidite rate raymond recensement recente recolte reconnai recrute recteur recu recueil recul
+recule reculer recut refuge refugie regard regarde regional regrette rejette relai religion remettre renard rendre rente rentrent rentrer reparation
+repondu reposer repousser reprise resiste reste retenu retenue reunion revenir revenue revient reviser revision revolution revu revue right road role
+roma romain romaine rome rompu rosa rose roue roule rousse route roux ruban sable sabre sain sainte saison salarie salon sang santa sara saura saut
+saute sauveur scandale scolarite sean senateur sentent sergent serment seron serpent serre sert servant servent serveur servira seuil seule sexy short
+show sida signe singe sire situe sociale solidaire solide solitaire solo sombre sommaire somme sondage sonde souche soucieux soul soumise soupe
+sourire spatial speciale speciaux sportif spot stable start startup stocker stylo suite suivante suivent supporte supporter suppose sure survivant
+tank tante tape tarte tasse taureau taxi teinte tentation tentent tenter tenue terminale termine terminer terrain terre terreur teste tete texte tier
+tiroir toilette tome toronto touche tour trancher transfert trente troi tronche trou trouble truc turque urbain urbaine urgent vain valence valentin
+valider validite valise valle vapeur vaste vaux veille veiller vende vendent vent ventre venue verbe verra verrez versement verser verte vertu vestige
+vetement veuille veut vide vider vieille vigne vilaine villa village viole virage vision visuelle vite vitrine vivement vivre voleur vote vrai your

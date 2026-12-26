@@ -987,19 +987,24 @@ SELECT e.session_cle,
  GROUP BY e.session_cle;
 GO
 
-/* Les marches de l'entonnoir sur une période. Les sessions sont comptées par marche avant d'être croisées avec les 6 marches :
-   sinon, elles seraient relues pour chaque marche. */
+/* Les marches de l'entonnoir sur une période. Une seule lecture des sessions : les 6 compteurs sont calculés ensemble, puis mis en lignes.
+   Une jointure avec les 6 marches laissait SQL Server relire les sessions pour chacune. */
 CREATE OR ALTER FUNCTION app.fn_entonnoir (@debut DATE, @fin DATE)
 RETURNS TABLE
 AS RETURN
-WITH s AS (SELECT marche_max, COUNT(*) AS n FROM app.v_session WHERE date_session BETWEEN @debut AND @fin GROUP BY marche_max)
-SELECT m.marche, m.code, m.libelle, SUM(CASE WHEN s.marche_max >= m.marche THEN s.n ELSE 0 END) AS sessions
-  FROM (VALUES (1, 'session', 'Session'), (2, 'vue_produit', 'Vue d''une fiche produit'),
-               (3, 'ajout_panier', 'Ajout au panier'), (4, 'debut_commande', 'Début de commande'),
-               (5, 'choix_livraison', 'Choix de la livraison'),
-               (6, 'commande_confirmee', 'Commande confirmée')) AS m(marche, code, libelle)
-  LEFT JOIN s ON 1 = 1
- GROUP BY m.marche, m.code, m.libelle;
+SELECT m.marche, m.code, m.libelle, ISNULL(m.sessions, 0) AS sessions
+  FROM (SELECT COUNT(*)                                             AS n1,
+               SUM(CASE WHEN marche_max >= 2 THEN 1 ELSE 0 END)     AS n2,
+               SUM(CASE WHEN marche_max >= 3 THEN 1 ELSE 0 END)     AS n3,
+               SUM(CASE WHEN marche_max >= 4 THEN 1 ELSE 0 END)     AS n4,
+               SUM(CASE WHEN marche_max >= 5 THEN 1 ELSE 0 END)     AS n5,
+               SUM(CASE WHEN marche_max >= 6 THEN 1 ELSE 0 END)     AS n6
+          FROM app.v_session
+         WHERE date_session BETWEEN @debut AND @fin) AS t
+ CROSS APPLY (VALUES (1, 'session', 'Session', t.n1), (2, 'vue_produit', 'Vue d''une fiche produit', t.n2),
+                     (3, 'ajout_panier', 'Ajout au panier', t.n3), (4, 'debut_commande', 'Début de commande', t.n4),
+                     (5, 'choix_livraison', 'Choix de la livraison', t.n5),
+                     (6, 'commande_confirmee', 'Commande confirmée', t.n6)) AS m(marche, code, libelle, sessions);
 GO
 
 /* Par mois et par segment (client connecté, campagne). */

@@ -1,12 +1,13 @@
 """
 Requêteur : poser une question aux données sans écrire de SQL.
 
-Trois onglets : Guidé (sujet, indicateurs, axes, filtres, visuel), Mes requêtes (tableau de bord et requêtes enregistrées),
+Quatre onglets : Guidé (sujet, indicateurs, axes, filtres, visuel), Question (la même chose, écrite en français), Mes requêtes (tableau de bord et requêtes enregistrées),
 Catalogue (les indicateurs, leur définition, et ce que le requêteur sait lire).
-Règles et SQL : commun/requeteur.py. Affichage : commun/visuels.py. Enregistrement et journal : commun/suivi_requeteur.py.
+Règles et SQL : commun/requeteur.py. Lecture des questions : commun/question.py. Affichage : commun/visuels.py. Enregistrement et journal : commun/suivi_requeteur.py.
 """
 from __future__ import annotations
 
+import zlib
 from datetime import date
 
 import pandas as pd
@@ -15,14 +16,16 @@ import streamlit as st
 from commun import composants as C
 from commun import donnees
 from commun import format_fr as F
+from commun import question as N
 from commun import recherche as R
 from commun import requeteur as Q
 from commun import suivi_requeteur as S
 from commun import visuels as V
 
-ONGLETS = ["Guidé", "Mes requêtes", "Catalogue"]
+ONGLETS = ["Guidé", "Question", "Mes requêtes", "Catalogue"]
 SOUS_TITRES = {
     "Guidé": "Cocher les données, choisir le visuel. La requête s'écrit toute seule, en lecture seule.",
+    "Question": "Poser la question en français, même avec des fautes.",
     "Mes requêtes": "Les requêtes épinglées forment un tableau de bord. Leur largeur vient de la taille choisie.",
     "Catalogue": "Les indicateurs, leur définition, et ce que le requêteur sait lire.",
 }
@@ -48,7 +51,7 @@ if "rq_ouvrir" in E:                                           # posé par « Ou
     charger(E.pop("rq_ouvrir"))
     E["rq_onglet"] = "Guidé"
 
-haut, droite = st.columns([2.2, 1.5], vertical_alignment="bottom")
+haut, droite = st.columns([1.9, 1.7], vertical_alignment="bottom")
 with droite:
     onglet = st.segmented_control("Onglet", ONGLETS, default=None if "rq_onglet" in E else "Guidé", key="rq_onglet",
                                   label_visibility="collapsed") or "Guidé"
@@ -111,6 +114,23 @@ def choisir() -> Q.Choix:
     periode = st.selectbox("Période", list(periodes), index=list(periodes).index(c.periode) if c.periode in periodes else 0,
                            format_func=periodes.get, key=f"rq_p_{n}", label_visibility="collapsed")
     debut = fin = None
+    annees: list[str] = []
+    if periode == "annees":
+        toutes = [str(a) for a in range(Q.PREMIERE_ANNEE, DATE.year + 1)][-Q.ANNEES_MAX:]
+        depart = c.annees or toutes[-2:]
+        rangee = st.container(horizontal=True)
+        for a in toutes:
+            if rangee.checkbox(a, a in depart, key=f"rq_an_{n}_{a}"):
+                annees.append(a)
+        if not annees:
+            st.caption(f"Aucune année cochée : {periodes['a-date'].lower()}.")
+            periode = "a-date"
+        elif len(annees) == 1:
+            st.caption("Une seule année cochée : cocher une deuxième année pour comparer.")
+        elif str(DATE.year) in annees and (DATE.month, DATE.day) != (12, 31):
+            st.caption(f"{DATE.year} n'est pas finie : toutes les années s'arrêtent au {DATE:%d/%m}.")
+    elif "annee" in choisis and periode != "perso":
+        st.caption("Une seule année dans la période. Pour les mettre côte à côte, choisir « Comparer plusieurs années ».")
     if periode == "perso":
         g, d = st.columns(2)
         debut = g.date_input("Du", date.fromisoformat(c.debut) if c.debut else date(DATE.year, 1, 1), format="DD/MM/YYYY", key=f"rq_d_{n}")
@@ -131,19 +151,20 @@ def choisir() -> Q.Choix:
                            format_func=lambda x, a=a: V.etiquette(a, x), key=f"rq_fv_{n}_{a}", placeholder="Toutes les valeurs")
         if v:
             filtres[a] = v
+        elif a not in choisis:
+            st.caption(f"Aucune valeur choisie : rien n'est filtré. Pour comparer les valeurs entre elles, cocher l'axe « {Q.AXES[a].libelle} ».")
 
     nouveau = Q.Choix(sujet, indicateurs, choisis, filtres, periode, debut and debut.isoformat(), fin and fin.isoformat(),
-                      E.get(f"rq_v_{n}", c.visuel), c.taille, c.valeurs, c.comparer)
+                      E.get(f"rq_v_{n}", c.visuel), c.taille, c.valeurs, c.comparer, annees)
     return nouveau
 
 
-def habiller(c: Q.Choix) -> None:
+def habiller(c: Q.Choix, n, rangs: tuple[str, str] = ("5 · ", "6 · ")) -> None:
     """Visuel, taille et options, au-dessus de l'aperçu : on voit tout de suite l'effet de chaque choix."""
-    n = E["rq_version"]
     raisons = Q.raisons(c)
     if raisons[c.visuel]:                                      # le visuel d'avant n'a plus de sens : on prend le plus naturel
-        c.visuel = next((v for v in (("carte",) if not c.axes else ("courbe", "barres")) if not raisons[v]), "tableau")
-    st.markdown("**5 · Visuel**")
+        c.visuel = next((v for v in (("carte",) if not c.axes_lus else ("courbe", "barres")) if not raisons[v]), "tableau")
+    st.markdown(f"**{rangs[0]}Visuel**")
     for colonne, v in zip(st.columns(6), Q.VISUELS):
         if colonne.button(Q.VISUELS[v], key=f"rq_b_{n}_{v}", icon=ICONES[v], width="stretch", disabled=bool(raisons[v]),
                           type="primary" if v == c.visuel else "secondary", help=raisons[v] and raisons[v][0].upper() + raisons[v][1:] + "."):
@@ -155,7 +176,7 @@ def habiller(c: Q.Choix) -> None:
             groupes.setdefault(r, []).append(Q.VISUELS[v])
     if groupes:
         st.caption("Grisés. " + " · ".join(f"**{', '.join(v)}** : {r}" for r, v in groupes.items()))
-    st.markdown("**6 · Taille et options**")
+    st.markdown(f"**{rangs[1]}Taille et options**")
     t, o1, o2 = st.columns([1.3, 1, 1.4], vertical_alignment="center")
     c.taille = t.segmented_control("Taille", list(Q.TAILLES), default=c.taille, format_func=Q.TAILLES.get, key=f"rq_t_{n}",
                                    label_visibility="collapsed") or c.taille
@@ -166,7 +187,7 @@ def habiller(c: Q.Choix) -> None:
 
 
 @st.dialog("Enregistrer la requête")
-def fenetre_enregistrer(c: Q.Choix) -> None:
+def fenetre_enregistrer(c: Q.Choix, mode: str = "guide") -> None:
     nom = st.text_input("Nom", Q.titre(c), max_chars=120)
     epingler = st.checkbox("Épingler à mon tableau de bord", True)
     partager = st.checkbox("Partager : les autres comptes peuvent l'ouvrir, pas la modifier", False)
@@ -174,7 +195,7 @@ def fenetre_enregistrer(c: Q.Choix) -> None:
         st.caption("Période « à date » : la requête suivra les nouvelles données, nuit après nuit.")
     if st.button("Enregistrer", type="primary", disabled=not nom.strip()):
         try:
-            S.enregistrer(nom, c, epingler, partager)
+            S.enregistrer(nom, c, epingler, partager, mode)
         except Exception as exc:
             st.error(f"Rien n'a été enregistré ({exc if isinstance(exc, (ValueError, PermissionError)) else type(exc).__name__}).")
             return
@@ -182,9 +203,9 @@ def fenetre_enregistrer(c: Q.Choix) -> None:
         st.rerun()
 
 
-def lire(c: Q.Choix, requete_id: int | None = None) -> tuple[pd.DataFrame, date, date]:
+def lire(c: Q.Choix, requete_id: int | None = None, question: str | None = None, inconnus: list[str] | None = None) -> tuple[pd.DataFrame, date, date]:
     debut, fin = Q.bornes(c, DATE)
-    df = V.lire(c, debut, fin, requete_id)
+    df = V.lire(c, debut, fin, requete_id, question, inconnus)
     if c.comparer and not V.compare_possible(c, debut):
         df = V.avec_annee_precedente(c, df, debut, fin, requete_id)
     return df, debut, fin
@@ -204,10 +225,16 @@ def guide() -> None:
             st.warning("La date de début est après la date de fin.")
             return
         with st.container(border=True):
-            habiller(c)
+            habiller(c, E["rq_version"])
+        apercu(c)
+
+
+def apercu(c: Q.Choix, question: str | None = None, inconnus: list[str] | None = None) -> None:
+    """Le résultat, le tableau, la requête et les boutons : les mêmes pour Guidé et Question."""
+    with st.container():
         try:
             Q.valider(c)
-            df, debut, fin = lire(c)
+            df, debut, fin = lire(c, None, question, inconnus)
         except Q.ChoixRefuse as exc:
             st.warning(str(exc))
             return
@@ -232,11 +259,80 @@ def guide() -> None:
         b1, b2, _ = st.columns([1.3, 1, 1.6])
         if b1.button("Enregistrer la requête", type="primary", icon=":material/bookmark:", disabled=bool(raison), help=raison,
                      key="rq_enregistrer", width="stretch"):
-            fenetre_enregistrer(c)
+            fenetre_enregistrer(c, "question" if question else "guide")
         b2.download_button("Exporter en CSV", V.csv(c, df, DATE, NUIT, debut, fin), file_name="requeteur.csv", mime="text/csv",
                            icon=":material/download:", key="rq_csv", width="stretch")
         st.caption(f"Lecture seule · {F.nombre(Q.LIGNES_MAX)} lignes au plus · 30 s au plus"
                    + (" · exécution journalisée" if E.get("rq_journal_ok") else " · journal indisponible"))
+
+
+# ================================================================ onglet Question
+EXEMPLES = ["chiffre d'affaires par canal en 2025", "chiffre d'affaires par année et par mois", "taux de retard par transporteur",
+            "taux de retour de la mode femme"]
+
+
+@st.cache_resource(ttl=3600, show_spinner="Lecture du vocabulaire...")
+def vocabulaire(jour: date) -> N.Vocabulaire:
+    """Mots connus : le catalogue, les synonymes, et les valeurs présentes dans les données. Relu chaque heure."""
+    lues = {a: [str(x) for x in donnees.lire(Q.valeurs_axe(sujet, a), (), "REQUETEUR")["valeur"] if x is not None]
+            for a, sujet in N.SOURCES.items()}
+    return N.vocabulaire(lues | N.VALEURS_FIXES)
+
+
+def essayer(exemple: str) -> None:
+    E["rq_question"] = exemple
+
+
+def questionner() -> None:
+    if message := E.pop("rq_message", None):
+        st.success(message)
+    texte = st.text_input("Question", key="rq_question", max_chars=300, label_visibility="collapsed",
+                          placeholder="Exemple : marge brute par univers en 2025").strip()
+    for colonne, exemple in zip(st.columns(len(EXEMPLES)), EXEMPLES):
+        colonne.button(exemple, key=f"rq_ex_{EXEMPLES.index(exemple)}", on_click=essayer, args=(exemple,), width="stretch")
+    if not texte:
+        st.caption("Une question contient un indicateur, et si besoin un axe (« par canal »), un filtre (« à Sfax ») et une période (« en mars 2026 »). "
+                   "Aucune intelligence artificielle : des règles, donc toujours la même réponse à la même question.")
+        return
+    try:
+        r = N.comprendre(texte, vocabulaire(DATE), DATE)
+    except Exception as exc:
+        st.warning(V.message_erreur(exc), icon=":material/database_off:")
+        return
+    corrections = ("Fautes corrigées : " + ", ".join(f"« {a} » lu « {b} »" for a, b in r.corrections)) if r.corrections else ""
+    if not r.choix:
+        posees = E.setdefault("rq_refusees", set())
+        if texte not in posees:
+            posees.add(texte)
+            S.journaliser(None, "refusee", None, 0, r.refus, None, texte, r.inconnus)
+        st.warning(r.refus)
+        if corrections:
+            st.caption(corrections)
+        if r.inconnus:
+            st.caption("Mots non compris : " + ", ".join(f"« {m} »" for m in r.inconnus))
+        if r.suggestions:
+            st.caption("Indicateurs proches : " + ", ".join(r.suggestions) + ". La liste complète est dans l'onglet Catalogue.")
+        return
+    with st.container(border=True):
+        g, d = st.columns([3.6, 1], vertical_alignment="center")
+        g.markdown("**Compris**  \n" + " · ".join(f"{k} : **{v}**" for k, v in r.compris))
+        if corrections:
+            g.caption(corrections)
+        d.button("Ajuster dans Guidé", key="rq_ajuster", icon=":material/tune:", on_click=ajuster, args=(r.choix,))
+    if r.inconnus:
+        st.warning("Mots non compris : " + ", ".join(f"« {m} »" for m in r.inconnus) + ". **Le résultat n'en tient pas compte.**")
+    for phrase in r.laisses:
+        st.warning(phrase)
+    n = f"q{zlib.crc32(texte.encode())}"                       # une autre question repart de zéro
+    c = r.choix
+    c.visuel = E.get(f"rq_v_{n}", c.visuel)
+    with st.container(border=True):
+        habiller(c, n, ("", ""))
+    apercu(c, texte, r.inconnus)
+
+
+def ajuster(c: Q.Choix) -> None:
+    E["rq_ouvrir"] = c
 
 
 # ================================================================ onglet Mes requêtes
@@ -394,4 +490,4 @@ def catalogue() -> None:
                                    for (c, a), r in Q.AXES_ECARTES.items()]), hide_index=True, width="stretch")
 
 
-{"Guidé": guide, "Mes requêtes": mes_requetes, "Catalogue": catalogue}[onglet]()
+{"Guidé": guide, "Question": questionner, "Mes requêtes": mes_requetes, "Catalogue": catalogue}[onglet]()

@@ -1,0 +1,276 @@
+[
+ {
+  "question": "montre moi les ventes par gouvernorat l'an dernier",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [
+   "gouvernorat"
+  ],
+  "filtres": {},
+  "periode": "2025",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "combien de nouveau client à Sousse en 2025",
+  "indicateurs": [
+   "KPI-51"
+  ],
+  "axes": [],
+  "filtres": {
+   "gouvernorat": [
+    "Sousse"
+   ]
+  },
+  "periode": "2025",
+  "visuel": "carte",
+  "comparer": false
+ },
+ {
+  "question": "evolution de la marge brute en électroménager",
+  "indicateurs": [
+   "KPI-08"
+  ],
+  "axes": [
+   "mois"
+  ],
+  "filtres": {
+   "univers": [
+    "Électroménager"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": "courbe",
+  "comparer": false
+ },
+ {
+  "question": "taux de livrason au premier passage par transporteur",
+  "indicateurs": [
+   "KPI-44"
+  ],
+  "axes": [
+   "transporteur"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "panier moyen par segment de fidélité en 2024",
+  "indicateurs": [
+   "KPI-10"
+  ],
+  "axes": [
+   "segment"
+  ],
+  "filtres": {},
+  "periode": "2024",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "part de l'application mobile par mois",
+  "indicateurs": [
+   "KPI-11"
+  ],
+  "axes": [
+   "mois"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": "courbe",
+  "comparer": false
+ },
+ {
+  "question": "stock du sahel",
+  "indicateurs": [
+   "KPI-22"
+  ],
+  "axes": [],
+  "filtres": {
+   "entrepot": [
+    "Entrepôt Sahel"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": "carte",
+  "comparer": false
+ },
+ {
+  "question": "quels produits ont la meilleure marge ?",
+  "indicateurs": [
+   "KPI-08"
+  ],
+  "axes": [
+   "produit"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "dépenses publicitaires sur facebook et google en 2025",
+  "indicateurs": [
+   "KPI-26"
+  ],
+  "axes": [],
+  "filtres": {
+   "canal_media": [
+    "Facebook",
+    "Google"
+   ]
+  },
+  "periode": "2025",
+  "visuel": "carte",
+  "comparer": false
+ },
+ {
+  "question": "CA net 2025 par canal en barres",
+  "indicateurs": [
+   "KPI-06"
+  ],
+  "axes": [
+   "canal"
+  ],
+  "filtres": {},
+  "periode": "2025",
+  "visuel": "barres",
+  "comparer": false
+ },
+ {
+  "question": "commandes depuis septembre par mois",
+  "indicateurs": [
+   "KPI-01"
+  ],
+  "axes": [
+   "mois"
+  ],
+  "filtres": {},
+  "periode": [
+   "2026-09-01",
+   "2026-12-23"
+  ],
+  "visuel": "courbe",
+  "comparer": false
+ },
+ {
+  "question": "délai de reversement par transporteur",
+  "indicateurs": [
+   "KPI-33"
+  ],
+  "axes": [
+   "transporteur"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "remise moyenne par univers",
+  "indicateurs": [
+   "KPI-50"
+  ],
+  "axes": [
+   "univers"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "comparer le chiffre d'affaires 2026 et 2025 par mois",
+  "indicateurs": [
+   "KPI-04"
+  ],
+  "axes": [
+   "mois"
+  ],
+  "filtres": {},
+  "periode": "annees",
+  "visuel": "courbe",
+  "comparer": false,
+  "annees": [
+   "2025",
+   "2026"
+  ]
+ },
+ {
+  "question": "taux de conversion des campagnes",
+  "indicateurs": [
+   "KPI-53"
+  ],
+  "axes": [
+   "campagne"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "avis négatifs sur Rapid Colis",
+  "indicateurs": [
+   "KPI-54"
+  ],
+  "axes": [],
+  "filtres": {
+   "transporteur": [
+    "Rapid Colis"
+   ]
+  },
+  "periode": "a-date",
+  "visuel": "carte",
+  "comparer": false
+ },
+ {
+  "question": "nb de cmd par appareil",
+  "indicateurs": [
+   "KPI-01"
+  ],
+  "axes": [
+   "appareil"
+  ],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "retours par motif",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "absentéisme par service",
+  "indicateurs": null,
+  "axes": [],
+  "filtres": {},
+  "periode": "a-date",
+  "visuel": null,
+  "comparer": false
+ },
+ {
+  "question": "taux de rupture à l'entrepôt sud en 2025",
+  "indicateurs": [
+   "KPI-48"
+  ],
+  "axes": [],
+  "filtres": {
+   "entrepot": [
+    "Entrepôt Sud"
+   ]
+  },
+  "periode": "2025",
+  "visuel": "carte",
+  "comparer": false
+ }
+]
