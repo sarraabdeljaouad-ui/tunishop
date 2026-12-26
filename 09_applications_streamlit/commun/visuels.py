@@ -4,6 +4,7 @@ from __future__ import annotations
 import html
 import io
 import time
+from decimal import Decimal
 
 import altair as alt
 import pandas as pd
@@ -22,6 +23,7 @@ COULEURS = ["#134E5E", "#1F7A8C", "#5FA5AE", "#97C5CB", "#CBE0E3", "#E3A857", "#
 PRINCIPALE, PRECEDENTE = "#1F7A8C", "#B8C4CE"
 # plusieurs années : la plus récente d'abord
 COULEURS_ANNEES = ["#134E5E", "#E3A857", "#5FA5AE", "#A65E4E", "#B8C4CE"]
+TROP_DE_VALEURS = "Trop de valeurs pour les écrire sur le graphique : elles s'affichent au survol, et dans le tableau."
 HAUTEURS = {"petit": 190, "moyen": 300, "grand": 430}
 
 
@@ -68,6 +70,12 @@ def sans_annee(axe: str, v) -> str:
     if axe == "mois":
         return F.MOIS_COURT[int(str(v).split("-")[1]) - 1]
     return str(v).split("-")[1] if axe == "trimestre" else etiquette(axe, v)
+
+
+def est_nombre(colonne: pd.Series) -> bool:
+    """Vrai pour une colonne de nombres, décimaux de SQL Server compris."""
+    valeurs = colonne.dropna()
+    return len(valeurs) > 0 and all(isinstance(v, (int, float, Decimal)) and not isinstance(v, bool) for v in valeurs.astype(object))
 
 
 # ---------------------------------------------------------------- lecture
@@ -263,11 +271,13 @@ def _barres(c, ind, df, hauteur) -> str | None:
         graphe = base.mark_bar(cornerRadiusEnd=3)
         texte = base.mark_text(align="left", dx=5, fontSize=11).encode(text="texte:N", color=alt.value("#334E68"))
         hauteur, montrer = max(hauteur, len(ordre) * (24 if series == 1 else 34 if series == 2 else 14 * series + 8)), c.valeurs
+    if c.valeurs and not montrer:
+        note = TROP_DE_VALEURS
     st.altair_chart(((graphe + texte) if montrer else graphe).properties(height=hauteur), width="stretch")
     return note
 
 
-def _courbe(c, ind, df, hauteur) -> None:
+def _courbe(c, ind, df, hauteur) -> str | None:
     g = _donnees_graphe(c, ind, df)
     ordre, (couleur, series) = _ordre(c, g), _series(g, c)
     base = alt.Chart(g).encode(
@@ -275,9 +285,13 @@ def _courbe(c, ind, df, hauteur) -> None:
         y=alt.Y("v:Q", title=None, axis=_axe_valeurs(ind), scale=alt.Scale(zero=ind.cumul.startswith("Oui"))), color=couleur,
         tooltip=[alt.Tooltip("axe:N", title=Q.AXES[c.axes_lus[0]].libelle), alt.Tooltip("texte:N", title=ind.nom), alt.Tooltip("serie:N", title="")])
     graphe = base.mark_line(point=True, strokeWidth=2.5)
-    if c.valeurs and len(g) <= 14 and series <= 2:             # trois courbes et leurs valeurs se chevauchent : elles restent au survol
-        graphe = graphe + base.mark_text(dy=-11, fontSize=11).encode(text="texte:N", color=alt.value("#334E68"))
+    montrer = c.valeurs and len(g) <= 14 and series <= 2       # trois courbes et leurs valeurs se chevauchent : elles restent au survol
+    if montrer:                                                # un contour de la couleur du fond détache la valeur de la ligne
+        texte = base.encode(text="texte:N")
+        graphe = (graphe + texte.mark_text(dy=-11, fontSize=11, stroke="#F4F6F8", strokeWidth=4, strokeJoin="round").encode(color=alt.value("#F4F6F8"))
+                  + texte.mark_text(dy=-11, fontSize=11).encode(color=alt.value("#334E68")))
     st.altair_chart(graphe.properties(height=hauteur), width="stretch")
+    return TROP_DE_VALEURS if c.valeurs and not montrer else None
 
 
 def parts(c: Q.Choix, ind: Q.Indicateur, df: pd.DataFrame) -> pd.DataFrame:
@@ -343,7 +357,8 @@ def montrer(c: Q.Choix, df: pd.DataFrame, serre: bool = False) -> None:
         if note := _barres(c, ind, df, hauteur):
             st.caption(note)
     elif c.visuel == "courbe":
-        _courbe(c, ind, df, hauteur)
+        if note := _courbe(c, ind, df, hauteur):
+            st.caption(note)
     elif c.visuel in ("anneau", "secteurs"):
         _anneau(c, ind, df, hauteur)
     else:

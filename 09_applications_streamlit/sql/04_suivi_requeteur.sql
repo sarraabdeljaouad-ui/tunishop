@@ -18,7 +18,7 @@ CREATE TABLE suivi_requeteur.requete (
     proprietaire        NVARCHAR(150)      NOT NULL,          -- compte de la boutique
     nom                 NVARCHAR(120)      NOT NULL,
     mode                VARCHAR(10)        NOT NULL CONSTRAINT DF_requete_mode DEFAULT ('guide'),
-    configuration       NVARCHAR(MAX)      NOT NULL,          -- choix de l'écran, jamais de SQL
+    configuration       NVARCHAR(MAX)      NOT NULL,          -- JSON : choix de l'écran, ou texte SQL si mode = 'sql'
     est_epinglee        BIT                NOT NULL CONSTRAINT DF_requete_epinglee DEFAULT (0),
     est_partagee        BIT                NOT NULL CONSTRAINT DF_requete_partagee DEFAULT (0),
     est_archivee        BIT                NOT NULL CONSTRAINT DF_requete_archivee DEFAULT (0),

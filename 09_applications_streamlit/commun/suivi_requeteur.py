@@ -6,6 +6,7 @@ Une requête ne se supprime pas, elle s'archive. Une personne ne modifie que ses
 """
 from __future__ import annotations
 
+import json
 import os
 
 import pandas as pd
@@ -78,6 +79,26 @@ def enregistrer(nom: str, choix: Choix, epingler: bool = False, partager: bool =
             "VALUES (?, ?, ?, ?, ?, ?)", _moi(), nom, mode, choix.en_json(), int(epingler), int(partager))
 
 
+def enregistrer_sql(nom: str, sql: str, epingler: bool = False, partager: bool = False) -> None:
+    """Le texte est relu avant d'être gardé, et encore avant chaque exécution."""
+    from commun import editeur_sql
+    if r := editeur_sql.raison():
+        raise PermissionError(r)
+    propre, nom = editeur_sql.verifier(sql), " ".join(nom.split())[:120]
+    if not nom:
+        raise ValueError("Donner un nom à la requête.")
+    _ecrire("INSERT INTO suivi_requeteur.requete (proprietaire, nom, mode, configuration, est_epinglee, est_partagee) "
+            "VALUES (?, ?, ?, ?, ?, ?)", _moi(), nom, "sql", json.dumps({"sql": propre}, ensure_ascii=False), int(epingler), int(partager))
+
+
+def texte_sql(configuration: str) -> str:
+    """Le SQL d'une requête enregistrée en mode sql."""
+    try:
+        return str(json.loads(configuration)["sql"])
+    except (ValueError, KeyError, TypeError):
+        raise ValueError("texte illisible") from None
+
+
 def miennes(archivees: bool = False) -> pd.DataFrame:
     return _lire(f"SELECT {COLONNES} FROM suivi_requeteur.requete WHERE proprietaire = ? AND est_archivee = ? "
                  "ORDER BY nom, requete_id", _moi(), int(archivees))
@@ -117,7 +138,8 @@ def archiver(requete_id: int, oui: bool) -> None:
 
 # ---------------------------------------------------------------- journal
 def journaliser(choix: Choix | None, statut: str, lignes: int | None, duree_ms: int, message: str | None = None,
-                requete_id: int | None = None, question: str | None = None, inconnus: list[str] | None = None) -> bool:
+                requete_id: int | None = None, question: str | None = None, inconnus: list[str] | None = None,
+                sql: str | None = None) -> bool:
     """Une ligne par exécution. Un journal en panne ne bloque pas la lecture : la fonction rend alors False."""
     if os.environ.get("TUNISHOP_SANS_JOURNAL"):                 # test de fumée : rien n'est écrit
         return True
@@ -127,7 +149,8 @@ def journaliser(choix: Choix | None, statut: str, lignes: int | None, duree_ms: 
     try:
         _ecrire("INSERT INTO suivi_requeteur.journal_execution (utilisateur, mode, requete_id, configuration, statut, nb_lignes, "
                 "duree_ms, message, question, mots_inconnus) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", a["nom"] if a else None,
-                "question" if question else "guide", requete_id, choix.en_json() if choix else "{}", statut, lignes, duree_ms,
+                "sql" if sql is not None else "question" if question else "guide", requete_id,
+                json.dumps({"sql": sql}, ensure_ascii=False) if sql is not None else choix.en_json() if choix else "{}", statut, lignes, duree_ms,
                 (message or None) and message[:400], (question or None) and question[:300],
                 (" ".join(inconnus or []) or None) and " ".join(inconnus)[:200])
         return True

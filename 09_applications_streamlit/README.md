@@ -15,7 +15,7 @@ TuniShop_DWH, TuniShop_ANALYTICS  ->  vues app et courant  ->  écrans, en lectu
 | `back_office/` | 14 écrans : Dashboard, Requêteur, Commandes, Clients, Marketing, Produits, Stocks, Fournisseurs, Achats, Livraisons, Finance, Administration, Chaîne de nuit, Suivi des modèles |
 | `vue_360/` | Recherche, Alertes 360, Voix du client, et les fiches client, commande, produit, fournisseur et transporteur |
 | `commun/` | Accès aux données, actions, calculs d'affichage, formats, recherche floue |
-| `sql/` | 58 objets dans TuniShop_DWH et 6 vues dans TuniShop_ANALYTICS, schéma app. Requêteur : 9 vues (schéma requeteur) et 2 tables dans TuniShop_ADMIN (schéma suivi_requeteur) |
+| `sql/` | 58 objets dans TuniShop_DWH et 6 vues dans TuniShop_ANALYTICS, schéma app. Requêteur : 9 vues (schéma requeteur) et 2 tables dans TuniShop_ADMIN (schéma suivi_requeteur), et l'utilisateur limité de l'éditeur SQL |
 | `installer.py` | Installe, contrôle et compare ces vues |
 | `controler_requeteur.py` | Compare chaque indicateur du requêteur aux cubes |
 | `fumee.py` | Ouvre les 22 écrans sur les vraies bases, sans rien écrire |
@@ -34,7 +34,7 @@ TuniShop_DWH, TuniShop_ANALYTICS  ->  vues app et courant  ->  écrans, en lectu
 
 ## Requêteur
 
-Une personne choisit un sujet, des indicateurs, deux axes au plus et un visuel. Ou elle pose sa question en français, même avec des fautes. La requête est écrite pour elle.
+Une personne choisit un sujet, des indicateurs, deux axes au plus et un visuel. Ou elle pose sa question en français, même avec des fautes. La requête est écrite pour elle. Un Analyste peut aussi écrire son SQL.
 
 - **51 des 57 indicateurs du catalogue**, avec leur définition. Les 6 autres sont listés avec la raison.
 - **Une vue par sujet, un seul grain par vue.** Un montant de commande n'est jamais additionné par article.
@@ -42,9 +42,10 @@ Une personne choisit un sujet, des indicateurs, deux axes au plus et un visuel. 
 - **Pas d'intelligence artificielle.** Un vocabulaire et des règles : la même question donne toujours la même réponse. L'écran montre ce qu'il a compris, et refuse ce qu'il traduirait de travers (« hors », « plus de »). Mesure du 25/12/2026, à la première lecture : 19 questions sur 20 écrites avec les mots du catalogue, 14 sur 25 écrites comme on parle. Sur les 11 autres : 8 refusées, 1 fausse avec un avertissement, 2 fausses sans avertissement. Ces phrases ont ensuite servi à compléter les tournures (`tests/questions_*.json`).
 - **Plusieurs années** sur un même visuel, une couleur par année. Si l'année en cours est cochée, toutes s'arrêtent au même jour.
 - **Aucune donnée personnelle** dans les vues. Les valeurs choisies passent en paramètres, 10 000 lignes et 30 secondes au plus.
+- **Éditeur SQL, réservé au rôle Analyste.** SQL Server exécute chaque requête sous `requeteur_sql`, un utilisateur sans connexion ni mot de passe qui ne lit que les 9 vues. Une relecture refuse avant cela tout ce qui n'est pas un seul SELECT sur ces vues, et dit pourquoi. `installer.py controler` rejoue 9 tentatives interdites. L'éditeur est fermé dans la démo.
 - **Lire est libre, enregistrer demande un compte.** Une requête s'archive, elle ne s'efface pas. Chaque exécution laisse une ligne au journal.
 
-Règles et SQL dans `commun/requeteur.py`, lecture des questions dans `commun/question.py`, affichage dans `commun/visuels.py`, enregistrement dans `commun/suivi_requeteur.py`.
+Règles et SQL dans `commun/requeteur.py`, lecture des questions dans `commun/question.py`, éditeur SQL dans `commun/editeur_sql.py`, affichage dans `commun/visuels.py`, enregistrement dans `commun/suivi_requeteur.py`.
 
 ## Installer
 

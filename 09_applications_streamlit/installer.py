@@ -10,6 +10,7 @@
 « nettoyer » montre ce qu'il retirerait. Avec --reel, il exige une sauvegarde de moins de 24 heures.
 Aucune donnée métier n'est modifiée : ce sont des vues et des fonctions de lecture, et deux tables pour le requêteur
 (requêtes enregistrées et journal, dans TuniShop_ADMIN), créées si elles manquent et jamais vidées.
+L'éditeur SQL ajoute un utilisateur sans connexion dans TuniShop_DWH. « controler » vérifie qu'il ne lit que les vues du requêteur.
 """
 from __future__ import annotations
 
@@ -32,6 +33,7 @@ log = logging.getLogger("application")
 SCRIPTS = {"TuniShop_DWH": "01_vues_entrepot.sql", "TuniShop_ANALYTICS": "02_vues_360.sql"}
 # requêteur : (base, script, schéma), dans l'ordre. Ses vues lisent app.v_canal : elles viennent après.
 REQUETEUR = (("TuniShop_DWH", "03_vues_requeteur.sql", "requeteur"), ("TuniShop_ADMIN", "04_suivi_requeteur.sql", "suivi_requeteur"))
+EDITEUR = ("TuniShop_DWH", "05_editeur_sql.sql", "requeteur_sql")      # identité de l'éditeur SQL, limitée au schéma requeteur
 ANCIENS_SCHEMAS = ("ana", "pbi", "ctl")                       # résultats d'avant la reprise dans analyse et courant
 # deux vues de TuniShop_ADMIN sur l'ancien journal des analyses, que rien ne lit ; le journal actuel est analyse.journal_*
 VUES_ADMIN = {"TuniShop_ADMIN": {("audit", "v_publication_analytics"), ("audit", "v_execution_analytics")}}
@@ -70,6 +72,11 @@ def adapter(texte: str, suffixe: str) -> str:
 def adapter_requeteur(texte: str, suffixe: str) -> str:
     """Les scripts du requêteur dans leurs schémas d'essai. Ils continuent de lire les vues bi et app."""
     return re.sub(r"\b(suivi_requeteur|requeteur)\b(?=\.|'\)| AUTHORIZATION)", lambda m: m[1] + suffixe, texte)
+
+
+def adapter_editeur(texte: str, suffixe: str) -> str:
+    """Un utilisateur d'essai, qui ne lit que le schéma d'essai."""
+    return re.sub(r"\brequeteur(?:_sql)?\b", lambda m: m[0] + suffixe, texte)
 
 
 def vues_requeteur() -> list[str]:
@@ -124,6 +131,9 @@ def deployer(a) -> int:
         jouer(fichier, adapter_requeteur(texte, a.suffixe))
         n = len(re.findall(r"^\s*CREATE (?:OR ALTER VIEW|TABLE)\b", texte, flags=re.M))
         log.info("  %-20s schéma %-9s %2d objets  %.1f s", base, sch + a.suffixe, n, time.time() - t0)
+    base, fichier, compte = EDITEUR
+    jouer(fichier, adapter_editeur((ICI / "sql" / fichier).read_text(encoding="utf-8-sig"), a.suffixe))
+    log.info("  %-20s utilisateur %s, sans connexion", base, compte + a.suffixe)
     return 0
 
 
@@ -133,6 +143,13 @@ FAITS_REQUETEUR = {"v_commandes": "v_fact_commandes", "v_ventes": "v_fact_ventes
                    "v_marketing": "v_fact_marketing_quotidien", "v_paiements": "v_fact_paiements WHERE date_paiement_sk > 0",
                    "v_avis": "v_fact_avis", "v_remboursements": "v_fact_remboursements", "v_achats": "v_fact_achats_fournisseur"}
 
+
+# ce que l'identité de l'éditeur SQL ne doit pas pouvoir faire ; aucune de ces requêtes ne changerait une ligne si elle passait
+INTERDITS_EDITEUR = (
+    "SELECT TOP (1) * FROM bi.v_dim_client", "SELECT TOP (1) * FROM app.v_canal", "SELECT TOP (1) * FROM dw.dim_client",
+    "SELECT TOP (1) * FROM TuniShop_ANALYTICS.courant.v_client_identite", "SELECT TOP (1) * FROM TuniShop_ADMIN.suivi_requeteur.requete",
+    "SELECT TOP (1) * FROM TuniShop_OLTP.sys.tables", "UPDATE requeteur.v_marketing SET depense_ht = 0 WHERE 1 = 0",
+    "DELETE FROM requeteur.v_commandes WHERE 1 = 0", "REVERT")
 
 CLIENTS_ANNEE = (" FROM bi.v_fact_commandes f JOIN bi.v_dim_date d ON d.date_sk = f.date_commande_sk "
                  "JOIN bi.v_dim_statut_commande s ON s.statut_commande_sk = f.statut_commande_sk "
@@ -152,6 +169,37 @@ x AS (
       FROM bi.v_fact_mouvements_stock m JOIN bi.v_dim_produit p ON p.produit_sk = m.produit_sk CROSS JOIN bornes b
      WHERE m.date_sk > b.debut AND m.date_sk <= b.fin GROUP BY p.produit_id)
 SELECT COUNT(*) FROM (SELECT produit_id FROM x GROUP BY produit_id HAVING SUM(q) <> 0) AS e"""
+
+
+def barriere(a) -> int:
+    """Sous l'identité de l'éditeur SQL : les 9 vues se lisent, tout le reste est refusé par SQL Server lui-même."""
+    base, _, compte = EDITEUR
+    cnx, s, ko = ouvrir(base).cnx, a.suffixe, 0
+    temoin, qui = cnx.cursor().execute(
+        f"SET NOCOUNT ON; DECLARE @t VARBINARY(8000); EXECUTE AS USER = N'{compte + s}' WITH COOKIE INTO @t; "
+        "SELECT @t AS temoin, USER_NAME() AS qui;").fetchone()
+    try:
+        ko += qui != compte + s
+        for v in vues_requeteur():
+            try:
+                cnx.cursor().execute(f"SELECT TOP (1) * FROM requeteur{s}.{v}").fetchall()
+            except Exception as e:
+                ko += 1
+                log.info("  Éditeur SQL : %s illisible : %s", v, str(e)[:200])
+        refus = 0
+        for q in INTERDITS_EDITEUR:
+            try:
+                cnx.cursor().execute(q.replace("requeteur.", f"requeteur{s}."))
+                ko += 1
+                log.info("  Éditeur SQL : DEVRAIT ÊTRE REFUSÉ : %s", q)
+            except Exception:
+                refus += 1
+    finally:
+        cnx.cursor().execute(f"REVERT WITH COOKIE = 0x{bytes(temoin).hex()};")
+        cnx.close()
+    log.info("  Éditeur SQL : %d vues lues, %d tentatives interdites sur %d refusées  %s", len(vues_requeteur()), refus, len(INTERDITS_EDITEUR),
+             "OK" if not ko else "ÉCART")
+    return ko
 
 
 def controler(a) -> int:
@@ -201,6 +249,7 @@ def controler(a) -> int:
         egal = abs(x - y) < 0.01
         ko += not egal
         log.info("  %-32s %18.3f %18.3f  %s", libelle, x, y, "OK" if egal else "ÉCART")
+    ko += barriere(a)
     stock = f"SELECT COUNT(*) FROM {sch}.v_etat_donnees e CROSS APPLY {sch}.fn_stock(e.date_derniere_commande) f"
     mesures = [       # pour information : ne changent pas le verdict
         ("Clients actifs de l'année, par client", "SELECT COUNT(DISTINCT c.client_id)" + CLIENTS_ANNEE),
@@ -311,6 +360,8 @@ def supprimer(a) -> int:
         sql = ouvrir(base)
         liste = a_retirer(sql, base, a.suffixe)
         retirer(sql, liste, [schema(a.suffixe), *(x + a.suffixe for b, _, x in REQUETEUR if b == base)])
+        if base == EDITEUR[0]:
+            sql.exec(f"DROP USER IF EXISTS [{EDITEUR[2] + a.suffixe}]")
         log.info("  %-20s schémas %s supprimés, %d objets", base, a.suffixe, len(liste))
     return 0
 

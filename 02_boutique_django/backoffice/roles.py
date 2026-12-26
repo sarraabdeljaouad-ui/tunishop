@@ -7,7 +7,7 @@ ROLES = {
     "Achats": ["agir_achats"],
     "Logistique": ["agir_logistique", "agir_ventes"],
     "Finance": ["agir_finance"],
-    "Analyste": [],                                              # tous les écrans, en lecture ; l'éditeur SQL lui sera réservé
+    "Analyste": [],                                              # tous les écrans, en lecture, et l'éditeur SQL du requêteur
     "Administrateur": ["agir_ventes", "agir_logistique", "agir_achats", "agir_stocks", "agir_catalogue",
                        "agir_marketing", "agir_finance", "administrer"],
 }

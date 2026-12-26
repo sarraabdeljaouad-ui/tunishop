@@ -614,7 +614,7 @@ def comprendre(question: str, v: Vocabulaire, jour: date) -> Comprehension:
                     filtres[a].append(x)
         elif sens[0] != ("statut", "Livrée"):                  # « quel transporteur livre... » : un verbe, pas un statut
             # répondre sans ce filtre donnerait un chiffre qui a l'air juste
-            r.refus = f"« {sens[0][1]} » ({Q.AXES[sens[0][0]].libelle.lower()}) ne peut pas filtrer : {noms}."
+            r.refus = f"« {sens[0][1]} » ({Q.AXES[sens[0][0]].libelle.lower()}) ne peut pas filtrer : {noms}. Axes possibles : {_noms_axes(sujet, codes)}."
             r.suggestions = []
             return r
 

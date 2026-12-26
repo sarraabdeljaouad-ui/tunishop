@@ -1,9 +1,9 @@
 """
 Requêteur : poser une question aux données sans écrire de SQL.
 
-Quatre onglets : Guidé (sujet, indicateurs, axes, filtres, visuel), Question (la même chose, écrite en français), Mes requêtes (tableau de bord et requêtes enregistrées),
-Catalogue (les indicateurs, leur définition, et ce que le requêteur sait lire).
-Règles et SQL : commun/requeteur.py. Lecture des questions : commun/question.py. Affichage : commun/visuels.py. Enregistrement et journal : commun/suivi_requeteur.py.
+Cinq onglets : Guidé (sujet, indicateurs, axes, filtres, visuel), Question (la même chose, écrite en français), SQL (réservé au rôle Analyste),
+Mes requêtes (tableau de bord et requêtes enregistrées), Catalogue (les indicateurs, leur définition, et ce que le requêteur sait lire).
+Règles et SQL : commun/requeteur.py. Lecture des questions : commun/question.py. Éditeur SQL et ses barrières : commun/editeur_sql.py. Affichage : commun/visuels.py. Enregistrement et journal : commun/suivi_requeteur.py.
 """
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ import streamlit as st
 
 from commun import composants as C
 from commun import donnees
+from commun import editeur_sql as X
 from commun import format_fr as F
 from commun import question as N
 from commun import recherche as R
@@ -22,10 +23,11 @@ from commun import requeteur as Q
 from commun import suivi_requeteur as S
 from commun import visuels as V
 
-ONGLETS = ["Guidé", "Question", "Mes requêtes", "Catalogue"]
+ONGLETS = ["Guidé", "Question", "SQL", "Mes requêtes", "Catalogue"]
 SOUS_TITRES = {
     "Guidé": "Cocher les données, choisir le visuel. La requête s'écrit toute seule, en lecture seule.",
     "Question": "Poser la question en français, même avec des fautes.",
+    "SQL": "Écrire la requête soi-même, sur les vues du requêteur seulement. Réservé au rôle Analyste.",
     "Mes requêtes": "Les requêtes épinglées forment un tableau de bord. Leur largeur vient de la taille choisie.",
     "Catalogue": "Les indicateurs, leur définition, et ce que le requêteur sait lire.",
 }
@@ -50,8 +52,13 @@ if "rq_choix" not in E:
 if "rq_ouvrir" in E:                                           # posé par « Ouvrir », avant le choix de l'onglet
     charger(E.pop("rq_ouvrir"))
     E["rq_onglet"] = "Guidé"
+if "rq_sql_ouvrir" in E:
+    E["rq_sql_depart"] = E.pop("rq_sql_ouvrir")
+    E["rq_sql_version"] = E.get("rq_sql_version", 0) + 1
+    E.pop("rq_sql_resultat", None)
+    E["rq_onglet"] = "SQL"
 
-haut, droite = st.columns([1.9, 1.7], vertical_alignment="bottom")
+haut, droite = st.columns([1.7, 1.9], vertical_alignment="bottom")
 with droite:
     onglet = st.segmented_control("Onglet", ONGLETS, default=None if "rq_onglet" in E else "Guidé", key="rq_onglet",
                                   label_visibility="collapsed") or "Guidé"
@@ -255,6 +262,9 @@ def apercu(c: Q.Choix, question: str | None = None, inconnus: list[str] | None =
         with st.expander("Voir la requête générée"):
             st.code(Q.litterale(*Q.construire(c, debut, fin)), language="sql")
             st.caption("Lisible telle quelle dans SSMS, sur la base TuniShop_DWH.")
+            if not X.raison():
+                st.button("Ouvrir dans l'éditeur SQL", key="rq_vers_sql", icon=":material/code:", on_click=vers_sql,
+                          args=(Q.litterale(*Q.construire(c, debut, fin)),))
         raison = S.raison()
         b1, b2, _ = st.columns([1.3, 1, 1.6])
         if b1.button("Enregistrer la requête", type="primary", icon=":material/bookmark:", disabled=bool(raison), help=raison,
@@ -335,6 +345,116 @@ def ajuster(c: Q.Choix) -> None:
     E["rq_ouvrir"] = c
 
 
+# ================================================================ onglet SQL
+SQL_DEPART = """SELECT gouvernorat,
+       COUNT(*)               AS commandes,
+       SUM(montant_total_ttc) AS ca_reconnu_ttc
+FROM requeteur.v_commandes
+WHERE est_reconnue = 1 AND annee = 2025
+GROUP BY gouvernorat
+ORDER BY ca_reconnu_ttc DESC"""
+
+
+def vers_sql(sql: str) -> None:
+    E["rq_sql_ouvrir"] = sql
+
+
+def saisir(vues: dict) -> tuple[str, bool]:
+    """L'éditeur. Rend (texte, vrai si « Lancer » vient d'être demandé)."""
+    depart, n = E.get("rq_sql_depart", SQL_DEPART), E.get("rq_sql_version", 0)
+    try:
+        from code_editor import code_editor
+    except ImportError:                                        # composant non installé : même écran, sans suggestions
+        texte = st.text_area("Requête SQL", depart, height=240, key=f"rq_sql_texte_{n}", max_chars=X.LONGUEUR_MAX)
+        lance = st.button("Lancer", type="primary", icon=":material/play_arrow:", key="rq_sql_lancer")
+        st.caption("Suggestions absentes : pip install -r requirements.txt.")
+        return texte, lance
+    r = code_editor(depart, lang="sql", height=[9, 22], key=f"rq_sql_editeur_{n}", response_mode="blur", completions=X.suggestions(vues),
+                    options={"enableBasicAutocompletion": True, "enableLiveAutocompletion": True, "showLineNumbers": True},
+                    buttons=[{"name": "Lancer", "feather": "Play", "primary": True, "alwaysOn": True, "hasText": True, "showWithIcon": True,
+                              "commands": ["submit"], "style": {"bottom": "0.5rem", "right": "0.5rem", "backgroundColor": "#FFFFFF", "border": "1px solid #134E5E",
+                                                           "padding": "0.35rem 0.9rem", "borderRadius": "0.5rem"}}])
+    lance = r["type"] == "submit" and r["id"] != E.get("rq_sql_dernier")      # le composant redonne sa dernière réponse à chaque affichage
+    if lance:
+        E["rq_sql_dernier"] = r["id"]
+    return r["text"] or depart, lance
+
+
+@st.dialog("Enregistrer la requête SQL")
+def fenetre_enregistrer_sql(sql: str) -> None:
+    nom = st.text_input("Nom", max_chars=120)
+    epingler = st.checkbox("Épingler à mon tableau de bord", True)
+    partager = st.checkbox("Partager : les autres comptes Analyste peuvent l'ouvrir, pas la modifier", False)
+    st.caption("Les dates écrites dans la requête ne bougent pas : elle ne suivra pas les nouvelles données d'elle-même.")
+    if st.button("Enregistrer", type="primary", disabled=not nom.strip()):
+        try:
+            S.enregistrer_sql(nom, sql, epingler, partager)
+        except Exception as exc:
+            st.error(f"Rien n'a été enregistré ({exc if isinstance(exc, (ValueError, PermissionError)) else type(exc).__name__}).")
+            return
+        E["rq_message"] = f"Requête « {nom.strip()} » enregistrée."
+        st.rerun()
+
+
+def grille_sql(df: pd.DataFrame, hauteur: int = 420) -> None:
+    formats = {c: st.column_config.NumberColumn(format="localized") for c in df.columns if V.est_nombre(df[c]) and c.lower() != "annee"}
+    st.dataframe(df, hide_index=True, width="stretch", height=hauteur if len(df) * 35 + 40 > hauteur else "auto", column_config=formats)
+
+
+def editeur() -> None:
+    if raison := X.raison():
+        st.info(raison, icon=":material/lock:")
+        return
+    if message := E.pop("rq_message", None):
+        st.success(message)
+    try:
+        vues = X.colonnes_des_vues()
+    except Exception as exc:
+        st.warning(V.message_erreur(exc), icon=":material/database_off:")
+        return
+    texte, lance = saisir(vues)
+    st.caption(f"Ctrl + Entrée pour lancer, Ctrl + Espace pour les suggestions. Lecture seule · {F.nombre(Q.LIGNES_MAX)} lignes au plus · "
+               f"{X.DELAI_S} s au plus · chaque exécution est journalisée, refus compris.")
+    if lance:
+        E.pop("rq_sql_resultat", None)
+        try:
+            with st.spinner("Lecture..."):
+                E["rq_sql_resultat"] = (texte, X.executer(texte))
+        except Exception as exc:
+            E["rq_sql_resultat"] = (texte, X.expliquer(exc, texte))
+    if "rq_sql_resultat" in E:
+        lue, r = E["rq_sql_resultat"]
+        if isinstance(r, str):
+            st.warning(r)
+        else:
+            resultat_sql(lue, r, texte)
+    with st.expander("Vues et colonnes"):
+        noms = {s.vue: s for s in Q.SUJETS.values()}
+        vue = st.selectbox("Vue", list(vues), format_func=lambda v: f"requeteur.{v}" + (f" · {noms[v].libelle}" if v in noms else ""), key="rq_sql_vue")
+        if vue in noms:
+            st.caption(f"Grain : {noms[vue].grain}. Une colonne est_... vaut 0 ou 1 : elle se somme pour compter.")
+        st.dataframe(pd.DataFrame({"Colonne": list(vues[vue]), "Type": list(vues[vue].values())}), hide_index=True, width="stretch")
+
+
+def resultat_sql(lue: str, r: X.Resultat, texte: str) -> None:
+    with st.container(border=True):
+        st.markdown(f"#### {F.nombre(len(r.df))} ligne{'s' if len(r.df) > 1 else ''}")
+        st.caption(f"{fraicheur()} · lu en {F.nombre(r.duree_ms)} ms" + ("" if E.get("rq_journal_ok") else " · journal indisponible"))
+        if texte.strip() != lue.strip():
+            st.caption("La requête a changé depuis : ce résultat est celui de la version lancée.")
+        if r.tronque:
+            st.warning(f"Plus de {F.nombre(Q.LIGNES_MAX)} lignes : seules les premières sont montrées. Ajouter un filtre ou un GROUP BY.")
+        if r.df.empty:
+            st.info("La requête est juste, mais ne rend aucune ligne.")
+        else:
+            grille_sql(r.df)
+    b1, b2, _ = st.columns([1.3, 1, 1.6])
+    if b1.button("Enregistrer la requête", type="primary", icon=":material/bookmark:", key="rq_sql_enregistrer", width="stretch"):
+        fenetre_enregistrer_sql(lue)
+    b2.download_button("Exporter en CSV", X.csv(lue, r.df, NUIT), file_name="requete_sql.csv", mime="text/csv", icon=":material/download:",
+                       key="rq_sql_csv", width="stretch")
+
+
 # ================================================================ onglet Mes requêtes
 @st.dialog("Renommer la requête")
 def fenetre_renommer(requete_id: int, ancien: str) -> None:
@@ -351,10 +471,13 @@ def agir(action, *args) -> None:
         E["rq_erreur"] = f"Rien n'a changé ({exc if isinstance(exc, (ValueError, PermissionError)) else type(exc).__name__})."
 
 
-def ouvrir(configuration: str) -> None:
+def ouvrir(configuration: str, mode: str = "guide") -> None:
     try:
+        if mode == "sql":
+            E["rq_sql_ouvrir"] = S.texte_sql(configuration)
+            return
         E["rq_ouvrir"] = Q.Choix.depuis_json(configuration)
-    except Q.ChoixRefuse as exc:
+    except ValueError as exc:
         E["rq_erreur"] = f"Cette requête ne s'ouvre plus : {exc}"
 
 
@@ -365,13 +488,16 @@ def tableau_de_bord(epinglees: pd.DataFrame) -> None:
     """Quatre unités par ligne : petit = 1, moyen = 2, grand = 4."""
     cartes = []
     for r in epinglees.itertuples():
+        if r.mode == "sql":
+            cartes.append((r, None))
+            continue
         try:
             cartes.append((r, Q.Choix.depuis_json(r.configuration)))
         except Q.ChoixRefuse as exc:
             st.caption(f"« {r.nom} » ne s'affiche plus : {exc}")
     lignes, place = [], 0
     for r, c in cartes:
-        u = UNITES[c.taille]
+        u = UNITES[c.taille if c else "moyen"]
         if not lignes or place + u > 4:
             lignes.append([])
             place = 0
@@ -383,6 +509,9 @@ def tableau_de_bord(epinglees: pd.DataFrame) -> None:
         for colonne, (r, c, _) in zip(colonnes, ligne):
             with colonne, st.container(border=True):
                 st.markdown(f"**{r.nom}**")
+                if c is None:
+                    carte_sql(r.configuration)
+                    continue
                 st.caption(Q.libelle_periode(c, DATE))
                 try:
                     V.montrer(c, lire(c, int(r.requete_id))[0].head(Q.LIGNES_MAX), serre=True)
@@ -390,7 +519,19 @@ def tableau_de_bord(epinglees: pd.DataFrame) -> None:
                     st.caption(V.message_erreur(exc))
 
 
-def resume(configuration: str) -> tuple[str, str]:
+def carte_sql(configuration: str) -> None:
+    try:
+        sql = S.texte_sql(configuration)
+        r = X.relire(sql, NUIT)
+        st.caption("Requête SQL")
+        grille_sql(r.df, 240)
+    except Exception as exc:
+        st.caption(X.expliquer(exc))
+
+
+def resume(configuration: str, mode: str = "guide") -> tuple[str, str]:
+    if mode == "sql":
+        return "Requête SQL", "Tableau"
     try:
         c = Q.Choix.depuis_json(configuration)
         return Q.SUJETS[c.sujet].libelle, Q.VISUELS[c.visuel]
@@ -403,7 +544,7 @@ def lignes_requetes(df: pd.DataFrame, a_moi: bool) -> None:
     for colonne, titre in zip(st.columns(largeurs), ("Nom", "Sujet", "Visuel", "Modifiée le", "")):
         colonne.caption(titre)
     for r in df.itertuples():
-        k, (sujet, visuel) = int(r.requete_id), resume(r.configuration)
+        k, (sujet, visuel) = int(r.requete_id), resume(r.configuration, r.mode)
         nom, c_sujet, c_visuel, c_date, c_actions = st.columns(largeurs, vertical_alignment="center")
         signes = (" :material/push_pin:" if r.est_epinglee and a_moi else "") + (" :material/group:" if r.est_partagee and a_moi else "")
         nom.markdown(r.nom.replace("[", "(").replace("]", ")") + signes + ("" if a_moi else f" · {r.proprietaire}"))
@@ -414,7 +555,7 @@ def lignes_requetes(df: pd.DataFrame, a_moi: bool) -> None:
             if r.est_archivee:
                 st.button("Restaurer", key=f"rq_res_{k}", on_click=agir, args=(S.archiver, k, False))
                 continue
-            st.button("Ouvrir", key=f"rq_ouv_{k}", on_click=ouvrir, args=(r.configuration,))
+            st.button("Ouvrir", key=f"rq_ouv_{k}", on_click=ouvrir, args=(r.configuration, r.mode))
             if a_moi:
                 with st.popover("Plus"):
                     if st.button("Renommer", key=f"rq_ren_{k}", width="stretch"):
@@ -490,4 +631,4 @@ def catalogue() -> None:
                                    for (c, a), r in Q.AXES_ECARTES.items()]), hide_index=True, width="stretch")
 
 
-{"Guidé": guide, "Question": questionner, "Mes requêtes": mes_requetes, "Catalogue": catalogue}[onglet]()
+{"Guidé": guide, "Question": questionner, "SQL": editeur, "Mes requêtes": mes_requetes, "Catalogue": catalogue}[onglet]()

@@ -6,6 +6,8 @@ pandas==3.1.2
 pyodbc==5.5.0
 python-dotenv==1.2.4
 rapidfuzz==3.14.7
+# Éditeur SQL du requêteur : saisie avec suggestions, relecture des requêtes
+streamlit-code-editor==0.1.22
 # Démo : lecture de la copie PostgreSQL
 psycopg[binary]==3.3.11
 sqlglot==30.41.0
